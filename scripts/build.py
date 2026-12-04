@@ -87,7 +87,7 @@ def page(path, title, description, content, current=''):
 <link rel="icon" href="{root}assets/mark.png"><link rel="stylesheet" href="{root}assets/site.css"><script defer src="{root}assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap topbar">{brand}<nav aria-label="Main navigation">{nav}<a class="nav-cta" href="{root}contribute.html">Contribute</a></nav></div></header>
 <main id="main">{content}</main>
-<footer><div class="wrap foot">{brand}<div><a href="{root}mission.html">Mission</a><a href="{root}data/problems.json">Problems JSON</a><a href="{root}data/attempts.json">Attempts JSON</a><a href="{REPO}">GitHub</a></div></div></footer></body></html>
+<footer><div class="wrap foot"><div class="foot-identity">{brand}<a href="{root}mission.html#people" class="initiator">Initiated by Qiang Gao</a></div><div><a href="{root}mission.html#people">Contributors</a><a href="{root}data/problems.json">Problems JSON</a><a href="{root}data/attempts.json">Attempts JSON</a><a href="{REPO}">GitHub</a></div></div></footer></body></html>
 '''
     target=SITE/path
     target.parent.mkdir(exist_ok=True,parents=True)
@@ -176,7 +176,7 @@ def write_form(p,attempts):
         ('route','Route and assumptions','State the method, assumptions, parameter regime, and limits.'),
         ('check','Expected check and observed result','State the criterion, outcome, tolerance or search budget, and what remains possible.'),
         ('evidence','Reproducible evidence','Attach a note, plot, trace, or data file, link to a versioned artifact, or supply a complete short derivation. Explain how to repeat the check.'),
-        ('credit','Credit and provenance','Identify the contributors, use of AI, who checked the result, and reuse terms for artifacts if applicable.')]
+        ('credit','Credit and provenance','Give each contributor’s preferred public name or handle and role. Profile or ORCID links are optional. Identify who checked the result, any AI assistance, and reuse terms for artifacts if applicable.')]
     prior=', '.join(a['id'] for a in attempts) or 'no archived records'
     intro=f'Read the [problem, prior attempts, and rubric]({LIVE}problems/{p["slug"]}.html) before starting the research. Current catalog: {prior}.'
     obj={'name':f'Attempt on {p["id"]}', 'description':p['title'],'title':f'[Attempt {p["id"]}] ','body':[
@@ -216,7 +216,13 @@ def main():
     page('index.html','The open research archive','An open archive of failed research attempts in physics, chemistry, and mathematics.',fragment('home',status_buttons=buttons,rows=''.join(rows)),'Problems')
     open_links=''.join(f'<a href="problems/{p["slug"]}.html#attempts"><span class="meta">{p["field"]}</span>{escape(p["title"])}</a>' for p in problems if p['status']=='open')
     page('contribute.html','Contribute an attempt','Read prior attempts and contribute a new exclusion.',fragment('contribute',open_links=open_links or '<p>All current problems are solved. You can propose a new question below.</p>',proposal=escape(PROPOSE)))
-    page('mission.html','Mission','The scientific purpose, scope, and roadmap for Bootstrap the Science.',fragment('mission'),'Mission')
+    credits = [
+        f'<li><a href="records/{a["slug"]}.html">{escape(a["title"])}</a> · '
+        f'{escape(a["credit"])} · Independent review by {escape(a["reviewer"])}.</li>'
+        for a in attempts if a['review'] == 'Independently checked'
+    ]
+    community_credits = '<ul>'+''.join(credits)+'</ul>' if credits else ''
+    page('mission.html','Mission','The mission, initiator, and contributors of Bootstrap the Science.',fragment('mission',community_credits=community_credits),'Mission')
     page('scoring.html','Scoring and review','How reviewers assign milestone scores and evaluate new exclusions.',fragment('scoring'),'Scoring')
 
 

@@ -6,7 +6,7 @@ Choose an [open problem](https://qianggao-lab.github.io/bootstrap-the-science/#p
 
 ## Submit an attempt
 
-On the problem page, complete the prior-attempt review and open its GitHub form. A GitHub account is needed to post. The form asks for the reviewed record IDs, the closest prior result, the new exclusion, and why it matters. If the archive is empty, compare with relevant literature. Give the assumptions, expected check, observed result, and what remains open. Provide reproducible evidence as an attachment, inline derivation, or versioned link. State how to credit contributors, including any AI assistance and who checked it. Only share material you can make public. Contributors can specify reuse terms for their artifacts.
+On the problem page, complete the prior-attempt review and open its GitHub form. A GitHub account is needed to post. The form asks for the reviewed record IDs, the closest prior result, the new exclusion, and why it matters. If the archive is empty, compare with relevant literature. Give the assumptions, expected check, observed result, and what remains open. Provide reproducible evidence as an attachment, inline derivation, or versioned link. Give each contributor’s preferred public name or handle and role, such as developing the argument, writing the numerical check, or independently reproducing it. A profile or ORCID link is optional. Identify any AI assistance. Accepted records also appear under [research contributors and independent reviewers](https://qianggao-lab.github.io/bootstrap-the-science/mission.html#people). Only share material you can make public. Contributors can specify reuse terms for their artifacts.
 
 ## Review and acceptance
 

@@ -96,7 +96,7 @@
       "id": "credit",
       "attributes": {
         "label": "Credit and provenance",
-        "description": "Identify the contributors, use of AI, who checked the result, and reuse terms for artifacts if applicable."
+        "description": "Give each contributor’s preferred public name or handle and role. Profile or ORCID links are optional. Identify who checked the result, any AI assistance, and reuse terms for artifacts if applicable."
       },
       "validations": {
         "required": true

@@ -1,5 +1,7 @@
 # Bootstrap the Science
 
+Initiated by [Qiang Gao](https://github.com/qianggao-lab).
+
 **Mission.** Make the evidence from unsuccessful research attempts available to the next person working on the problem. Open problems accept submissions. Solved problems preserve every earlier attempt alongside the verified solution. Each record connects a proposed route to its assumptions, the check it failed, and a precise account of what remains possible.
 
 [Explore the archive](https://qianggao-lab.github.io/bootstrap-the-science/) · [Read the mission](https://qianggao-lab.github.io/bootstrap-the-science/mission.html) · [Contribute an attempt](https://qianggao-lab.github.io/bootstrap-the-science/contribute.html)
@@ -26,7 +28,11 @@ Read the archive and pending submissions before starting a route. Acceptance req
 
 The opening collection contains a cited chemical-physics baseline and three original worked examples. The teaching records carry an explicit example designation. The chemistry baseline independently recalculates two published cluster energies from source coordinates and establishes the ordering with rigorous intervals. The first community milestone is a contributed attempt tied to a real research question, followed by an independent check. As multiple attempts accumulate around one question, the next milestone is a problem-level account of which routes have failed and which remain open.
 
-The site draws inspiration from the problem-centered organization and public submission and review paths of [OpenRSI-Physics](https://openrsi.foundation/openrsi-physics/) and its [Physics Commons](https://github.com/OpenRSI-Foundation/physics-commons). Bootstrap the Science is an independent project.
+## Initiator and contributors
+
+Qiang Gao proposed the archive, the requirement to review prior attempts, and scoring each route by its progress toward a solution. OpenAI Codex assisted with the website, worked examples, and reproducibility scripts. [Qiang Gao’s research homepage](https://sites.google.com/view/qianggao/home).
+
+Accepted attempts list their contributors and independent reviewers alongside the evidence. The mission page collects these credits by record. [Research contributors](https://qianggao-lab.github.io/bootstrap-the-science/mission.html#people) · [Repository contributors](https://github.com/qianggao-lab/bootstrap-the-science/graphs/contributors)
 
 ## Contributing
 

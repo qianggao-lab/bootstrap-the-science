@@ -1,0 +1,35 @@
+name: Propose a problem
+description: Suggest a scoped research question and explain how a resolution could be checked.
+title: "[Problem] "
+body:
+  - type: dropdown
+    id: field
+    attributes:
+      label: Discipline
+      options:
+        - Physics
+        - Chemistry
+        - Mathematics
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question and scope
+      description: State the question, assumptions, and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Existing work
+      description: Link the closest archive problem and literature. Explain what remains open.
+    validations:
+      required: true
+  - type: textarea
+    id: resolution
+    attributes:
+      label: Resolution and intermediate milestones
+      description: Give a checkable completion condition. Suggest intermediate thresholds and the evidence needed for each.
+    validations:
+      required: true

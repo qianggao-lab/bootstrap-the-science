@@ -1,0 +1,24 @@
+name: Report a solution
+description: Supply a candidate resolution for independent checking.
+title: "[Solution] "
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem ID
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution and attribution
+      description: State the result, list its authors, and link its proof, publication, or versioned evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification against the full problem
+      description: Explain which checks establish the resolution criterion, list assumptions, and give independent verification if available.
+    validations:
+      required: true

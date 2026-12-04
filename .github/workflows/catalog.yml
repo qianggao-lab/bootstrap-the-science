@@ -1,0 +1,18 @@
+name: Check the research archive
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 docs/data/check_examples.py
+      - run: python3 scripts/build.py
+      - run: git diff --exit-code && test -z "$(git ls-files --others --exclude-standard)"
+      - run: python3 scripts/check_history.py "$BASE_COMMIT"
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}

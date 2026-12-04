@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the problem and prior attempts first
+    url: https://qianggao-lab.github.io/bootstrap-the-science/#problems
+    about: Start with the question, its evidence, and its scoring rubric.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The open research archive · Bootstrap the Science</title><meta name="description" content="An open archive of failed research attempts in physics, chemistry, and mathematics.">
+<meta name="theme-color" content="#f8f9f5"><meta property="og:title" content="The open research archive · Bootstrap the Science"><meta property="og:description" content="An open archive of failed research attempts in physics, chemistry, and mathematics."><meta property="og:type" content="website"><meta property="og:image" content="https://qianggao-lab.github.io/bootstrap-the-science/assets/terrain-0.png">
+<link rel="icon" href="assets/mark.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap topbar"><a class="brand" href="index.html"><img src="assets/mark.png" alt="" width="36" height="36">Bootstrap the Science</a><nav aria-label="Main navigation"><a href="index.html#problems" aria-current="page">Problems</a><a href="mission.html">Mission</a><a href="scoring.html">Scoring</a><a class="nav-cta" href="contribute.html">Contribute</a></nav></div></header>
+<main id="main"><section class="hero wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="rule"></span> Open research initiative</div>
+    <h1>What can a failed<br>attempt <em>rule out?</em></h1>
+    <p>An open archive of research routes that didn’t work in physics, chemistry, and mathematics. Share the check that failed so the next attempt can start somewhere new.</p>
+    <div class="actions"><a class="button primary" href="#problems">Browse problems</a><a class="textlink" href="mission.html">Read the mission</a></div>
+  </div>
+  <figure class="explorer" aria-labelledby="explorer-title">
+    <div class="plot-title"><span id="explorer-title"><i class="crosshair" aria-hidden="true"></i> Constraint explorer</span><span class="mono">a, b ∈ [−1, 1]</span></div>
+    <img id="terrain" src="assets/terrain-0.png" width="1100" height="494" alt="A wire mesh on two parameter axes. Each green patch is a candidate that passes the selected checks.">
+    <figcaption>
+      <div class="plot-caption"><span id="plot-status" aria-live="polite">3,600 candidates remain</span><span class="plot-legend"><i></i> Feasible</span></div>
+      <div class="plot-switch" role="group" aria-label="Apply cumulative example constraints"><button type="button" data-stage="0" aria-pressed="true">No checks</button><button type="button" data-stage="1" aria-pressed="false">Radius check</button><button type="button" data-stage="2" aria-pressed="false">Add band check</button></div>
+    </figcaption>
+  </figure>
+</section>
+<section id="problems" class="archive wrap">
+  <div class="section-lead"><div><div class="eyebrow"><span class="rule"></span> The collection</div><h2>Problem archive</h2></div><a class="textlink small" href="contribute.html#propose">Propose a problem</a></div>
+  <p class="lede">Choose a question and read the routes already tested. Solved problems keep their full attempt history.</p>
+  <div class="filters" hidden>
+    <div class="tabs" role="group" aria-label="Problem status"><button type="button" data-filter="open" aria-pressed="true">Open <span>3</span></button><button type="button" data-filter="solved" aria-pressed="false">Solved <span>2</span></button><button type="button" data-filter="all" aria-pressed="false">All <span>5</span></button></div>
+    <label class="select-label"><span class="sr-only">Discipline</span><select id="field"><option value="all">All disciplines</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></label>
+  </div>
+  <div class="problems-list"><a class="problem-row" href="problems/yang-mills.html" data-field="Physics" data-status="open">
+        <img class="field-art" src="assets/physics.png" width="58" height="58" alt="">
+        <div class="row-copy"><div class="meta">Physics <span>/</span> Quantum field theory</div>
+        <h3>Yang–Mills existence and mass gap</h3></div><span class="row-count">0 attempts</span><span class="badge open"><i aria-hidden="true"></i>Open</span></a><a class="problem-row" href="problems/lennard-jones-38.html" data-field="Chemistry" data-status="open">
+        <img class="field-art" src="assets/chemistry.png" width="58" height="58" alt="">
+        <div class="row-copy"><div class="meta">Chemistry <span>/</span> Chemical physics</div>
+        <h3>Certifying a 38-atom cluster minimum</h3></div><span class="row-count">1 attempt</span><span class="badge open"><i aria-hidden="true"></i>Open</span></a><a class="problem-row" href="problems/collatz.html" data-field="Mathematics" data-status="open">
+        <img class="field-art" src="assets/mathematics.png" width="58" height="58" alt="">
+        <div class="row-copy"><div class="meta">Mathematics <span>/</span> Number theory</div>
+        <h3>The Collatz conjecture</h3></div><span class="row-count">1 attempt</span><span class="badge open"><i aria-hidden="true"></i>Open</span></a><a class="problem-row" href="problems/oscillator.html" data-field="Physics" data-status="solved">
+        <img class="field-art" src="assets/physics.png" width="58" height="58" alt="">
+        <div class="row-copy"><div class="meta">Physics <span>/</span> Classical mechanics</div>
+        <h3>An energy-preserving oscillator update</h3></div><span class="row-count">1 attempt</span><span class="badge solved"><i aria-hidden="true"></i>Solved</span></a><a class="problem-row" href="problems/ligand-binding.html" data-field="Chemistry" data-status="solved">
+        <img class="field-art" src="assets/chemistry.png" width="58" height="58" alt="">
+        <div class="row-copy"><div class="meta">Chemistry <span>/</span> Chemical equilibrium</div>
+        <h3>Binding with a finite supply of ligand</h3></div><span class="row-count">1 attempt</span><span class="badge solved"><i aria-hidden="true"></i>Solved</span></a></div>
+  <p id="filter-feedback" class="sr-only" aria-live="polite"></p><p id="empty" hidden>No problems match these filters. <button type="button" class="link-button" id="clear-filter">Show all problems</button></p>
+</section>
+<section class="home-bottom wrap"><div><div class="eyebrow"><span class="rule"></span> Contribute</div><h2>Bring the check that changed your mind.</h2></div><div><p>A proof that breaks at a boundary, a simulation that violates a symmetry, a measurement outside tolerance. Show where the route failed and what someone could try next.</p><a class="textlink" href="contribute.html">Read the contributor guide</a></div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="index.html"><img src="assets/mark.png" alt="" width="36" height="36">Bootstrap the Science</a><div><a href="mission.html">Mission</a><a href="data/problems.json">Problems JSON</a><a href="data/attempts.json">Attempts JSON</a><a href="https://github.com/qianggao-lab/bootstrap-the-science">GitHub</a></div></div></footer></body></html>

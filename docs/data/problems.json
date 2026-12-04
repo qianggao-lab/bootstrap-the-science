@@ -1,0 +1,37 @@
+[
+  {
+    "id":"P-001","slug":"yang-mills","field":"Physics","title":"Yang–Mills existence and mass gap","topic":"Quantum field theory","status":"open",
+    "summary":"Can a quantum field theory built from the Yang–Mills equations have a rigorously positive mass gap?",
+    "statement":"Construct a nontrivial quantum Yang–Mills theory on four-dimensional Euclidean space for every compact simple gauge group, satisfying the axioms in the Clay problem statement, and prove a strictly positive mass gap. A gap means the lightest excitation sits a positive energy above the vacuum.",
+    "source":["Official problem statement · Clay Mathematics Institute","https://www.claymath.org/millennium/yang-mills-the-maths-gap/"],
+    "rubric":{"version":1,"route":"Continuum construction","levels":[[0,"Numerics or finite-regulator evidence only."],[25,"Prove a strictly positive gap uniform in spatial volume at a specified fixed lattice spacing for one compact simple group."],[60,"Extend the bound to a strictly positive lower bound in physical units along an explicitly tuned continuum-limit sequence for that group."],[100,"Meet the complete existence and mass-gap conditions in the official problem statement for every compact simple gauge group."]]}
+  },
+  {
+    "id":"P-002","slug":"lennard-jones-38","field":"Chemistry","title":"Certifying a 38-atom cluster minimum","topic":"Chemical physics","status":"open",
+    "summary":"How tightly can a rigorous bound certify the minimum energy of a 38-particle Lennard–Jones cluster?",
+    "statement":"For 38 identical particles in free three-dimensional space, use the pair potential 4(r⁻¹² − r⁻⁶) in reduced units. The Cambridge Cluster Database lists a truncated-octahedral structure with energy approximately −173.928427. This archive challenge asks for independently checkable upper and global lower bounds on the minimum, within 0.0001 reduced energy units of each other. A published certificate meeting the target can resolve the challenge.",
+    "source":["Candidate energies · Cambridge Cluster Database","https://www-wales.ch.cam.ac.uk/~wales/CCD/jon/structures/LJ/tables.150.html"],
+    "rubric":{"version":1,"route":"Certified energy interval","levels":[[0,"A candidate configuration or a local bound alone."],[25,"Produce a feasible upper bound U and rigorous global lower bound L with U − L ≤ 1 reduced energy unit."],[60,"Tighten the certified width U − L to at most 0.01."],[100,"Tighten the certified width to at most 0.0001, including verified rounding bounds and independently inspectable evidence."]]}
+  },
+  {
+    "id":"P-003","slug":"collatz","field":"Mathematics","title":"The Collatz conjecture","topic":"Number theory","status":"open",
+    "summary":"Does repeatedly applying the odd and even rules bring every positive integer to 1?",
+    "statement":"Starting with any positive integer n, divide by two when n is even and replace n with 3n + 1 when n is odd. Prove that every starting value reaches 1, or provide a rigorous counterexample. One proof strategy is to show that each n greater than 1 eventually falls below its starting value.",
+    "source":["Almost all orbits of the Collatz map attain almost bounded values · Terence Tao","https://arxiv.org/abs/1909.03562"],
+    "rubric":{"version":1,"route":"Descent argument","levels":[[0,"Only finitely many starting integers have been checked."],[25,"Prove eventual descent below the start for all n > 1 in a specified infinite residue class."],[60,"Prove eventual descent below the start for a set of natural density one."],[100,"Prove convergence for every positive integer or rigorously establish a counterexample."]]}
+  },
+  {
+    "id":"P-004","slug":"oscillator","field":"Physics","title":"An energy-preserving oscillator update","topic":"Classical mechanics","status":"solved","teaching":true,
+    "summary":"Find a consistent time step that exactly preserves the energy of the unit harmonic oscillator.",
+    "statement":"For q′ = p and p′ = −q, find a one-step update that is consistent to first order in the step size and preserves H = (q² + p²)/2 exactly in real arithmetic for every initial state and step size.",
+    "solution":{"title":"Rotation in phase space","text":["Use q₁ = q cos h + p sin h and p₁ = p cos h − q sin h. The derivative at h = 0 gives (p, −q), so the update agrees with the differential equations to first order.","Squaring both coordinates and adding cancels the cross terms. Since cos² h + sin² h = 1, q₁² + p₁² = q² + p² for every real step h. This resolves the stated teaching problem."],"credit":"Standard analytic solution · teaching collection"},
+    "rubric":{"version":1,"route":"One-step update","levels":[[0,"Specify an update."],[25,"Its expansion agrees with the differential equations through first order in h."],[100,"Also establish exact energy conservation for every initial state and real step size."]]}
+  },
+  {
+    "id":"P-005","slug":"ligand-binding","field":"Chemistry","title":"Binding with a finite supply of ligand","topic":"Chemical equilibrium","status":"solved","teaching":true,
+    "summary":"Determine the equilibrium bound fraction when binding appreciably depletes the free ligand.",
+    "statement":"For ideal 1:1 equilibrium binding P + L ⇌ PL with positive total concentrations and dissociation constant Kd, find a physical bound fraction that satisfies both mass balances and the equilibrium law.",
+    "solution":{"title":"The mass-balance root","text":["Let x be the bound-complex concentration, P and L the total concentrations, and K the dissociation constant. Mass action gives Kx = (P − x)(L − x). Set s = P + L + K.","The physical root is x = 2PL/(s + √(s² − 4PL)). It lies between zero and min(P,L), and the bound fraction is x/P. This solves the stated equilibrium model across its positive-input domain."],"credit":"Standard equilibrium calculation · teaching collection"},
+    "rubric":{"version":1,"route":"Equilibrium occupancy","levels":[[0,"Specify a candidate bound fraction."],[25,"Recover L/(K + L) in the limit P → 0 at fixed positive L and K."],[100,"Also satisfy both mass balances and the equilibrium law throughout the stated domain."]]}
+  }
+]

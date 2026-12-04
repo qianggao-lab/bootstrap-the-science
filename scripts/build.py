@@ -1,0 +1,224 @@
+"""Render the catalog, permanent record pages, and current GitHub intake forms."""
+import json
+import re
+from html import escape
+from pathlib import Path
+from string import Template
+from urllib.parse import urlencode, urlsplit
+
+BASE = Path(__file__).resolve().parents[1]
+SITE = BASE / 'docs'
+FORMS = BASE / '.github/ISSUE_TEMPLATE'
+REPO = 'https://github.com/qianggao-lab/bootstrap-the-science'
+LIVE = 'https://qianggao-lab.github.io/bootstrap-the-science/'
+PROPOSE = REPO + '/issues/new?template=problem.yml'
+FIELDS = ['Physics', 'Chemistry', 'Mathematics']
+
+
+def catalog(name):
+    return json.loads((SITE / 'data' / f'{name}.json').read_text())
+
+
+def safe_url(url):
+    if urlsplit(url).scheme != 'https' or not urlsplit(url).hostname:
+        raise ValueError(f'Expected https URL: {url!r}')
+    return escape(url, quote=True)
+
+
+def validate(problems, records):
+    for items, prefix in [(problems, 'P'), (records, 'A')]:
+        for key in ['id', 'slug']:
+            if len({x[key] for x in items}) != len(items):
+                raise ValueError(f'Duplicate {key} in {prefix} catalog')
+        for x in items:
+            if not re.fullmatch(prefix + r'-\d{3,}', x['id']) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', x['slug']):
+                raise ValueError(f'Invalid identifier or slug: {x["id"]}')
+    by_id = {p['id']:p for p in problems}
+    for p in problems:
+        if p['field'] not in FIELDS or p['status'] not in ['open', 'solved']:
+            raise ValueError(f'Invalid field/state: {p["id"]}')
+        if p['status'] == 'solved':
+            solution = p['solution']
+            if not solution['text'] or not solution['title'] or not solution['credit']:
+                raise ValueError(f'Missing resolution: {p["id"]}')
+            if not p.get('teaching'):
+                for key in ('source_url','review_url'):
+                    safe_url(solution[key])
+        rubrics = [*p.get('rubric_history', []), p['rubric']]
+        if sorted({r['version'] for r in rubrics}) != list(range(1,len(rubrics)+1)) or p['rubric']['version'] != len(rubrics):
+            raise ValueError(f'Invalid rubric version history: {p["id"]}')
+        for rubric in rubrics:
+            points = [score for score,_ in rubric['levels']]
+            if points != sorted(set(points)) or points[0] != 0 or points[-1] != 100:
+                raise ValueError(f'Invalid milestones: {p["id"]}')
+    for a in records:
+        p = by_id[a['problem']]
+        if a['review'] == 'Literature baseline':
+            safe_url(a['source_url'])
+            safe_url(a['coordinates_url'])
+            if not re.fullmatch(r'[a-z_]+\.py', a['check_file']) or not (SITE/'data'/a['check_file']).is_file():
+                raise ValueError('Missing baseline check')
+        elif a['review'] != 'Worked example':
+            if a['review'] != 'Independently checked':
+                raise ValueError('Community records must be independently checked')
+            for key in ('discussion_url','review_url','evidence_url'):
+                safe_url(a[key])
+            for key in ('reviewer','prior','significance','credit'):
+                if not a[key].strip():
+                    raise ValueError(f'Missing {key} on {a["id"]}')
+        if a['score'] is not None:
+            rubric = next(r for r in [*p.get('rubric_history', []), p['rubric']] if r['version']==a['rubric_version'])
+            if a['score'] == 100 or a['score'] not in dict(rubric['levels']) or not a['score_reason'].strip():
+                raise ValueError(f'Invalid attempt score: {a["id"]}')
+
+
+def fragment(name, **fields):
+    return Template((BASE / 'templates' / f'{name}.html').read_text()).substitute(fields)
+
+
+def page(path, title, description, content, current=''):
+    root = '../' * (len(Path(path).parts)-1)
+    brand = f'<a class="brand" href="{root}index.html"><img src="{root}assets/mark.png" alt="" width="36" height="36">Bootstrap the Science</a>'
+    nav = ''.join(f'<a href="{root}{url}"' + (' aria-current="page"' if current==name else '') + f'>{name}</a>' for name,url in [('Problems','index.html#problems'),('Mission','mission.html'),('Scoring','scoring.html')])
+    html = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · Bootstrap the Science</title><meta name="description" content="{escape(description)}">
+<meta name="theme-color" content="#f8f9f5"><meta property="og:title" content="{escape(title)} · Bootstrap the Science"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:image" content="{LIVE}assets/terrain-0.png">
+<link rel="icon" href="{root}assets/mark.png"><link rel="stylesheet" href="{root}assets/site.css"><script defer src="{root}assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap topbar">{brand}<nav aria-label="Main navigation">{nav}<a class="nav-cta" href="{root}contribute.html">Contribute</a></nav></div></header>
+<main id="main">{content}</main>
+<footer><div class="wrap foot">{brand}<div><a href="{root}mission.html">Mission</a><a href="{root}data/problems.json">Problems JSON</a><a href="{root}data/attempts.json">Attempts JSON</a><a href="{REPO}">GitHub</a></div></div></footer></body></html>
+'''
+    target=SITE/path
+    target.parent.mkdir(exist_ok=True,parents=True)
+    target.write_text(html)
+
+
+def badge(status):
+    title = 'Open' if status=='open' else 'Solved'
+    return f'<span class="badge {status}"><i aria-hidden="true"></i>{title}</span>'
+
+
+def row(p, attempts):
+    field=p['field']
+    number=len(attempts)
+    label=f'{number} attempt' + ('' if number==1 else 's')
+    return f'''<a class="problem-row" href="problems/{p['slug']}.html" data-field="{field}" data-status="{p['status']}">
+        <img class="field-art" src="assets/{field.lower()}.png" width="58" height="58" alt="">
+        <div class="row-copy"><div class="meta">{field} <span>/</span> {escape(p['topic'])}</div>
+        <h3>{escape(p['title'])}</h3></div><span class="row-count">{label}</span>{badge(p['status'])}</a>'''
+
+
+def evidence_links(a, root):
+    if a['review']=='Worked example':
+        return f'<a href="{root}data/check_examples.py" download>Download the Python check</a>'
+    if a['review']=='Literature baseline':
+        return (f'<a href="{safe_url(a["source_url"])}">Published analysis</a> · '
+                f'<a href="{safe_url(a["coordinates_url"])}">Source coordinates</a> · '
+                f'<a href="{root}data/{a["check_file"]}" download>Download the interval check</a>')
+    return ' · '.join(f'<a href="{safe_url(a[key])}">{label}</a>' for key,label in [('evidence_url','Evidence'),('review_url','Independent review'),('discussion_url','Public discussion')])
+
+
+def rubric_view(rubric):
+    steps=''.join(f'<li><strong>{score}</strong><span>{escape(target)}</span></li>' for score,target in rubric['levels'])
+    return f'<p class="micro">{escape(rubric["route"])} · version {rubric["version"]}</p><ol class="milestones">{steps}</ol>'
+
+
+def form_name(p):
+    return 'attempt-' + p['id'].lower() + '.yml'
+
+
+def problem_page(p, attempts):
+    pid,slug=p['id'],p['slug']
+    listing=''.join(f'''<article class="prior-card"><div class="meta">{a['id']} · {escape(a['kind'])} · {escape(a['review'])}</div><h3><a href="../records/{a['slug']}.html">{escape(a['title'])}</a></h3><p>{escape(a['excluded'])}</p></article>''' for a in attempts)
+    if not listing:
+        listing='<p class="empty-note">No attempts are archived for this question yet. Start with the cited work and check the submission queue for overlapping routes.</p>'
+    ref=''
+    if 'source' in p:
+        label,url=p['source']
+        ref=f'<p><a href="{safe_url(url)}">{escape(label)}</a></p>'
+    queue=REPO+'/issues?'+urlencode({'q':f'is:issue is:open "[Attempt {pid}]" in:title'})
+    start=f'''<section id="attempts"><h2>Prior attempts <small>{len(attempts)}</small></h2>{listing}</section>'''
+    if p['status']=='open':
+        solution_url=REPO+'/issues/new?'+urlencode({'template':'solution.yml','title':f'[Solution {pid}] ','problem':pid})
+        start += f'''<section id="start"><h2>Before you try a route</h2><p>Read the records above and the <a href="{escape(queue)}">pending submissions</a>. Compare the closest result with your idea before starting. Return here after your check to submit the new exclusion.</p>
+        <form class="review-gate" action="{REPO}/issues/new" method="get"><input type="hidden" name="template" value="{form_name(p)}"><label><input type="checkbox" required> <span>I reviewed this problem’s archived attempts and submission queue before starting my route.</span></label><button class="button primary" type="submit">Open the attempt form</button></form>
+        <p class="micro">Submit evidence and attachments through GitHub. <a href="{escape(solution_url)}">Report a solution</a></p></section>'''
+    else:
+        s=p['solution']
+        paras=''.join('<p>'+escape(t)+'</p>' for t in s['text'])
+        links=''.join(f'<p><a href="{safe_url(s[k])}">{label}</a></p>' for k,label in [('source_url','Solution source'),('review_url','Independent verification')] if k in s)
+        start=f'''<section id="solution"><div class="eyebrow">Resolution</div><h2>{escape(s['title'])}</h2>{paras}<p class="micro">{escape(s['credit'])}</p>{links}<p>This problem is closed to new attempts. Its research history remains available below.</p></section>'''+start
+    historic=''.join('<details><summary>Earlier rubric · version '+str(r['version'])+'</summary>'+rubric_view(r)+'</details>' for r in p.get('rubric_history',[]))
+    context=' · Teaching problem' if p.get('teaching') else ''
+    c=f'''<div class="wrap inner"><a class="back" href="../index.html#problems">Problem archive</a><div class="detail-grid"><div class="reading detail"><div class="eyebrow"><span class="rule"></span>{p['field']} / {pid}{context}</div><h1>{escape(p['title'])}</h1><p class="intro">{escape(p['summary'])}</p><section><h2>The question</h2><p>{escape(p['statement'])}</p>{ref}</section>{start}</div>
+    <aside><div class="sidebox"><div class="sidehead">{badge(p['status'])}<span class="mono">{pid}</span></div><h2>Milestone rubric</h2>{rubric_view(p['rubric'])}{historic}<a class="textlink small" href="../scoring.html">How scoring works</a></div></aside></div></div>'''
+    page('problems/'+slug+'.html',p['title'],p['summary'],c)
+
+
+def attempt_page(a,p):
+    score='Unscored' if a['score'] is None else f'{a["score"]}/100'
+    sections=''.join(f'<section><h2>{label}</h2><p>{escape(a[key])}</p></section>' for key,label in [('route','Route'),('assumptions','Assumptions'),('check','Expected check'),('observation','Observed result'),('excluded','What this rules out'),('remaining','What stays open'),('prior','Prior work and novelty')])
+    if 'significance' in a:
+        sections+='<section><h2>Why this changes the next step</h2><p>'+escape(a['significance'])+'</p></section>'
+    problem_url='../problems/'+p['slug']+'.html'
+    version=' · rubric v'+str(a['rubric_version']) if a['score'] is not None else ''
+    attribution=escape(a['credit']) + (' · Checked by '+escape(a['reviewer']) if 'reviewer' in a else '')
+    c=f'''<div class="wrap inner"><a class="back" href="{problem_url}">{escape(p['title'])}</a><div class="detail-grid"><article class="reading detail"><div class="eyebrow"><span class="rule"></span>{a['id']} / {escape(a['review'])}</div><h1>{escape(a['title'])}</h1><p class="intro">{escape(a['kind'])} in {p['field'].lower()}.</p>{sections}<section><h2>Evidence and attribution</h2><p>{attribution}</p><p>{evidence_links(a,'../')}</p></section></article>
+    <aside><div class="sidebox"><div class="meta">Milestone score{version}</div><h2 class="score">{score}</h2><p>{escape(a['score_reason'])}</p><a class="textlink small" href="{problem_url}">Read the problem rubric</a></div></aside></div></div>'''
+    page('records/'+a['slug']+'.html',a['title'],a['excluded'],c)
+
+
+def write_form(p,attempts):
+    fields=[
+        ('prior','Closest prior work','List the archived IDs you read and the closest related publication or pending submission. If the archive is empty, say so and give the literature you checked.'),
+        ('novelty','New exclusion and significance','What exact case does your evidence newly rule out? Explain the difference from prior work and a concrete decision this changes.'),
+        ('route','Route and assumptions','State the method, assumptions, parameter regime, and limits.'),
+        ('check','Expected check and observed result','State the criterion, outcome, tolerance or search budget, and what remains possible.'),
+        ('evidence','Reproducible evidence','Attach a note, plot, trace, or data file, link to a versioned artifact, or supply a complete short derivation. Explain how to repeat the check.'),
+        ('credit','Credit and provenance','Identify the contributors, use of AI, who checked the result, and reuse terms for artifacts if applicable.')]
+    prior=', '.join(a['id'] for a in attempts) or 'no archived records'
+    intro=f'Read the [problem, prior attempts, and rubric]({LIVE}problems/{p["slug"]}.html) before starting the research. Current catalog: {prior}.'
+    obj={'name':f'Attempt on {p["id"]}', 'description':p['title'],'title':f'[Attempt {p["id"]}] ','body':[
+        {'type':'markdown','attributes':{'value':intro}},
+        {'type':'dropdown','id':'problem','attributes':{'label':'Problem ID','options':[p['id']],'default':0},'validations':{'required':True}},
+        {'type':'checkboxes','id':'reviewed','attributes':{'label':'Prior-attempt review','options':[{'label':'I reviewed the archived attempts and pending submissions before starting this route.','required':True}]}}]}
+    for key,label,helptext in fields:
+        obj['body'].append({'type':'textarea','id':key,'attributes':{'label':label,'description':helptext},'validations':{'required':True}})
+    obj['body'].append({'type':'textarea','id':'milestone','attributes':{'label':'Proposed milestone (optional)','description':'Identify a rubric version, milestone, and evidence. The independent reviewer assigns the score.'}})
+    # JSON flow syntax is valid YAML and keeps the generator dependency-free.
+    (FORMS/form_name(p)).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+
+
+def main():
+    problems,attempts=catalog('problems'),catalog('attempts')
+    validate(problems,attempts)
+    by_id={p['id']:p for p in problems}
+    current_forms=set()
+    rows=[]
+    for p in problems:
+        related=[a for a in attempts if a['problem']==p['id']]
+        rows.append(row(p,related))
+        problem_page(p,related)
+        if p['status']=='open':
+            write_form(p,related)
+            current_forms.add(form_name(p))
+    for file in FORMS.glob('attempt-p-*.yml'):
+        if file.name not in current_forms:
+            file.unlink()
+    for a in attempts:
+        attempt_page(a,by_id[a['problem']])
+    buttons=''
+    for state,label in [('open','Open'),('solved','Solved'),('all','All')]:
+        n=sum(1 for p in problems if state=='all' or p['status']==state)
+        pressed=str(state=='open').lower()
+        buttons+=f'<button type="button" data-filter="{state}" aria-pressed="{pressed}">{label} <span>{n}</span></button>'
+    page('index.html','The open research archive','An open archive of failed research attempts in physics, chemistry, and mathematics.',fragment('home',status_buttons=buttons,rows=''.join(rows)),'Problems')
+    open_links=''.join(f'<a href="problems/{p["slug"]}.html#attempts"><span class="meta">{p["field"]}</span>{escape(p["title"])}</a>' for p in problems if p['status']=='open')
+    page('contribute.html','Contribute an attempt','Read prior attempts and contribute a new exclusion.',fragment('contribute',open_links=open_links or '<p>All current problems are solved. You can propose a new question below.</p>',proposal=escape(PROPOSE)))
+    page('mission.html','Mission','The scientific purpose, scope, and roadmap for Bootstrap the Science.',fragment('mission'),'Mission')
+    page('scoring.html','Scoring and review','How reviewers assign milestone scores and evaluate new exclusions.',fragment('scoring'),'Scoring')
+
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,114 @@
+{
+  "name": "Attempt on P-001",
+  "description": "Yang–Mills existence and mass gap",
+  "title": "[Attempt P-001] ",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Read the [problem, prior attempts, and rubric](https://qianggao-lab.github.io/bootstrap-the-science/problems/yang-mills.html) before starting the research. Current catalog: no archived records."
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "problem",
+      "attributes": {
+        "label": "Problem ID",
+        "options": [
+          "P-001"
+        ],
+        "default": 0
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "reviewed",
+      "attributes": {
+        "label": "Prior-attempt review",
+        "options": [
+          {
+            "label": "I reviewed the archived attempts and pending submissions before starting this route.",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "prior",
+      "attributes": {
+        "label": "Closest prior work",
+        "description": "List the archived IDs you read and the closest related publication or pending submission. If the archive is empty, say so and give the literature you checked."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "novelty",
+      "attributes": {
+        "label": "New exclusion and significance",
+        "description": "What exact case does your evidence newly rule out? Explain the difference from prior work and a concrete decision this changes."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "route",
+      "attributes": {
+        "label": "Route and assumptions",
+        "description": "State the method, assumptions, parameter regime, and limits."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "check",
+      "attributes": {
+        "label": "Expected check and observed result",
+        "description": "State the criterion, outcome, tolerance or search budget, and what remains possible."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "evidence",
+      "attributes": {
+        "label": "Reproducible evidence",
+        "description": "Attach a note, plot, trace, or data file, link to a versioned artifact, or supply a complete short derivation. Explain how to repeat the check."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "credit",
+      "attributes": {
+        "label": "Credit and provenance",
+        "description": "Identify the contributors, use of AI, who checked the result, and reuse terms for artifacts if applicable."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "milestone",
+      "attributes": {
+        "label": "Proposed milestone (optional)",
+        "description": "Identify a rubric version, milestone, and evidence. The independent reviewer assigns the score."
+      }
+    }
+  ]
+}

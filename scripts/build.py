@@ -137,7 +137,7 @@ def problem_page(p, attempts):
     if 'source' in p:
         label,url=p['source']
         ref=f'<p><a href="{safe_url(url)}">{escape(label)}</a></p>'
-    queue=REPO+'/issues?'+urlencode({'q':f'is:issue is:open "[Attempt {pid}]" in:title'})
+    queue=REPO+'/issues?'+urlencode({'q':f'is:issue is:open "{pid}" in:title,body'})
     start=f'''<section id="attempts"><h2>Prior attempts <small>{len(attempts)}</small></h2>{listing}</section>'''
     if p['status']=='open':
         solution_url=REPO+'/issues/new?'+urlencode({'template':'solution.yml','title':f'[Solution {pid}] ','problem':pid})

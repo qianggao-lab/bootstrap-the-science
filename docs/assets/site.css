@@ -56,6 +56,7 @@ h1 em{font-weight:400;color:var(--green)}
 .plot-switch button{font-size:.86rem;line-height:1.4;color:#bed0c2;background:transparent;border:0;flex:1;padding:6px 3px;border-radius:3px}
 .plot-switch button[aria-pressed="true"]{background:#c4dea9;color:#1b3525;font-weight:600}
 .plot-switch button:hover:not([aria-pressed="true"]){background:#263e33}
+.plot-fallback a{color:inherit}
 .explorer :focus-visible{outline-color:#ddf0b9;outline-offset:1px}
 .archive{border-top:1px solid #a4b3a7;padding:41px 0 0;scroll-margin-top:24px}
 .section-lead{justify-content:space-between;align-items:end;gap:12px}

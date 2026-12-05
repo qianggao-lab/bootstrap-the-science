@@ -10,11 +10,9 @@ def target_problem(issue):
     title = re.match(r'^\[Attempt (P-\d+)\]', issue['title'])
     body = issue.get('body') or ''
     form = re.search(r'^### Problem ID\s*\n\s*(P-\d+)\s*$', body, flags=re.MULTILINE)
-    if title:
-        return title.group(1)
-    if '### Prior-attempt review' in body and form:
+    if form and re.search(r'^### Prior-attempt review\s*$', body, flags=re.MULTILINE):
         return form.group(1)
-    return None
+    return title.group(1) if title else None
 
 
 def main():

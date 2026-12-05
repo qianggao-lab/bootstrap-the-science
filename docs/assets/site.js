@@ -66,4 +66,5 @@ if (stages.length) {
       document.querySelector('.plot-title .mono').textContent = stage ? checks[stage] : 'a, b ∈ [−1, 1]';
     });
   });
+  document.querySelector('.plot-switch').hidden = false;
 }

@@ -28,6 +28,8 @@ The bootstrap analogy supplies a discipline for drawing conclusions. Start with 
 
 ## Admission and progress scoring
 
+[Try the physics demos](https://qianggao-lab.github.io/bootstrap-the-science/physics-demos.html). Test all 32 pairings of a quantum magnet against a numerical energy target, replay a tighter neutrino mass limit from KATRIN, reconstruct an EROS dark matter limit from a count of zero, and test a finite-box argument for a mass gap. Run `python3 docs/data/check_kagome.py` and `python3 docs/data/check_physics.py` to reproduce the checks offline.
+
 Read the archive and pending submissions before starting a route. Acceptance requires a reproducible, nontrivial exclusion that goes beyond the closest archived result and relevant literature. Reviewers assign the highest milestone established on a versioned, problem-specific 0–100 scale and cite the evidence. A separate exclusion count can quantify the new ground covered on a declared finite search space. [Scoring method and worked example](https://qianggao-lab.github.io/bootstrap-the-science/scoring.html).
 
 ## Launch and development

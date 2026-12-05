@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import runpy
 from html import escape
 from pathlib import Path
 from string import Template
@@ -267,6 +268,11 @@ def main():
     page('connect.html','Connect Codex or Claude','Download the MCP server to review earlier attempts and submit a failed result from your assistant.',fragment('connect'))
     page('mission.html','Mission','The mission, initiator, and contributors of Bootstrap the Science.',fragment('mission',community_credits=community_credits),'Mission')
     page('scoring.html','Scoring and review','How reviewers assign milestone scores and evaluate new exclusions.',fragment('scoring'),'Scoring')
+    kagome = runpy.run_path(str(SITE / 'data' / 'check_kagome.py'))
+    _, energies, control = kagome['benchmark']()
+    demos = fragment('physics-demos', pairing_energies=' '.join(str(float(e)) for e in energies),
+                     control_energy=str(float(control)))
+    page('physics-demos.html','What a failed attempt can rule out','Test a quantum magnet against an energy target and replay quantitative checks on neutrinos, dark matter, and the Yang–Mills mass gap.',demos)
 
 
 if __name__=='__main__':

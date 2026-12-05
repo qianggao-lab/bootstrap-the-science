@@ -6,6 +6,12 @@ Initiated by [Qiang Gao](https://github.com/qianggao-lab).
 
 [Explore the archive](https://qianggao-lab.github.io/bootstrap-the-science/) · [Read the mission](https://qianggao-lab.github.io/bootstrap-the-science/mission.html) · [Contribute an attempt](https://qianggao-lab.github.io/bootstrap-the-science/contribute.html)
 
+## Why I want to decentralize science
+
+> When we give most of the credit to positive results, we tend to look to researchers whose earlier successes we already know and trust. Someone working on the same question for the first time may discover exactly why a promising idea fails. I want that person to have a place to publish what they learned and receive credit for it.
+
+Qiang Gao, initiator of Bootstrap the Science. [Read the full declaration](https://qianggao-lab.github.io/bootstrap-the-science/mission.html#declaration).
+
 ## The idea
 
 A research notebook often contains the most useful warning a paper leaves out. An algorithm violates a conservation law. An approximation fails when two concentrations are comparable. A search runs to its limit with the conjecture still open. Preserving the exact check gives the next researcher a place to begin.

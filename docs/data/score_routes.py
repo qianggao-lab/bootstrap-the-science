@@ -71,6 +71,20 @@ def route_shortfall(required, old_upper, new_upper):
     return max(0, required - old_upper), max(0, required - new_upper)
 
 
+# Alcock et al., arXiv:astro-ph/0001272, Table 7. Each number is an
+# event's additive contribution to the optical-depth estimate, in units of 1e-9.
+MACHO_EVENT_WEIGHTS = {
+    'A': {7: 10.7, 23: 9.1},
+    'B': {7: 8.7, 23: 7.4},
+}
+
+
+def macho_correction(selection, removed, already_removed=()):
+    """Decrease in the original estimate from newly removed candidates."""
+    weights = MACHO_EVENT_WEIGHTS[selection]
+    return sum(weights[event] for event in set(removed).difference(already_removed))
+
+
 def route_scores():
     first_mass, later_mass = 0.80, 0.45
     old_fraction, new_fraction = eros_bounds()
@@ -147,6 +161,15 @@ def agent_coverage(sides):
 
 
 if __name__ == '__main__':
+    for selection in MACHO_EVENT_WEIGHTS:
+        event_23 = macho_correction(selection, [23])
+        event_7 = macho_correction(selection, [7], already_removed=[23])
+        both = macho_correction(selection, [23, 7])
+        repeat = macho_correction(selection, [7], already_removed=[23, 7])
+        print(f'MACHO selection {selection}, decrease in optical depth (×10⁻⁹): '
+              f'remove #23 = {event_23:.1f}, then #7 = {event_7:.1f}, '
+              f'combined = {both:.1f}, repeat #7 = {repeat:.1f}. '
+              f'#7 has a {100 * (event_7 / event_23 - 1):.1f}% larger effect.')
     old_upper, new_upper = eros_bounds()
     for required in (0.05, 0.20, 0.50):
         before, after = route_shortfall(required, old_upper, new_upper)

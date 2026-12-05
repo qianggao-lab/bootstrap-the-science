@@ -197,8 +197,8 @@ details summary{cursor:pointer}
 .demo-scale b{position:absolute;top:-4px;height:17px;border-left:2px solid var(--ink)}
 .demo-check>.demo-caption,.demo-close .demo-caption{margin-top:14px}
 .demo-yield{font-weight:600;margin-top:15px}
-.kagome-figure{margin-top:16px}
-.kagome-figure img{width:100%;height:auto;display:block}
+.kagome-figure,.score-figure{margin-top:16px}
+.kagome-figure img,.score-figure img{width:100%;height:auto;display:block}
 .demo-close{border-top:1px solid var(--line);padding:35px 0 60px}
 .demo-close .delivery-options{margin:18px 0}
 @media(max-width:750px){.demo-case,.demo-budget{grid-template-columns:1fr;gap:18px}.demo-invite{flex-wrap:wrap;gap:14px}.demo-intro{padding-bottom:22px}}

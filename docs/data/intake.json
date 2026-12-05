@@ -1,0 +1,27 @@
+{
+  "P-001": {
+    "status": "open",
+    "snapshot": "ead54fbdb3700b2537e012b93ea73f4aa7b4b6b45d486b070237274f13bc026e",
+    "slug": "yang-mills"
+  },
+  "P-002": {
+    "status": "open",
+    "snapshot": "99a4ee3d51b91978bb2e171f340245162753b8687219fcc9afa15ea50f843b1a",
+    "slug": "lennard-jones-38"
+  },
+  "P-003": {
+    "status": "open",
+    "snapshot": "f52643b5dc2b247c0982bb1a41b2834a822820dc54401e643c780dde0b6f839b",
+    "slug": "collatz"
+  },
+  "P-004": {
+    "status": "solved",
+    "snapshot": "3cd89c2d95611087733b06292023b5ad245632481047fcf5f4e8ed95332cf04c",
+    "slug": "oscillator"
+  },
+  "P-005": {
+    "status": "solved",
+    "snapshot": "f5828f6e3def6672d1075ad0bb8ae71609b1d45abf7375a93e02ce2148a2bc79",
+    "slug": "ligand-binding"
+  }
+}

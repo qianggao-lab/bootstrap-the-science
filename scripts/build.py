@@ -1,4 +1,5 @@
 """Render the catalog, permanent record pages, and current GitHub intake forms."""
+import hashlib
 import json
 import re
 from html import escape
@@ -223,14 +224,19 @@ def main():
     validate(problems,attempts)
     by_id={p['id']:p for p in problems}
     current_forms=set()
+    intake={}
     rows=[]
     for p in problems:
         related=[a for a in attempts if a['problem']==p['id']]
+        reviewed=json.dumps({'problem':p,'attempts':related},sort_keys=True,ensure_ascii=False,separators=(',',':'))
+        snapshot=hashlib.sha256(reviewed.encode()).hexdigest()
+        intake[p['id']]={'status':p['status'],'snapshot':snapshot,'slug':p['slug']}
         rows.append(row(p,related))
         problem_page(p,related)
         if p['status']=='open':
             write_form(p,related)
             current_forms.add(form_name(p))
+    (SITE/'data/intake.json').write_text(json.dumps(intake,indent=2)+'\n')
     for file in FORMS.glob('attempt-p-*.yml'):
         if file.name not in current_forms:
             file.unlink()

@@ -1,7 +1,7 @@
 {
   "P-001": {
     "status": "open",
-    "snapshot": "ead54fbdb3700b2537e012b93ea73f4aa7b4b6b45d486b070237274f13bc026e",
+    "snapshot": "5fda4e944e8b93bf1bed662369190a0999e443fab92e9d5cb0ab2744f42b6bbe",
     "slug": "yang-mills"
   },
   "P-002": {
@@ -23,5 +23,20 @@
     "status": "solved",
     "snapshot": "f5828f6e3def6672d1075ad0bb8ae71609b1d45abf7375a93e02ce2148a2bc79",
     "slug": "ligand-binding"
+  },
+  "P-006": {
+    "status": "open",
+    "snapshot": "307ee79646c605b3800a09fe3ae9557448a197714296112aacecbf3846d7de00",
+    "slug": "compact-halo-dark-matter"
+  },
+  "P-007": {
+    "status": "open",
+    "snapshot": "33ccaa8691bcb9ff2d8dbc50a2a70867c4ba4c799028d8ab43f8e880336e3d2f",
+    "slug": "direct-neutrino-mass"
+  },
+  "P-008": {
+    "status": "open",
+    "snapshot": "ed8a0ab0d9f3c30564b3ea451b09a3bf8a20c242d7e12ff1b5bcea65f4dccbdd",
+    "slug": "kagome-spin-gap"
   }
 }

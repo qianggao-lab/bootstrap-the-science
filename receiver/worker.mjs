@@ -69,8 +69,9 @@ async function readSubmission(request) {
   const fields={problem,snapshot,credit:textField(form,'credit',200),check:textField(form,'check',4000),
     novelty:textField(form,'novelty',4000),evidence:textField(form,'evidence',4000,false),reviewed:true};
   const files=form.getAll('file');
-  if (files.length>1 || (files.length && typeof files[0]==='string')) fail(400,'Attach one evidence file or provide a link.');
-  const file=files[0];
+  // Some multipart parsers return an empty string for an unselected file input.
+  if (files.length>1 || (typeof files[0]==='string' && files[0]!=='')) fail(400,'Attach one evidence file or provide a link.');
+  const file=files[0] || null;
   if (file && file.size>FILE_LIMIT) fail(413,'Files are limited to 1 MiB. Link to larger evidence in the evidence field.');
   if (file?.name && !file.size) fail(400,'The selected file is empty.');
   if (!fields.evidence && !file?.size) fail(400,'Add evidence text, a link, or a file so a reviewer can check the result.');

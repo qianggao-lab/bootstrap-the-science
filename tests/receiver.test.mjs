@@ -81,7 +81,7 @@ test('reviewed evidence reaches only the owner, retry is idempotent, and removal
 
 test('parallel submissions compete for the same final space and preserve all earlier records', async t => {
   const {submit,inbox,remove} = fixture(t);
-  const linked=await submit();
+  const linked=await submit({file:''});
   assert.equal(linked.status,201);
   for (let i=0;i<23;i++) assert.equal((await submit({credit:'Author '+i}, FILE_LIMIT)).status,201);
   const competition=await Promise.all([submit({credit:'A'},FILE_LIMIT),submit({credit:'B'},FILE_LIMIT)]);

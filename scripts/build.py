@@ -300,8 +300,18 @@ def main():
         steps = ' → '.join(map(str, order))
         levels = ' → '.join(f'{percent:g}%' for percent in coverage)
         ai_rows.append(f'<tr><th scope="row">{steps}</th><td>{levels}</td><td>{mean:.2f}</td></tr>')
-    page('scoring.html','Scoring and review','How reviewers assign milestone scores and evaluate new exclusions.',
-         fragment('scoring', ai_rows=''.join(ai_rows)),'Scoring')
+    old_upper, new_upper = scoring['eros_bounds']()
+    decision_rows = []
+    for required in (.05, .20, .50):
+        before, after = scoring['route_shortfall'](required, old_upper, new_upper)
+        status = 'Already excluded' if before > 0 else 'Newly excluded' if after > 0 else 'Still viable'
+        decision_rows.append(f'<tr><th scope="row">At least {required:.0%}</th><td>{100*before:.2f}</td>'
+                             f'<td>{100*after:.2f}</td><td>{status}</td></tr>')
+    _, main_shortfall = scoring['route_shortfall'](.20, old_upper, new_upper)
+    page('scoring.html','Scoring and review','How reviewers score a newly closed route, its scientific consequences, and its effect on research decisions.',
+         fragment('scoring', ai_rows=''.join(ai_rows), decision_rows=''.join(decision_rows),
+                  old_limit=f'{100*old_upper:.2f}', new_limit=f'{100*new_upper:.2f}',
+                  main_shortfall=f'{100*main_shortfall:.2f}'),'Scoring')
     kagome = runpy.run_path(str(SITE / 'data' / 'check_kagome.py'))
     _, energies, control = kagome['benchmark']()
     demos = fragment('physics-demos', pairing_energies=' '.join(str(float(e)) for e in energies),

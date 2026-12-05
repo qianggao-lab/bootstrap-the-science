@@ -68,6 +68,18 @@ function updateHalo() {
     : 'A ' + percent + '% halo fraction is compatible with zero detections at 95% confidence under this model.';
   document.getElementById('halo-value').textContent = percent + '%';
   showResult(haloCheck, display + '%', expected.toFixed(2) + ' events expected. ' + verdict);
+  const oldUpper = -100 * Math.log(0.05) / 7;
+  const newUpper = -100 * Math.log(0.05) / 39;
+  const miss = Math.max(0, percent - newUpper);
+  let decision = 'remains viable under this check and has zero shortfall.';
+  if (percent > oldUpper) {
+    decision = 'was already excluded by the earlier limit. The new shortfall is ' + miss.toFixed(2) +
+      ' percentage points. This adds no second closure.';
+  } else if (miss > 0) {
+    decision = 'was viable under the earlier limit. It is now ' + miss.toFixed(2) +
+      ' percentage points short at 95% confidence.';
+  }
+  document.getElementById('halo-shortfall').textContent = 'A route needing at least ' + percent + '% ' + decision;
 }
 
 function updateBudget() {

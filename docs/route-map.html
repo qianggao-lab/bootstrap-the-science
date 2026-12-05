@@ -11,8 +11,9 @@
     <p>Start at the proposed route, apply its necessary check, and follow the two branches. Each score measures the new ground excluded within the named comparison.</p>
     <div class="demo-jumps" aria-label="Jump to a route"><a href="#kagome-48">Kagome magnet · 48 spins</a><a href="#kagome-12">Kagome magnet · 12 spins</a><a href="#neutrinos">Neutrino mass · KATRIN</a><a href="#dark-matter">Compact dark matter · EROS</a><a href="#mass-gap">Yang–Mills · finite-box inference</a></div>
   </div>
-  <section class="demo-method"><h2>How the points work</h2>
-    <p>Fix the candidate set and its measure. Award 100 × newly excluded count or width ÷ original count or width. A repeat earns zero. Conditional coverage can also be reported against the survivors. The fixed denominator lets successive exclusions add up without double counting.</p>
+  <section class="demo-method"><h2>How to value a closed route</h2>
+    <p>When the full set of routes is unknown, score the change in what a specific explanation can account for. One microlensing result, for instance, leaves a previously viable dark-matter explanation 12.32 percentage points short of the halo mass it needs to explain. <a href="scoring.html#open-route">See the open-problem calculation</a></p>
+    <p>For comparisons within a specified set, fix the candidate set and its measure. Award 100 × newly excluded count or width ÷ original count or width. A repeat earns zero. The fixed denominator lets successive exclusions add up without double counting.</p>
     <p>These are retrospective comparisons with the named baselines. A resubmission of the same evidence earns zero new exclusion points today. Each diagram states whether closure follows from exact reasoning, a numerical benchmark, or a statistical limit.</p>
     <div class="delivery-options"><a href="data/score_routes.py" download>Download the score calculation</a><a href="assets/kagome-route-map.png" download>Download the 48-spin figure</a><a href="scoring.html#exclusion-points">Read the scoring rules</a><a href="scoring.html#ai-evaluation">Compare AI research trajectories</a></div>
   </section>
@@ -52,7 +53,7 @@
           <div class="route-survives"><h3><span aria-hidden="true">→</span> Survives this check</h3><p>A 5% fraction survives. Other lens masses and halo models require their own check.</p></div></div></div>
           <table class="route-scores"><caption>Exclusion points · halo fraction</caption>
           <thead><tr><th scope="col">Archive step</th><th scope="col">New / original</th><th scope="col">Score / 100</th></tr></thead><tbody><tr><th scope="row">Add the EROS-2 exposure</th><td>0.351148 / 0.427962</td><td>82.051</td></tr><tr><th scope="row">Reapply the same exposure</th><td>0 / 0.427962</td><td>0</td></tr></tbody></table>
-          <p>The absolute gain is about 35.11 percentage points of halo fraction. Dividing the unrounded gain by the baseline width gives the score.</p><p class="route-sources"><a href="https://arxiv.org/html/astro-ph/0607207#S8.E16">EROS analysis · equations 16–18</a> · <a href="physics-demos.html#dark-matter">Explore the event count</a></p></section><section class="route-case" id="mass-gap" aria-labelledby="mass-gap-title">
+          <p>The absolute gain is about 35.11 percentage points of halo fraction. Dividing the unrounded gain by the baseline width gives the score.</p><p class="route-sources"><a href="https://arxiv.org/html/astro-ph/0607207#S8.E16">EROS analysis · equations 16–18</a> · <a href="scoring.html#open-route">Value of closing the 20% route</a> · <a href="physics-demos.html#dark-matter">Explore the event count</a></p></section><section class="route-case" id="mass-gap" aria-labelledby="mass-gap-title">
           <h2 id="mass-gap-title">Yang–Mills · finite-box inference</h2>
           <p>Four proposed positive energy floors for a free massless periodic wave in natural units: 0.05, 0.10, 0.15, and 0.20. All survive at box side 16.</p>
           <div class="route-tree"><div class="route-trunk"><div><h3>Prior evidence</h3><p>A finite box can give a positive lowest nonzero mode even for a free massless wave.</p></div>

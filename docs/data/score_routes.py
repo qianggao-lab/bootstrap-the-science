@@ -3,7 +3,7 @@ Each ledger uses a fixed domain and nested sets of survivors; before and after a
 counts or linear interval widths. In a general archive, subtract the union of all
 prior exclusions before measuring a newly closed region.
 """
-from math import log, pi
+from math import exp, log, pi
 from typing import NamedTuple
 
 
@@ -61,9 +61,19 @@ def kagome48():
         f'Target-shortfall score: {gain:.2f}/100. The previous miss beyond tolerance was {previous:.6f} J per spin. The new miss is {misses[-1]:.6f}. The residual exceeds three quoted statistical errors. The tolerance and ordering were chosen retrospectively. This comparison tests the reported settings only.')
 
 
+def eros_bounds():
+    """One-sided 95% upper fractions for zero LMC events at 0.4 solar masses."""
+    return -log(.05)/7, -log(.05)/39
+
+
+def route_shortfall(required, old_upper, new_upper):
+    """A route needs at least 'required'. Return its shortfalls in the input unit."""
+    return max(0, required - old_upper), max(0, required - new_upper)
+
+
 def route_scores():
     first_mass, later_mass = 0.80, 0.45
-    old_fraction, new_fraction = -log(.05)/7, -log(.05)/39
+    old_fraction, new_fraction = eros_bounds()
     floors = [.05, .10, .15, .20]
     box_steps = []
     before = len(floors)
@@ -102,7 +112,7 @@ def route_scores():
             'A 5% fraction survives. Other lens masses and halo models require their own check.',
             'Survives this check',
             [Step('Add the EROS-2 exposure', old_fraction, new_fraction), Step('Reapply the same exposure', new_fraction, new_fraction)],
-            [('EROS analysis · equations 16–18', 'https://arxiv.org/html/astro-ph/0607207#S8.E16'), ('Explore the event count', 'physics-demos.html#dark-matter')],
+            [('EROS analysis · equations 16–18', 'https://arxiv.org/html/astro-ph/0607207#S8.E16'), ('Value of closing the 20% route', 'scoring.html#open-route'), ('Explore the event count', 'physics-demos.html#dark-matter')],
             'The absolute gain is about 35.11 percentage points of halo fraction. Dividing the unrounded gain by the baseline width gives the score.'),
         Route('mass-gap', 'Yang–Mills · finite-box inference', len(floors), 'floors',
             'Four proposed positive energy floors for a free massless periodic wave in natural units: 0.05, 0.10, 0.15, and 0.20. All survive at box side 16.',
@@ -137,6 +147,13 @@ def agent_coverage(sides):
 
 
 if __name__ == '__main__':
+    old_upper, new_upper = eros_bounds()
+    for required in (0.05, 0.20, 0.50):
+        before, after = route_shortfall(required, old_upper, new_upper)
+        print(f'EROS route requiring at least {required:.0%}: shortfall '
+              f'{100*before:.2f} → {100*after:.2f} percentage points; '
+              f'new closure = {before == 0 and after > 0}.')
+    print(f'At f = 0.20: P(zero) = {exp(-7*.20):.3%} before, {exp(-39*.20):.4%} after.')
     for route in route_scores():
         print(route.title)
         for step in route.steps:

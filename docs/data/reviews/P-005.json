@@ -1,0 +1,61 @@
+{
+  "problem": {
+    "id": "P-005",
+    "slug": "ligand-binding",
+    "field": "Chemistry",
+    "title": "Binding with a finite supply of ligand",
+    "topic": "Chemical equilibrium",
+    "status": "solved",
+    "teaching": true,
+    "summary": "Determine the equilibrium bound fraction when binding appreciably depletes the free ligand.",
+    "statement": "For ideal 1:1 equilibrium binding P + L ⇌ PL with positive total concentrations and dissociation constant Kd, find a physical bound fraction that satisfies both mass balances and the equilibrium law.",
+    "solution": {
+      "title": "The mass-balance root",
+      "text": [
+        "Let x be the bound-complex concentration, P and L the total concentrations, and K the dissociation constant. Mass action gives Kx = (P − x)(L − x). Set s = P + L + K.",
+        "The physical root is x = 2PL/(s + √(s² − 4PL)). It lies between zero and min(P,L), and the bound fraction is x/P. This solves the stated equilibrium model across its positive-input domain."
+      ],
+      "credit": "Standard equilibrium calculation · teaching collection"
+    },
+    "rubric": {
+      "version": 1,
+      "route": "Equilibrium occupancy",
+      "levels": [
+        [
+          0,
+          "Specify a candidate bound fraction."
+        ],
+        [
+          25,
+          "Recover L/(K + L) in the limit P → 0 at fixed positive L and K."
+        ],
+        [
+          100,
+          "Also satisfy both mass balances and the equilibrium law throughout the stated domain."
+        ]
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "id": "A-002",
+      "problem": "P-005",
+      "slug": "ligand-depletion",
+      "title": "Total ligand overestimates occupancy",
+      "kind": "Numerical mismatch",
+      "review": "Worked example",
+      "credit": "Bootstrap the Science teaching collection",
+      "route": "Replace free ligand concentration with total ligand in the one-site binding formula.",
+      "assumptions": "Ideal 1:1 binding at equilibrium, total protein and ligand both 1 µM, and Kd = 0.1 µM. Preselect an absolute occupancy-error tolerance of 0.05.",
+      "check": "Compare the approximate fraction L/(Kd + L) with the physical solution of Kd × [PL] = (P − [PL])(L − [PL]).",
+      "observation": "The approximation predicts 0.909091 occupancy. The mass-balance root gives 0.729844. The absolute error of 0.179247 exceeds the tolerance.",
+      "excluded": "At these concentrations, substituting total ligand fails the stated accuracy target. One parameter point also refutes a claim of that accuracy across all concentrations.",
+      "remaining": "The approximation approaches the exact fraction as protein concentration tends to zero at fixed total ligand and Kd. The check leaves its useful concentration range open.",
+      "prior": "This worked comparison illustrates depletion in the standard one-site binding model.",
+      "score": 25,
+      "rubric_version": 1,
+      "score_reason": "The approximation recovers the dilute-protein limit. It fails the full equilibrium condition at the tested point."
+    }
+  ],
+  "snapshot": "f5828f6e3def6672d1075ad0bb8ae71609b1d45abf7375a93e02ce2148a2bc79"
+}

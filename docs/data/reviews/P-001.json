@@ -1,0 +1,40 @@
+{
+  "problem": {
+    "id": "P-001",
+    "slug": "yang-mills",
+    "field": "Physics",
+    "title": "Yang–Mills existence and mass gap",
+    "topic": "Quantum field theory",
+    "status": "open",
+    "summary": "Can a quantum field theory built from the Yang–Mills equations have a rigorously positive mass gap?",
+    "statement": "Construct a nontrivial quantum Yang–Mills theory on four-dimensional Euclidean space for every compact simple gauge group, satisfying the axioms in the Clay problem statement, and prove a strictly positive mass gap. A gap means the lightest excitation sits a positive energy above the vacuum.",
+    "source": [
+      "Official problem statement · Clay Mathematics Institute",
+      "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
+    ],
+    "rubric": {
+      "version": 1,
+      "route": "Continuum construction",
+      "levels": [
+        [
+          0,
+          "Numerics or finite-regulator evidence only."
+        ],
+        [
+          25,
+          "Prove a strictly positive gap uniform in spatial volume at a specified fixed lattice spacing for one compact simple group."
+        ],
+        [
+          60,
+          "Extend the bound to a strictly positive lower bound in physical units along an explicitly tuned continuum-limit sequence for that group."
+        ],
+        [
+          100,
+          "Meet the complete existence and mass-gap conditions in the official problem statement for every compact simple gauge group."
+        ]
+      ]
+    }
+  },
+  "attempts": [],
+  "snapshot": "ead54fbdb3700b2537e012b93ea73f4aa7b4b6b45d486b070237274f13bc026e"
+}

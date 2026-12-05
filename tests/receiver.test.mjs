@@ -2,25 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import handler, {FILE_LIMIT, TOTAL_LIMIT} from '../receiver/worker.mjs';
 
-// Match R2's conditional-write result: a failed condition returns null.
-class MemoryBucket {
-  objects = new Map();
-  revision = 0;
-  async get(key) { return this.objects.get(key) ?? null; }
-  async head(key) { return this.objects.get(key) ?? null; }
-  async put(key, body, options = {}) {
-    const existing = this.objects.get(key);
-    const condition = options.onlyIf;
-    if (condition instanceof Headers && condition.get('If-None-Match') === '*' && existing) return null;
-    if (condition?.etagMatches && existing?.etag !== condition.etagMatches) return null;
-    const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body.slice();
-    const object = {etag: String(++this.revision), size: bytes.length,
-      json: async () => JSON.parse(new TextDecoder().decode(bytes)),
-      arrayBuffer: async () => bytes.slice().buffer};
-    this.objects.set(key, object);
-    return object;
-  }
-}
+import {MemoryBucket} from './memory-bucket.mjs';
+
 const snapshot = 'f'.repeat(64);
 const base = 'https://receiver.example';
 const owner = {'oai-authenticated-user-id':'owner', 'oai-authenticated-user-email':'editor@example.org'};

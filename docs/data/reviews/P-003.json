@@ -1,0 +1,60 @@
+{
+  "problem": {
+    "id": "P-003",
+    "slug": "collatz",
+    "field": "Mathematics",
+    "title": "The Collatz conjecture",
+    "topic": "Number theory",
+    "status": "open",
+    "summary": "Does repeatedly applying the odd and even rules bring every positive integer to 1?",
+    "statement": "Starting with any positive integer n, divide by two when n is even and replace n with 3n + 1 when n is odd. Prove that every starting value reaches 1, or provide a rigorous counterexample. One proof strategy is to show that each n greater than 1 eventually falls below its starting value.",
+    "source": [
+      "Almost all orbits of the Collatz map attain almost bounded values · Terence Tao",
+      "https://arxiv.org/abs/1909.03562"
+    ],
+    "rubric": {
+      "version": 1,
+      "route": "Descent argument",
+      "levels": [
+        [
+          0,
+          "Only finitely many starting integers have been checked."
+        ],
+        [
+          25,
+          "Prove eventual descent below the start for all n > 1 in a specified infinite residue class."
+        ],
+        [
+          60,
+          "Prove eventual descent below the start for a set of natural density one."
+        ],
+        [
+          100,
+          "Prove convergence for every positive integer or rigorously establish a counterexample."
+        ]
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "id": "A-003",
+      "problem": "P-003",
+      "slug": "collatz-finite-scan",
+      "title": "A finite search for a Collatz counterexample",
+      "kind": "Bounded search",
+      "review": "Worked example",
+      "credit": "Bootstrap the Science teaching collection",
+      "route": "Look for a counterexample by following every orbit with a starting value from 1 through 1,000.",
+      "assumptions": "Use exact positive integers and the unaccelerated odd and even rules. Count one rule application as one step. Stop at the first visit to 1, with a cap of 1,000 steps per start.",
+      "check": "Record any start that fails to reach 1 within the budget. A finite timeout would require follow-up to distinguish a long trajectory from a counterexample.",
+      "observation": "All 1,000 starts reach 1. The longest run takes 178 steps from 871. No trajectory hits the cap.",
+      "excluded": "Every initial value in this finite set is excluded as a counterexample. The run supplies no universal descent argument.",
+      "remaining": "Starting values outside the sample and proof strategies covering infinitely many integers remain open under this check.",
+      "prior": "Much larger computational verifications already exist. A repeat of this scan would qualify as reproduction of the example, with no new research exclusion.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "The finite scan reaches the baseline of the descent rubric. The first positive milestone requires a proof for an infinite residue class."
+    }
+  ],
+  "snapshot": "f52643b5dc2b247c0982bb1a41b2834a822820dc54401e643c780dde0b6f839b"
+}

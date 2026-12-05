@@ -165,7 +165,7 @@ def problem_page(p, attempts, snapshot):
         <div class="review-gate">
           <input id="reviewed" type="checkbox" form="direct-upload" name="reviewed" value="yes" required aria-controls="delivery"><label for="reviewed">I reviewed the earlier attempts for this problem before starting my route.</label>
           <div id="delivery">{fragment('upload',inbox=INBOX,pid=pid,snapshot=snapshot)}
-            <details><summary>Other ways to submit</summary><div class="delivery-options"><a href="{REPO}/issues/new?template={form_name(p)}">Open the public GitHub form</a><a href="{email}">Draft an email to Qiang Gao</a></div></details>
+            <details><summary>Other ways to submit</summary><div class="delivery-options"><a href="../connect.html">Connect Codex or Claude</a><a href="{REPO}/issues/new?template={form_name(p)}">Open the public GitHub form</a><a href="{email}">Draft an email to Qiang Gao</a></div></details>
           </div></div><p id="upload-receipt" role="status" tabindex="-1" hidden></p>
         <p class="micro">Have a solution to the full problem? <a href="{escape(solution_url)}">Report a solution</a></p></section>'''
     else:
@@ -224,11 +224,15 @@ def main():
     by_id={p['id']:p for p in problems}
     current_forms=set()
     intake={}
+    review_dir=SITE/'data'/'reviews'
+    review_dir.mkdir(exist_ok=True)
     rows=[]
     for p in problems:
         related=[a for a in attempts if a['problem']==p['id']]
-        reviewed=json.dumps({'problem':p,'attempts':related},sort_keys=True,ensure_ascii=False,separators=(',',':'))
+        review={'problem':p,'attempts':related}
+        reviewed=json.dumps(review,sort_keys=True,ensure_ascii=False,separators=(',',':'))
         snapshot=hashlib.sha256(reviewed.encode()).hexdigest()
+        (review_dir/f'{p["id"]}.json').write_text(json.dumps({**review,'snapshot':snapshot},ensure_ascii=False,indent=2)+'\n')
         intake[p['id']]={'status':p['status'],'snapshot':snapshot,'slug':p['slug']}
         rows.append(row(p,related))
         problem_page(p,related,snapshot)
@@ -260,6 +264,7 @@ def main():
         for a in attempts if a['review'] == 'Independently checked'
     ]
     community_credits = '<ul>'+''.join(credits)+'</ul>' if credits else ''
+    page('connect.html','Connect Codex or Claude','Download the MCP server to review earlier attempts and submit a failed result from your assistant.',fragment('connect'))
     page('mission.html','Mission','The mission, initiator, and contributors of Bootstrap the Science.',fragment('mission',community_credits=community_credits),'Mission')
     page('scoring.html','Scoring and review','How reviewers assign milestone scores and evaluate new exclusions.',fragment('scoring'),'Scoring')
 

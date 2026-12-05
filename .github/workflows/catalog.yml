@@ -17,6 +17,9 @@ jobs:
       - run: node --test tests/receiver.test.mjs
       - run: python3 docs/data/check_examples.py
       - run: python3 scripts/build.py
+      - run: npm ci --prefix mcp
+      - run: npm run build --prefix mcp
+      - run: npm test --prefix mcp
       - run: git diff --exit-code && test -z "$(git ls-files --others --exclude-standard)"
       - run: python3 scripts/check_history.py "$BASE_COMMIT"
         env:

@@ -143,6 +143,10 @@ footer{border-top:1px solid var(--line)}
 .upload-form .button{justify-self:start;white-space:normal}
 .upload-form p{margin:.4rem 0}
 .upload-form button:disabled{cursor:wait;opacity:.7}
+.reading pre{overflow-x:auto;padding:.85rem 1rem;border:1px solid var(--line);border-radius:4px;background:#eef2ea;font:.9rem/1.6 var(--mono)}
+.reading pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+.reading .actions{flex-wrap:wrap}
+.reading .actions .button{white-space:normal;text-align:center}
 #upload-status:empty{display:none}
 #upload-status,#upload-receipt{overflow-wrap:anywhere}
 #upload-receipt{border-left:3px solid var(--green);padding:.8rem 1rem;background:#eef2ea}

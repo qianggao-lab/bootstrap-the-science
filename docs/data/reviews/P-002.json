@@ -1,0 +1,63 @@
+{
+  "problem": {
+    "id": "P-002",
+    "slug": "lennard-jones-38",
+    "field": "Chemistry",
+    "title": "Certifying a 38-atom cluster minimum",
+    "topic": "Chemical physics",
+    "status": "open",
+    "summary": "How tightly can a rigorous bound certify the minimum energy of a 38-particle Lennard–Jones cluster?",
+    "statement": "For 38 identical particles in free three-dimensional space, use the pair potential 4(r⁻¹² − r⁻⁶) in reduced units. The Cambridge Cluster Database lists a truncated-octahedral structure with energy approximately −173.928427. This archive challenge asks for independently checkable upper and global lower bounds on the minimum, within 0.0001 reduced energy units of each other. A published certificate meeting the target can resolve the challenge.",
+    "source": [
+      "Candidate energies · Cambridge Cluster Database",
+      "https://www-wales.ch.cam.ac.uk/~wales/CCD/jon/structures/LJ/tables.150.html"
+    ],
+    "rubric": {
+      "version": 1,
+      "route": "Certified energy interval",
+      "levels": [
+        [
+          0,
+          "A candidate configuration or a local bound alone."
+        ],
+        [
+          25,
+          "Produce a feasible upper bound U and rigorous global lower bound L with U − L ≤ 1 reduced energy unit."
+        ],
+        [
+          60,
+          "Tighten the certified width U − L to at most 0.01."
+        ],
+        [
+          100,
+          "Tighten the certified width to at most 0.0001, including verified rounding bounds and independently inspectable evidence."
+        ]
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "id": "A-004",
+      "problem": "P-002",
+      "slug": "cluster-geometry-comparison",
+      "title": "A lower-energy geometry rules out an LJ₃₈ candidate",
+      "kind": "Energy comparison",
+      "review": "Literature baseline",
+      "credit": "Coordinates and reference energies from the Cambridge Cluster Database. Original landscape analysis by J. P. K. Doye, D. J. Wales, and M. A. Miller. Interval calculation by Bootstrap the Science.",
+      "route": "Consider the reported incomplete Mackay icosahedron as a candidate for the minimum-energy 38-particle structure.",
+      "assumptions": "Isolated cluster with identical particles, reduced units, and the untruncated Lennard–Jones 12–6 pair potential. Treat each supplied decimal coordinate as an exact rational number.",
+      "check": "Evaluate all 703 pair terms for each published geometry. Round each exact pair energy both down and up to units of 10⁻¹² and sum the two bounds. A feasible competitor with a strictly lower upper energy bound excludes the higher-energy geometry.",
+      "observation": "The incomplete icosahedral candidate is higher than the truncated octahedron by between 0.676048095419 and 0.676048096825 reduced energy units for the supplied coordinate files. The intervals are disjoint.",
+      "excluded": "The supplied incomplete icosahedral configuration cannot be the global minimum of the specified 38-particle model. Its competitor is an explicit lower-energy witness.",
+      "remaining": "A pairwise comparison leaves a global lower bound on all configurations open. It also leaves the behavior of other icosahedral configurations or other interaction potentials open.",
+      "prior": "The published landscape analysis and database already identify these configurations and their energy ordering. This catalog entry records that known comparison so future contributors can identify genuinely new exclusions.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "These feasible configurations give upper bounds on the true minimum. The first positive milestone requires a rigorous global lower bound as well.",
+      "source_url": "https://www-wales.ch.cam.ac.uk/pdf/JCP.109.8143.pdf",
+      "coordinates_url": "https://www-wales.ch.cam.ac.uk/~wales/CCD/jon/structures/LJ/tables.150.html",
+      "check_file": "check_cluster.py"
+    }
+  ],
+  "snapshot": "99a4ee3d51b91978bb2e171f340245162753b8687219fcc9afa15ea50f843b1a"
+}

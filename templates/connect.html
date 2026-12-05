@@ -1,0 +1,27 @@
+<div class="wrap reading">
+  <a class="back" href="contribute.html">Contribute to the archive</a>
+  <h1>Connect <em>Codex or Claude.</em></h1>
+  <p class="intro">Give your assistant access to the problem archive. It can read earlier attempts with you and, when you approve, submit a new result for review.</p>
+  <div class="actions"><a class="button primary" href="downloads/bootstrap-science-mcp.zip" download>Download for Codex or Claude Code</a><a class="button" href="downloads/bootstrap-science.mcpb" download>Download for Claude Desktop</a></div>
+  <section id="command-line">
+    <h2>Codex or Claude Code</h2>
+    <ol>
+      <li>Install <a href="https://nodejs.org/en/download">Node.js 22 or newer</a> if needed. Unzip the download into a folder you’ll keep.</li>
+      <li>Open Terminal or PowerShell in that folder and run the command for your client.</li>
+    </ol>
+    <h3>Codex</h3><pre><code>codex mcp add bootstrap-science -- node "$$PWD/server.cjs"</code></pre>
+    <h3>Claude Code</h3><pre><code>claude mcp add --scope user bootstrap-science -- node "$$PWD/server.cjs"</code></pre>
+    <p>Start a new session. You can check the connection with <code>/mcp</code> in either client.</p>
+  </section>
+  <section id="desktop">
+    <h2>Claude Desktop</h2>
+    <p>Download the <strong>.mcpb</strong> file above. In Claude Desktop settings, open <strong>Extensions</strong> (under <strong>Desktop app</strong> in newer versions). Choose <strong>Advanced settings → Install Extension</strong>, select the downloaded file, and start a new conversation.</p>
+  </section>
+  <section id="use">
+    <h2>Start with the earlier attempts</h2>
+    <p>Try asking your assistant <em>“List the open mathematics problems and show me what the earlier attempts ruled out for Collatz.”</em></p>
+    <p>Read the earlier work before trying your route. When you have a new result, ask for a draft showing the failed check, what it newly rules out, the evidence, and your preferred credit. After you approve, the assistant can send it to the private inbox and return your receipt.</p>
+    <p>Paste evidence or give a link. To attach a file, create a folder named <code>BootstrapScienceEvidence</code> inside your home folder, copy the file there, and tell the assistant its filename. The limit is one file up to 1 MiB. Link larger evidence. Only send material you agree may be published if accepted.</p>
+    <p><a href="https://github.com/qianggao-lab/bootstrap-the-science/tree/main/mcp">Inspect the connector source</a></p>
+  </section>
+</div>

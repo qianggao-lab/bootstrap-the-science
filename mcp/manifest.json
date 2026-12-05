@@ -1,0 +1,18 @@
+{
+  "manifest_version": "0.3",
+  "name": "bootstrap-the-science",
+  "display_name": "Bootstrap the Science",
+  "version": "1.0.0",
+  "description": "Review prior attempts on open science problems and submit a new failed check with evidence.",
+  "author": {"name": "Bootstrap the Science"},
+  "homepage": "https://qianggao-lab.github.io/bootstrap-the-science/",
+  "documentation": "https://qianggao-lab.github.io/bootstrap-the-science/connect.html",
+  "icon": "icon.png",
+  "compatibility": {"runtimes": {"node": ">=22"}},
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {"command": "node", "args": ["${__dirname}/server.cjs"]}
+  },
+  "tools_generated": true
+}

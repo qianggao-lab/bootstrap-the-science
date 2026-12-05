@@ -63,12 +63,20 @@ def validate(problems, records):
                 raise ValueError(f'Invalid milestones: {p["id"]}')
     for a in records:
         p = by_id[a['problem']]
-        if a['review'] == 'Literature baseline':
-            safe_url(a['source_url'])
-            safe_url(a['coordinates_url'])
-            if not re.fullmatch(r'[a-z_]+\.py', a['check_file']) or not (SITE/'data'/a['check_file']).is_file():
-                raise ValueError('Missing baseline check')
-        elif a['review'] != 'Worked example':
+        if a['review'] in ('Literature baseline', 'Worked example'):
+            if a['review'] == 'Literature baseline' and not a.get('sources'):
+                safe_url(a['source_url'])
+                safe_url(a['coordinates_url'])
+            for label, url in a.get('sources', []):
+                safe_url(url)
+                if not label.strip():
+                    raise ValueError(f'Missing source label on {a["id"]}')
+            check = a.get('check_file', 'check_examples.py' if a['review'] == 'Worked example' else '')
+            if not re.fullmatch(r'[a-z_]+\.py', check) or not (SITE/'data'/check).is_file():
+                raise ValueError(f'Missing reproducibility check on {a["id"]}')
+            if 'demo' in a and not re.fullmatch(r'(route-map|scoring)\.html#[a-z0-9-]+', a['demo']):
+                raise ValueError(f'Invalid demo link on {a["id"]}')
+        else:
             if a['review'] != 'Independently checked':
                 raise ValueError('Community records must be independently checked')
             for key in ('discussion_url','review_url','evidence_url'):
@@ -121,12 +129,18 @@ def row(p, attempts):
 
 
 def evidence_links(a, root):
-    if a['review']=='Worked example':
-        return f'<a href="{root}data/check_examples.py" download>Download the Python check</a>'
-    if a['review']=='Literature baseline':
-        return (f'<a href="{safe_url(a["source_url"])}">Published analysis</a> · '
-                f'<a href="{safe_url(a["coordinates_url"])}">Source coordinates</a> · '
-                f'<a href="{root}data/{a["check_file"]}" download>Download the interval check</a>')
+    if a['review'] in ('Literature baseline', 'Worked example'):
+        sources = a.get('sources', [])
+        check_label = 'Download the Python check'
+        if a['review'] == 'Literature baseline' and not sources:
+            sources = [('Published analysis', a['source_url']), ('Source coordinates', a['coordinates_url'])]
+            check_label = 'Download the interval check'
+        links = [f'<a href="{safe_url(url)}">{escape(label)}</a>' for label, url in sources]
+        check = a.get('check_file', 'check_examples.py')
+        links.append(f'<a href="{root}data/{check}" download>{check_label}</a>')
+        if 'demo' in a:
+            links.append(f'<a href="{root}{escape(a["demo"])}">See the scored comparison</a>')
+        return ' · '.join(links)
     return ' · '.join(f'<a href="{safe_url(a[key])}">{label}</a>' for key,label in [('evidence_url','Evidence'),('review_url','Independent review'),('discussion_url','Public discussion')])
 
 
@@ -189,8 +203,10 @@ def attempt_page(a,p):
     problem_url='../problems/'+p['slug']+'.html'
     version=' · rubric v'+str(a['rubric_version']) if a['score'] is not None else ''
     attribution=escape(a['credit']) + (' · Checked by '+escape(a['reviewer']) if 'reviewer' in a else '')
+    impact = (f'<div class="sidebox"><div class="meta">Measured effect of the closure</div>'
+              f'<h2>{escape(a["impact"])}</h2><p>{escape(a["impact_basis"])}</p></div>') if 'impact' in a else ''
     c=f'''<div class="wrap inner"><a class="back" href="{problem_url}">{escape(p['title'])}</a><div class="detail-grid"><article class="reading detail"><div class="eyebrow"><span class="rule"></span>{a['id']} / {escape(a['review'])}</div><h1>{escape(a['title'])}</h1><p class="intro">{escape(a['kind'])} in {p['field'].lower()}.</p>{sections}<section><h2>Evidence and attribution</h2><p>{attribution}</p><p>{evidence_links(a,'../')}</p></section></article>
-    <aside><div class="sidebox"><div class="meta">Milestone score{version}</div><h2 class="score">{score}</h2><p>{escape(a['score_reason'])}</p><a class="textlink small" href="{problem_url}">Read the problem rubric</a></div></aside></div></div>'''
+    <aside>{impact}<div class="sidebox"><div class="meta">Milestone score{version}</div><h2 class="score">{score}</h2><p>{escape(a['score_reason'])}</p><a class="textlink small" href="{problem_url}">Read the problem rubric</a></div></aside></div></div>'''
     page('records/'+a['slug']+'.html',a['title'],a['excluded'],c,submit_href=problem_url+'#attempts' if p['status']=='open' else None)
 
 
@@ -219,7 +235,7 @@ def write_form(p,attempts):
     (FORMS/form_name(p)).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
 
 
-def physics_route_map(scoring):
+def physics_route_map(scoring, attempts):
     routes = scoring['route_scores']()
     number, points = scoring['number'], scoring['points']
     cards = []
@@ -229,6 +245,9 @@ def physics_route_map(scoring):
                        f'<td>{points(s.points(route.domain))}</td></tr>' for s in route.steps)
         sources = ' · '.join(f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
                              for label, url in route.sources)
+        for a in attempts:
+            if a.get('demo') == f'route-map.html#{route.slug}':
+                sources += f' · <a href="records/{a["slug"]}.html">Archive record {a["id"]}</a>'
         cards.append(f'''<section class="route-case" id="{route.slug}" aria-labelledby="{route.slug}-title">
           <h2 id="{route.slug}-title">{escape(route.title)}</h2>
           <p>{escape(route.scope)}</p>
@@ -317,7 +336,7 @@ def main():
     demos = fragment('physics-demos', pairing_energies=' '.join(str(float(e)) for e in energies),
                      control_energy=str(float(control)))
     page('physics-demos.html','What a failed attempt can rule out','Test a quantum magnet against an energy target and replay quantitative checks on neutrinos, dark matter, and the Yang–Mills mass gap.',demos)
-    physics_route_map(scoring)
+    physics_route_map(scoring, attempts)
 
 
 if __name__=='__main__':

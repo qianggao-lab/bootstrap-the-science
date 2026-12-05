@@ -33,5 +33,26 @@
     "statement":"For ideal 1:1 equilibrium binding P + L ⇌ PL with positive total concentrations and dissociation constant Kd, find a physical bound fraction that satisfies both mass balances and the equilibrium law.",
     "solution":{"title":"The mass-balance root","text":["Let x be the bound-complex concentration, P and L the total concentrations, and K the dissociation constant. Mass action gives Kx = (P − x)(L − x). Set s = P + L + K.","The physical root is x = 2PL/(s + √(s² − 4PL)). It lies between zero and min(P,L), and the bound fraction is x/P. This solves the stated equilibrium model across its positive-input domain."],"credit":"Standard equilibrium calculation · teaching collection"},
     "rubric":{"version":1,"route":"Equilibrium occupancy","levels":[[0,"Specify a candidate bound fraction."],[25,"Recover L/(K + L) in the limit P → 0 at fixed positive L and K."],[100,"Also satisfy both mass balances and the equilibrium law throughout the stated domain."]]}
+  },
+  {
+    "id":"P-006","slug":"compact-halo-dark-matter","field":"Physics","title":"How much Galactic dark matter is in compact objects?","topic":"Gravitational microlensing","status":"open",
+    "summary":"What share of the Milky Way’s dark halo can compact objects account for, and how does the answer depend on lens mass?",
+    "statement":"Infer the halo mass fraction in compact objects as a function of lens mass. State the lens mass distribution, halo model, survey sensitivity, and contributions from ordinary stellar lenses. A variable star can mimic lensing. Correcting one candidate changes the evidence for a population, while determining the halo fraction requires an inference about the whole population.",
+    "source":["OGLE’s 20-year measurement toward the Large Magellanic Cloud","https://arxiv.org/abs/2403.02398"],
+    "rubric":{"version":1,"route":"Measuring the compact halo population","levels":[[0,"Specify a compact-lens population or test an event classification."],[100,"Establish an independently verified mass distribution and total abundance for the compact component, accounting for survey selection, other lens populations, and unconstrained masses."]]}
+  },
+  {
+    "id":"P-007","slug":"direct-neutrino-mass","field":"Physics","title":"Measuring the effective electron-neutrino mass","topic":"Particle physics","status":"open",
+    "summary":"What is the effective electron-neutrino mass measured through the kinematics of beta decay?",
+    "statement":"Determine the effective mass that governs the shape of the electron spectrum near the beta-decay endpoint. Report experimental and model uncertainties. A one-sided limit restricts the answer. An independently confirmed two-sided determination would identify a nonzero mass scale directly.",
+    "source":["KATRIN’s five-campaign tritium endpoint analysis","https://doi.org/10.1126/science.adq9592"],
+    "rubric":{"version":1,"route":"Direct kinematic determination","levels":[[0,"Constrain a candidate mass with an upper limit."],[100,"Obtain an independently confirmed direct measurement with a two-sided uncertainty interval that resolves a nonzero effective mass."]]}
+  },
+  {
+    "id":"P-008","slug":"kagome-spin-gap","field":"Physics","title":"Does the kagome quantum magnet have a spin gap?","topic":"Quantum magnetism","status":"open",
+    "summary":"Does a spin excitation cost a strictly positive energy in the infinite nearest-neighbor spin-½ kagome Heisenberg antiferromagnet?",
+    "statement":"Determine whether the gap between the singlet ground state and the lowest triplet excitation approaches zero or a positive value in the two-dimensional thermodynamic limit. Use isotropic nearest-neighbor antiferromagnetic exchange and zero magnetic field. Finite-cluster energies can test a wavefunction before using it to infer the infinite-system gap.",
+    "source":["Finite-size scaling of the triplet gap with neural-network quantum states","https://arxiv.org/abs/2611.18840"],
+    "rubric":{"version":1,"route":"Thermodynamic spin gap","levels":[[0,"Test a finite-cluster wavefunction or energy."],[100,"Establish whether the infinite-system spin gap vanishes or stays strictly positive, with control of finite-size and approximation errors and independent verification."]]}
   }
 ]

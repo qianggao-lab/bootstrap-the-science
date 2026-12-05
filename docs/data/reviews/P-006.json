@@ -1,0 +1,136 @@
+{
+  "problem": {
+    "id": "P-006",
+    "slug": "compact-halo-dark-matter",
+    "field": "Physics",
+    "title": "How much Galactic dark matter is in compact objects?",
+    "topic": "Gravitational microlensing",
+    "status": "open",
+    "summary": "What share of the Milky Way’s dark halo can compact objects account for, and how does the answer depend on lens mass?",
+    "statement": "Infer the halo mass fraction in compact objects as a function of lens mass. State the lens mass distribution, halo model, survey sensitivity, and contributions from ordinary stellar lenses. A variable star can mimic lensing. Correcting one candidate changes the evidence for a population, while determining the halo fraction requires an inference about the whole population.",
+    "source": [
+      "OGLE’s 20-year measurement toward the Large Magellanic Cloud",
+      "https://arxiv.org/abs/2403.02398"
+    ],
+    "rubric": {
+      "version": 1,
+      "route": "Measuring the compact halo population",
+      "levels": [
+        [
+          0,
+          "Specify a compact-lens population or test an event classification."
+        ],
+        [
+          100,
+          "Establish an independently verified mass distribution and total abundance for the compact component, accounting for survey selection, other lens populations, and unconstrained masses."
+        ]
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "id": "A-005",
+      "problem": "P-006",
+      "slug": "macho-lmc-23",
+      "title": "LMC-23 brightened again seven years later",
+      "kind": "Event reclassification",
+      "review": "Literature baseline",
+      "credit": "Original event selection and weights by Alcock et al. (MACHO). Follow-up photometry by EROS. Consequence for the MACHO estimate reported by Griest and Thomas (2005).",
+      "route": "Count the brightening of LMC-23 as an isolated gravitational microlensing event toward the Large Magellanic Cloud.",
+      "assumptions": "A single lens transit over a source of steady brightness produces an isolated peak. To measure the impact of reclassification, keep the original survey exposure, detection efficiencies, and all other candidates fixed.",
+      "check": "Inspect later observations of the same source for another outburst. For the correction, remove the event’s published contribution to each MACHO optical-depth estimate.",
+      "observation": "EROS saw the source brighten again about seven years later. The follow-up analysis identified stellar variability as the likely explanation. MACHO had assigned this event an optical-depth weight of 9.1 × 10⁻⁹ under strict selection A and 7.4 × 10⁻⁹ under broader selection B.",
+      "excluded": "Counting LMC-23 as an isolated lens crossing in the original MACHO optical-depth sum.",
+      "remaining": "Other sources can still be gravitationally lensed. This reclassification alone leaves their origin and the abundance of compact halo objects open.",
+      "prior": "Alcock et al. (2000) included LMC-23 in both samples. Griest and Thomas (2005) reported that removing it lowered the strict estimate by about 8%.",
+      "impact": "9.1 parts per billion",
+      "impact_basis": "Decrease in strict-sample lensing probability when LMC-23 is removed. The broader selection gives 7.4 parts per billion.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "Reclassifying one candidate reaches the event-classification milestone. The population abundance requires additional evidence.",
+      "sources": [
+        [
+          "Original candidate weights · Table 7",
+          "https://arxiv.org/pdf/astro-ph/0001272#page=31"
+        ],
+        [
+          "EROS follow-up light curve · Figure 10",
+          "https://arxiv.org/html/astro-ph/0607207#S6.F10"
+        ],
+        [
+          "Griest and Thomas · optical-depth correction",
+          "https://academic.oup.com/mnras/article/359/2/464/986890"
+        ]
+      ],
+      "check_file": "score_routes.py",
+      "demo": "scoring.html#compare-closures"
+    },
+    {
+      "id": "A-006",
+      "problem": "P-006",
+      "slug": "macho-lmc-7",
+      "title": "Three later brightenings rule out counting LMC-7 as an isolated lens",
+      "kind": "Event reclassification",
+      "review": "Literature baseline",
+      "credit": "Original event selection and weights by Alcock et al. (MACHO). Follow-up photometry and variable-star interpretation by Wyrzykowski et al. (OGLE, 2011).",
+      "route": "Include the brightening of LMC-7 as an isolated microlensing event in the optical-depth estimate toward the Large Magellanic Cloud.",
+      "assumptions": "The source has steady intrinsic brightness and the lens passes once. For comparison with LMC-23, use the original MACHO weights and hold all other event classifications and survey efficiencies fixed.",
+      "check": "Look for further brightenings of this star in the longer OGLE light curve. Read the LMC-7 row in MACHO’s event-weight table to calculate how much removing it changes each estimate.",
+      "observation": "OGLE found three further brightenings roughly two years apart and classified the source as an outbursting variable. Removing LMC-7 subtracts 10.7 × 10⁻⁹ from the strict optical depth or 8.7 × 10⁻⁹ from the broader estimate.",
+      "excluded": "Using LMC-7 as evidence of an isolated microlensing event in the original sample.",
+      "remaining": "The nature of other candidates and the fraction of halo mass in compact objects require their own evidence.",
+      "prior": "LMC-23 had already shown that variability could pass the event cuts. LMC-7 was a different source and still contributed to the later Bennett estimate. Its removal adds a distinct correction even after LMC-23 has been removed.",
+      "impact": "10.7 parts per billion",
+      "impact_basis": "Additional decrease in strict-sample lensing probability. The two removals total 19.8 parts per billion. LMC-7 contributes about 18% more to that correction than LMC-23.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "The check establishes the classification of this candidate. Inferring the halo population requires a separate measurement.",
+      "sources": [
+        [
+          "Original candidate weights · Table 7",
+          "https://arxiv.org/pdf/astro-ph/0001272#page=31"
+        ],
+        [
+          "OGLE-III follow-up of LMC-7",
+          "https://arxiv.org/pdf/1012.1154#page=11"
+        ]
+      ],
+      "check_file": "score_routes.py",
+      "demo": "scoring.html#compare-closures"
+    },
+    {
+      "id": "A-007",
+      "problem": "P-006",
+      "slug": "eros-compact-halo-fraction",
+      "title": "EROS excludes a 20% halo share at 0.4 solar masses",
+      "kind": "Statistical exclusion",
+      "review": "Literature baseline",
+      "credit": "Exposure, event selection, and halo model by Tisserand et al. (EROS, 2007). Historical exposure comparison by Bootstrap the Science.",
+      "route": "Account for at least 20% of the standard Galactic dark halo with compact lenses of 0.4 solar masses.",
+      "assumptions": "Use EROS’s standard halo, a single lens mass, its final Large Magellanic Cloud selection, a Poisson count with zero background, and a one-sided 95% limit.",
+      "check": "At halo fraction f the expected count is 39f. Solve exp(−39f) = 0.05 for the upper limit after zero detections. Repeat using a full-halo yield of seven for the earlier exposure.",
+      "observation": "With f = 0.20, EROS would expect 7.8 events. It saw zero. The probability of zero is 0.041%. The combined upper fraction is 7.68%, down from 42.80% in the reconstruction using the earlier exposure alone.",
+      "excluded": "A fraction of 20% or more for this lens mass and halo model, at the stated confidence.",
+      "remaining": "A 5% share survives this historical check. Other lens masses, halo models, and later surveys have their own bounds.",
+      "prior": "The 20% target was motivated by MACHO’s earlier inferred halo fraction. The comparison holds the final EROS selection fixed to isolate the effect of adding exposure.",
+      "impact": "12.32 percentage points",
+      "impact_basis": "Shortfall between the route’s required 20% share and the combined 7.68% upper limit. The upper limit tightened by 35.11 percentage points relative to the reconstructed earlier exposure.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "This limit constrains one lens population. Measuring the abundance across lens masses is still open.",
+      "sources": [
+        [
+          "EROS event counts and halo model · equations 16–18",
+          "https://arxiv.org/html/astro-ph/0607207#S8.E16"
+        ],
+        [
+          "MACHO’s earlier halo estimate",
+          "https://arxiv.org/abs/astro-ph/0001272"
+        ]
+      ],
+      "check_file": "score_routes.py",
+      "demo": "route-map.html#dark-matter"
+    }
+  ],
+  "snapshot": "307ee79646c605b3800a09fe3ae9557448a197714296112aacecbf3846d7de00"
+}

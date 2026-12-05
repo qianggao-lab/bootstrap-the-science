@@ -1,0 +1,89 @@
+{
+  "problem": {
+    "id": "P-008",
+    "slug": "kagome-spin-gap",
+    "field": "Physics",
+    "title": "Does the kagome quantum magnet have a spin gap?",
+    "topic": "Quantum magnetism",
+    "status": "open",
+    "summary": "Does a spin excitation cost a strictly positive energy in the infinite nearest-neighbor spin-½ kagome Heisenberg antiferromagnet?",
+    "statement": "Determine whether the gap between the singlet ground state and the lowest triplet excitation approaches zero or a positive value in the two-dimensional thermodynamic limit. Use isotropic nearest-neighbor antiferromagnetic exchange and zero magnetic field. Finite-cluster energies can test a wavefunction before using it to infer the infinite-system gap.",
+    "source": [
+      "Finite-size scaling of the triplet gap with neural-network quantum states",
+      "https://arxiv.org/abs/2611.18840"
+    ],
+    "rubric": {
+      "version": 1,
+      "route": "Thermodynamic spin gap",
+      "levels": [
+        [
+          0,
+          "Test a finite-cluster wavefunction or energy."
+        ],
+        [
+          100,
+          "Establish whether the infinite-system spin gap vanishes or stays strictly positive, with control of finite-size and approximation errors and independent verification."
+        ]
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "id": "A-009",
+      "problem": "P-008",
+      "slug": "kagome-48-fixed-node",
+      "title": "A fixed-node refinement misses the 48-spin energy target",
+      "kind": "Numerical benchmark",
+      "review": "Literature baseline",
+      "credit": "Trial energies by Iqbal et al. Exact 48-site reference by Läuchli, Sudan, and Moessner. Retrospective target and scoring by Bootstrap the Science.",
+      "route": "Use a projected Dirac starting state with two Lanczos steps and the published fixed-node refinement to approximate the 48-site ground-state energy.",
+      "assumptions": "Use the same periodic cluster and nearest-neighbor Hamiltonian in both papers. Compare directly evaluated energies at the reported settings. The archive sets a retrospective tolerance of 0.001 J per spin.",
+      "check": "In Table I of Iqbal et al., read the 48-site direct energy estimates. Compare each one with −0.438703897156 J per spin from exact diagonalization. Subtract the tolerance from the absolute discrepancy.",
+      "observation": "The refined energy is −0.436942 ± 0.000002 J per spin. The absolute discrepancy is 0.001762 J per spin. It exceeds the target tolerance by much more than three reported statistical errors.",
+      "excluded": "The published two-step fixed-node settings as a way to reach this energy tolerance on this particular cluster.",
+      "remaining": "Different wavefunctions, additional refinement, other cluster sizes, and the spin gap in the infinite lattice each require a separate check.",
+      "prior": "Of the other five direct estimates in the same table, the closest is −0.436712 J per spin. The refinement improves on it. Both the comparison order and the tolerance are archive choices.",
+      "impact": "23.19% of the prior shortfall recovered",
+      "impact_basis": "The miss beyond tolerance falls from 0.000992 to 0.000762 J per spin. The remaining miss excludes one specific numerical recipe.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "This checks a finite-cluster ground-state energy. Establishing the infinite-lattice spin gap also requires excitation energies and control of the large-system limit.",
+      "sources": [
+        [
+          "Iqbal et al. · direct energies in Table I",
+          "https://arxiv.org/pdf/1209.1858#page=2"
+        ],
+        [
+          "Läuchli et al. · exact 48-site energy",
+          "https://arxiv.org/pdf/1611.06990#page=3"
+        ]
+      ],
+      "check_file": "score_routes.py",
+      "demo": "route-map.html#kagome-48"
+    },
+    {
+      "id": "A-010",
+      "problem": "P-008",
+      "slug": "kagome-12-singlet-pairings",
+      "title": "Every individual singlet pairing misses the 12-spin energy target",
+      "kind": "Exact finite-cluster benchmark",
+      "review": "Worked example",
+      "credit": "Bootstrap the Science teaching collection. The archive chose the finite-cluster benchmark and energy target.",
+      "route": "On a 12-site periodic kagome cluster, try a product of six nearest-neighbor singlets and change the pairing to lower its energy.",
+      "assumptions": "Use a 2 × 2 array of three-site cells with 24 bonds, spin ½ and antiferromagnetic exchange J. The demo target is an energy at or below −0.400 J per spin.",
+      "check": "Enumerate all perfect pairings. Each paired bond contributes −3J/4, and spins in distinct singlets have zero correlation. Evaluate each product and compare with a state that mixes configurations.",
+      "observation": "All 32 pairings have energy −0.375 J per spin and miss by 0.025 J per spin. One imaginary-time step on a pairing gives −117J/280 per spin, below the target.",
+      "excluded": "Every single nearest-neighbor singlet-product pairing on this specified cluster as a way to reach −0.400 J per spin.",
+      "remaining": "Superpositions can pass the test. A finite-cluster energy benchmark alone leaves the infinite-lattice phase and spin gap open.",
+      "prior": "One failed pairing had ruled out that particular product. The exhaustive check adds the other 31. This is an archive teaching calculation.",
+      "impact": "31 additional pairings",
+      "impact_basis": "After the first miss, the check eliminates all 31 remaining single-pairing candidates. The comparison set contains 32 precisely defined states.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "The calculation evaluates trial energies on a finite cluster.",
+      "check_file": "check_kagome.py",
+      "demo": "route-map.html#kagome-12"
+    }
+  ],
+  "snapshot": "ed8a0ab0d9f3c30564b3ea451b09a3bf8a20c242d7e12ff1b5bcea65f4dccbdd"
+}

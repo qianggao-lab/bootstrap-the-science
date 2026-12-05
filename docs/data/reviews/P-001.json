@@ -35,6 +35,36 @@
       ]
     }
   },
-  "attempts": [],
-  "snapshot": "ead54fbdb3700b2537e012b93ea73f4aa7b4b6b45d486b070237274f13bc026e"
+  "attempts": [
+    {
+      "id": "A-011",
+      "problem": "P-001",
+      "slug": "finite-box-gap",
+      "title": "Finite-box level spacing can mimic a positive mass gap",
+      "kind": "Analytic counterexample",
+      "review": "Worked example",
+      "credit": "Bootstrap the Science teaching collection. The counterexample uses a free massless wave with periodic boundary conditions.",
+      "route": "Infer a volume-independent positive energy gap solely from the first nonzero momentum mode measured in one finite periodic box.",
+      "assumptions": "In natural units the free massless wave has E = |p|. Use a periodic box of side L and take its first nonzero momentum, 2π/L.",
+      "check": "Increase L while holding a proposed positive energy floor fixed. Any genuine volume-independent floor must remain below or equal to the first nonzero energy at every L.",
+      "observation": "A floor of 0.20 passes at L = 16 but fails at L = 32, where the energy is about 0.19635. For any proposed floor g > 0, choosing L > 2π/g makes the first nonzero energy smaller than g.",
+      "excluded": "A positive gap inferred solely from this free-wave finite-volume level spacing.",
+      "remaining": "A dynamical mass gap in interacting four-dimensional Yang–Mills theory remains open. The free-wave spectrum illustrates the need for a uniform bound in the volume.",
+      "prior": "A single finite box gives a strictly positive first nonzero mode even for this gapless model. The change of volume exposes why that check alone is insufficient.",
+      "impact": "Every positive floor from this spacing",
+      "impact_basis": "The analytic limit 2π/L → 0 rules out any strictly positive floor in this free-wave argument, including all four trial floors in the demo.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "The example exposes a finite-size effect. The next Yang–Mills milestone requires a volume-uniform gap for an interacting lattice theory.",
+      "sources": [
+        [
+          "Official Yang–Mills problem statement",
+          "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
+        ]
+      ],
+      "check_file": "check_physics.py",
+      "demo": "route-map.html#mass-gap"
+    }
+  ],
+  "snapshot": "5fda4e944e8b93bf1bed662369190a0999e443fab92e9d5cb0ab2744f42b6bbe"
 }

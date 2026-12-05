@@ -3,7 +3,7 @@
     <div class="eyebrow"><span class="rule"></span> Physics demos</div>
     <h1>What a failed attempt <em>can rule out</em></h1>
     <p>One simulation misses its target. Should you run thirty-one more? On a small quantum magnet, we can test every candidate and find out exactly when to change strategy.</p>
-    <div class="demo-jumps" aria-label="Physics examples"><a href="#quantum-magnet">Quantum magnet</a><a href="#neutrinos">Neutrino mass</a><a href="#dark-matter">Dark matter</a><a href="#mass-gap">Yang–Mills mass gap</a></div>
+    <div class="demo-jumps" aria-label="Physics examples"><a href="route-map.html">Route map and scores</a><a href="#quantum-magnet">Quantum magnet</a><a href="#neutrinos">Neutrino mass</a><a href="#dark-matter">Dark matter</a><a href="#mass-gap">Yang–Mills mass gap</a></div>
   </div>
   <section class="demo-method" aria-labelledby="value-method"><h2 id="value-method">How much did the check add?</h2><p>Record how far the result misses the target. Then count how many previously viable candidates the evidence rules out. For a continuous interval, measure the width removed. State the denominator, assumptions, and uncertainty so a reviewer can reproduce the claim.</p></section>
 
@@ -15,6 +15,7 @@
       <p>Take 12 spins with periodic boundaries. Set a target of <strong>−0.400 J per spin or lower</strong>, where J is the exchange energy. The first pairing gives −0.375. That miss rules out one arrangement. Checking all 32 shows that <em>every single pairing gives exactly the same energy</em>. The remaining 31 rearrangements cannot close the 0.025 J per spin gap to the target.</p>
       <p>Change the trial state so the Hamiltonian can mix different spin configurations. One such step gives <strong>−0.417857 J per spin</strong> on the same cluster. This beats the target. It gives the next researcher a reason to change the wavefunction and a concrete result to beat.</p>
       <details><summary>Why every pairing fails, and how to check it</summary><p>The benchmark uses a 2 × 2 periodic array of three-site cells with 24 nearest-neighbor bonds and antiferromagnetic J &gt; 0. Each of the six singlets contributes −3J/4. Spins belonging to different singlets have zero correlation in a product state. Dividing by 12 gives exactly −3J/8 per spin for every covering.</p><p>The Python check independently enumerates all 32 coverings, applies the Heisenberg Hamiltonian in the spin basis, and calculates each energy with exact rational arithmetic. It then applies one imaginary-time step to the first covering and obtains −117J/280 per spin. The target is a finite-cluster benchmark chosen for this demo. Determining the phase and excitation gap of the infinite lattice requires further evidence.</p><p><a href="data/check_kagome.py" download>Download the exact calculation</a> · <a href="https://doi.org/10.1126/science.1201080">Original kagome simulation, Yan et al.</a> · <a href="https://arxiv.org/abs/2611.18840">A recent investigation of the gap</a></p></details>
+      <p><a href="route-map.html#kagome-12">See the scored route map</a></p>
     </div>
     <div class="demo-check" id="kagome-check" data-energies="$pairing_energies" data-control="$control_energy">
       <div class="demo-controls" hidden>
@@ -22,6 +23,7 @@
         <label for="pairing-target">Required energy per spin (lower is better)</label><select id="pairing-target"><option value="-0.375">−0.375 J</option><option value="-0.4" selected>−0.400 J</option><option value="-0.42">−0.420 J</option></select>
       </div>
       <div class="demo-result" aria-live="polite" aria-atomic="true"><span class="demo-label">Best energy per spin tested at this step</span><strong data-metric>−0.375000 J</strong><p data-verdict>All 32 pairings miss by 0.025000 J per spin. Compared with the first failed pairing, this excludes 31 of the 31 remaining candidates.</p></div>
+      <p class="demo-yield" data-score aria-live="polite">Exclusion score for this step: 96.875/100 across the 32 original pairings.</p>
       <figure class="kagome-figure"><img src="assets/kagome-energies.png" width="1050" height="480" alt="At the default target of minus 0.400, all 32 pairings are above the target and the mixed state lies below it."><figcaption class="demo-caption">Computed energies at the original −0.400 J target.</figcaption></figure>
     </div>
   </section>
@@ -33,11 +35,13 @@
       <p>KATRIN measures electrons from tritium decay to look for the imprint of neutrino mass. The first two campaigns put the effective electron-neutrino mass below <strong>0.80 eV</strong>. Five campaigns brought the upper limit down to <strong>0.45 eV</strong>. Both results use 90% confidence and units with c = 1.</p>
       <p>A researcher could pursue a model predicting 0.60 eV after the first result. The second excludes that prediction at the stated confidence. A prediction of 0.30 eV survives this particular check. The mass itself is still unknown.</p>
       <details><summary>Check the arithmetic and sources</summary><p>Compare the published upper limits on the physical half-line starting at zero. The newly excluded interval is 0.45 ≤ m &lt; 0.80 eV. Its width is 0.35 eV, or 43.75% of the earlier interval on a linear mass scale. This compares two overlapping datasets without combining their confidence levels. Replaying the same paper adds zero width.</p><p><a href="https://doi.org/10.1038/s41567-021-01463-1">KATRIN, Nature Physics (2022)</a> · <a href="https://doi.org/10.1126/science.adq9592">KATRIN, Science (2025)</a></p></details>
+      <p><a href="route-map.html#neutrinos">See the scored route map</a></p>
     </div>
     <div class="demo-check" id="mass-check">
       <div class="demo-controls" hidden><label for="mass-stage">Choose an archive step</label><select id="mass-stage"><option value="baseline">Start with the 2022 limit</option><option value="update" selected>Apply the 2025 limit</option><option value="repeat">Replay the same 2025 result</option></select></div>
       <div class="demo-result" aria-live="polite" aria-atomic="true"><span class="demo-label">Newly excluded width</span><strong data-metric>0.35 eV</strong><p data-verdict>43.75% of the earlier interval. The 0.60 eV prediction is now excluded at 90% confidence.</p></div>
       <div class="demo-scale" aria-hidden="true"><i style="width:56.25%"></i></div>
+      <p class="demo-yield" data-score aria-live="polite">Exclusion score for this step: 43.75/100 on the original linear mass interval.</p>
       <p class="demo-caption" data-caption>Remaining mass interval · 0 to 0.45 eV on the original 0–0.80 eV scale</p>
     </div>
   </section>
@@ -62,10 +66,12 @@
       <p>Try assigning 20% of the halo to those objects, then 5%. Under the survey’s standard halo model, the first fraction predicts too many events to be compatible with zero at 95% confidence. The second survives. A search at another lens mass or with another halo model needs its own calculation.</p>
       <p><strong>Value added.</strong> Using the paper’s final event selection, the EROS-1 exposure alone gives a reconstructed upper limit of 42.80%. Adding EROS-2 tightens it to 7.68%. The additional exposure excludes about <strong>35.1 percentage points</strong> of halo fraction, or 82% of the previously viable linear interval. Both limits use the same 95% criterion.</p>
       <details><summary>Reconstruct the published bound</summary><p>Let f be the halo fraction. With 39 expected detections for a full halo, the mean count is 39f. For Poisson counts, the probability of seeing zero is exp(−39f). Setting it to 0.05 gives an upper limit of −ln(0.05)/39 ≈ 7.68%, consistent with the paper’s rounded 7.7%. The paper attributes 32 expected events to EROS-2 and seven to EROS-1. The single candidate toward the Small Magellanic Cloud belongs to a separate sample.</p><p><a href="https://arxiv.org/html/astro-ph/0607207#S8.E16">Tisserand et al., equations 16–18 and Figure 15 (2007)</a></p></details>
+      <p><a href="route-map.html#dark-matter">See the scored route map</a></p>
     </div>
     <div class="demo-check" id="halo-check">
       <div class="demo-controls" hidden><label for="halo-fraction">Share of the halo in 0.4-solar-mass objects <output for="halo-fraction" id="halo-value">20%</output></label><input type="range" id="halo-fraction" min="0" max="100" step="1" value="20"><div class="demo-endpoints" aria-hidden="true"><span>0%</span><span>100%</span></div></div>
       <div class="demo-result" aria-live="polite" aria-atomic="true"><span class="demo-label">Chance of seeing zero events</span><strong data-metric>0.0410%</strong><p data-verdict>7.80 events expected. Seeing zero excludes a 20% halo fraction at 95% confidence under this model.</p></div>
+      <p class="demo-yield">The combined survey earns 82.05/100 on the baseline halo-fraction interval. Changing the slider tests a different prediction against the same evidence.</p>
       <p class="demo-caption">The 95% upper limit is a halo fraction of about 7.7% at this lens mass.</p>
     </div>
   </section>
@@ -78,12 +84,14 @@
       <p>Suppose the claimed energy floor is 0.20 in the chosen units. A box of side 16 passes. Doubling the side to 32 breaks the claim. A researcher now needs evidence that interactions sustain a positive energy gap as the box grows.</p>
       <p><strong>Value added.</strong> Declare four proposed floors of 0.05, 0.10, 0.15, and 0.20 in advance. All four survive at L = 16. At L = 32 one fails. At L = 64 two more fail. The analytic limit eliminates the last one and extends the conclusion to every positive floor inferred from this free-wave construction.</p>
       <details><summary>Derivation and milestone score</summary><p>In units with ℏ = c = 1, periodic momenta are 2πn/L for integer triples n. Among nonzero modes, the smallest |n| is 1, so the lowest energy is 2π/L. For any proposed positive floor Δ, choose L &gt; 2π/Δ. Then this mode falls below Δ. The example tests an inference about volume and leaves the interacting Yang–Mills spectrum open.</p><p>The archive’s continuum-construction rubric v1 gives this argument <strong>0/100</strong>. Its first 25-point milestone requires a positive gap uniform in spatial volume at fixed lattice spacing for a compact simple gauge group. Finding this flaw is useful even though the argument earns no milestone points.</p><p><a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">Clay Mathematics Institute problem statement</a> · <a href="problems/yang-mills.html">Archive rubric</a></p></details>
+      <p><a href="route-map.html#mass-gap">See the scored route map</a></p>
     </div>
     <div class="demo-check" id="box-check">
       <div class="demo-controls" hidden><label for="box-side">Choose the side length L</label><select id="box-side"><option>8</option><option>16</option><option selected>32</option><option>64</option><option value="limit">Take the infinite-volume limit</option></select></div>
       <div class="demo-result" aria-live="polite" aria-atomic="true"><span class="demo-label">Lowest nonzero energy</span><strong data-metric>0.19635</strong><p data-verdict>Below the claimed 0.20 floor at L = 32. This box is a counterexample to the proposed bound for the free wave.</p></div>
       <div class="demo-scale" aria-hidden="true"><i style="width:24.54%"></i><b style="left:25%"></b></div>
       <p class="demo-caption">Energy scale · 0 to 0.80. The tick marks the proposed floor of 0.20.</p>
+      <p class="demo-yield" data-score aria-live="polite">Exclusion score for this step: 25/100 across the four original floors.</p>
       <p class="demo-yield" id="floor-gain" aria-live="polite">Newly excluded since L = 16: 1 of 4 surviving floors (25%).</p>
     </div>
   </section>

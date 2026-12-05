@@ -219,6 +219,32 @@ def write_form(p,attempts):
     (FORMS/form_name(p)).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
 
 
+def physics_route_map(scoring):
+    routes = scoring['route_scores']()
+    number, points = scoring['number'], scoring['points']
+    cards = []
+    for route in routes:
+        rows = ''.join(f'<tr><th scope="row">{escape(s.label)}</th>'
+                       f'<td>{number(s.before - s.after)} / {number(route.domain)}</td>'
+                       f'<td>{points(s.points(route.domain))}</td></tr>' for s in route.steps)
+        sources = ' · '.join(f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+                             for label, url in route.sources)
+        cards.append(f'''<section class="route-case" id="{route.slug}" aria-labelledby="{route.slug}-title">
+          <h2 id="{route.slug}-title">{escape(route.title)}</h2>
+          <p>{escape(route.scope)}</p>
+          <div class="route-tree"><div class="route-trunk"><div><h3>Prior evidence</h3><p>{escape(route.prior)}</p></div>
+          <div><h3>Required check</h3><p>{escape(route.check)}</p></div></div>
+          <div class="route-branches"><div class="route-closed"><h3><span aria-hidden="true">×</span> Closed under this check</h3><p>{escape(route.closed)}</p></div>
+          <div class="route-survives"><h3><span aria-hidden="true">→</span> {escape(route.survivor_label)}</h3><p>{escape(route.survives)}</p></div></div></div>
+          <table class="route-scores"><caption>Exclusion points · {escape(route.unit)}</caption>
+          <thead><tr><th scope="col">Archive step</th><th scope="col">New / original</th><th scope="col">Score / 100</th></tr></thead><tbody>{rows}</tbody></table>
+          <p>{escape(route.note)}</p><p class="route-sources">{sources}</p></section>''')
+    links = ''.join(f'<a href="#{route.slug}">{escape(route.title)}</a>' for route in routes)
+    page('route-map.html', 'Which research routes are closed?',
+         'Inspect the check, newly excluded routes, surviving alternatives, and numerical scores for five physics examples.',
+         fragment('route-map', links=links, routes=''.join(cards)))
+
+
 def main():
     problems,attempts=catalog('problems'),catalog('attempts')
     validate(problems,attempts)
@@ -267,12 +293,21 @@ def main():
     community_credits = '<ul>'+''.join(credits)+'</ul>' if credits else ''
     page('connect.html','Connect Codex or Claude','Download the MCP server to review earlier attempts and submit a failed result from your assistant.',fragment('connect'))
     page('mission.html','Mission','The mission, initiator, and contributors of Bootstrap the Science.',fragment('mission',community_credits=community_credits),'Mission')
-    page('scoring.html','Scoring and review','How reviewers assign milestone scores and evaluate new exclusions.',fragment('scoring'),'Scoring')
+    scoring = runpy.run_path(str(SITE / 'data' / 'score_routes.py'))
+    ai_rows = []
+    for order in ((32, 32, 64), (32, 64, 32)):
+        coverage, mean = scoring['agent_coverage'](order)
+        steps = ' → '.join(map(str, order))
+        levels = ' → '.join(f'{percent:g}%' for percent in coverage)
+        ai_rows.append(f'<tr><th scope="row">{steps}</th><td>{levels}</td><td>{mean:.2f}</td></tr>')
+    page('scoring.html','Scoring and review','How reviewers assign milestone scores and evaluate new exclusions.',
+         fragment('scoring', ai_rows=''.join(ai_rows)),'Scoring')
     kagome = runpy.run_path(str(SITE / 'data' / 'check_kagome.py'))
     _, energies, control = kagome['benchmark']()
     demos = fragment('physics-demos', pairing_energies=' '.join(str(float(e)) for e in energies),
                      control_energy=str(float(control)))
     page('physics-demos.html','What a failed attempt can rule out','Test a quantum magnet against an energy target and replay quantitative checks on neutrinos, dark matter, and the Yang–Mills mass gap.',demos)
+    physics_route_map(scoring)
 
 
 if __name__=='__main__':

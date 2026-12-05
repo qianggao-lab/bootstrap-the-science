@@ -29,6 +29,11 @@ function updateKagome() {
     verdict = 'All 32 pairings miss by ' + difference + '. Compared with the first failed pairing, this excludes ' +
       newlyExcluded + ' of the 31 remaining candidates.';
   }
+  const newTests = step === 'one' ? energies.slice(0, 1) : energies.slice(1);
+  const newlyClosed = newTests.filter(value => value > target).length;
+  kagomeCheck.querySelector('[data-score]').textContent = step === 'mix'
+    ? 'Outside the 32-pairing comparison. This control has no pairing exclusion score.'
+    : 'Exclusion score for this step: ' + (100 * newlyClosed / energies.length) + '/100 across the 32 original pairings.';
   showResult(kagomeCheck, energy.toFixed(6).replace('-', '−') + ' J', verdict);
 }
 
@@ -45,6 +50,8 @@ function updateMass() {
     repeat: 'The 0.60 eV prediction was already excluded. Recording the identical limit again adds no new mass range.'
   };
   showResult(massCheck, (added / 100).toFixed(2) + ' eV', messages[stage]);
+  massCheck.querySelector('[data-score]').textContent = 'Exclusion score for this step: ' +
+    (100 * added / original) + '/100 on the original linear mass interval.';
   massCheck.querySelector('.demo-scale i').style.width = (100 * current / original) + '%';
   massCheck.querySelector('[data-caption]').textContent =
     'Remaining mass interval · 0 to ' + (current / 100).toFixed(2) + ' eV on the original 0–0.80 eV scale';
@@ -95,6 +102,8 @@ function updateBox() {
     : 'Compared with L = ' + previousSide + ', this check newly excludes ' + excluded.length + ' of ' +
       previous.length + ' surviving ' + (previous.length === 1 ? 'floor' : 'floors') +
       ' (' + Number((100 * excluded.length / previous.length).toFixed(1)) + '%).';
+  boxCheck.querySelector('[data-score]').textContent = 'Exclusion score for this step: ' +
+    (100 * excluded.length / floors.length) + '/100 across the four original floors.';
   boxCheck.querySelector('.demo-scale i').style.width = (100 * energy / 0.80) + '%';
 }
 

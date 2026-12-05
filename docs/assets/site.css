@@ -202,3 +202,28 @@ details summary{cursor:pointer}
 .demo-close{border-top:1px solid var(--line);padding:35px 0 60px}
 .demo-close .delivery-options{margin:18px 0}
 @media(max-width:750px){.demo-case,.demo-budget{grid-template-columns:1fr;gap:18px}.demo-invite{flex-wrap:wrap;gap:14px}.demo-intro{padding-bottom:22px}}
+
+.route-case{border-top:1px solid var(--line);padding:clamp(30px,4.5vw,58px) 0;scroll-margin-top:16px}
+.route-case h2{font-size:clamp(2.2rem,4.4vw,3.8rem);margin:0 0 12px}
+.route-case>p{max-width:82ch;margin-bottom:12px}
+.route-tree{margin:24px 0;--branch-line:#83948b}
+.route-trunk{display:grid;justify-items:center}
+.route-trunk>div{position:relative;background:#eaf0e8;border-radius:5px;padding:14px 20px;width:min(100%,66ch)}
+.route-trunk>div+div{margin-top:18px}
+.route-trunk>div+div::before,.route-branches::before,.route-branches>div::before{content:"";position:absolute;left:50%;border-left:2px solid var(--branch-line);height:18px;top:-18px}
+.route-tree h3{font:600 .9rem/1.4 var(--sans);margin:0 0 5px}
+.route-branches{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.route-branches::before{top:-36px}
+.route-branches::after{content:"";position:absolute;left:calc(25% - 6px);right:calc(25% - 6px);top:-18px;border-top:2px solid var(--branch-line)}
+.route-branches>div{position:relative;padding:14px 18px;border-radius:5px}
+.route-closed{background:#f4e9e1}.route-closed h3{color:#81391f}
+.route-survives{background:#e7f0e7}.route-survives h3{color:#235b46}
+.route-scores{border-collapse:collapse;width:100%;margin:20px 0}
+.route-scores caption{text-align:left;font-weight:650;color:var(--green);margin-bottom:8px}
+.route-scores th,.route-scores td{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px}
+.route-scores td{font-variant-numeric:tabular-nums}
+.route-scores tbody th{font-weight:450}
+.route-scores th:first-child{padding-left:0}
+.route-scores td:last-child{font-weight:650;color:var(--green)}
+.route-sources{font-size:.91rem}
+@media(max-width:650px){.route-trunk{justify-items:stretch}.route-trunk>div{width:auto}.route-branches{display:grid;grid-template-columns:1fr;margin:0 0 0 12px;padding:14px 0 0 18px;gap:12px;border-left:2px solid var(--branch-line)}.route-branches::after,.route-branches::before{display:none}.route-branches>div::before{top:18px;left:-18px;width:18px;height:0;border:0;border-top:2px solid var(--branch-line)}.route-scores th,.route-scores td{font-size:.91rem;padding:8px 4px;overflow-wrap:anywhere}.route-scores th:first-child{width:53%}}

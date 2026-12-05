@@ -44,7 +44,7 @@ Accepted attempts list their contributors and independent reviewers alongside th
 
 ## Contributing
 
-[Choose an open problem and read its prior attempts](https://qianggao-lab.github.io/bootstrap-the-science/contribute.html) to submit an attempt. Attach a short note, trace, plot, or data file, or link to a versioned artifact. Submissions are public. See the [contributor guide](CONTRIBUTING.md) for review, attribution, corrections, and inclusion in the website.
+[Submit a failed result](https://qianggao-lab.github.io/bootstrap-the-science/contribute.html). Choose an open problem, review its prior attempts, then send your result through the public GitHub form or a prepared email to Qiang Gao. Include what failed, what your check newly rules out, and evidence someone can verify. Attach a file, paste a derivation, or link to code or data. See the [contributor guide](CONTRIBUTING.md) for review and attribution.
 
 ## Run locally
 

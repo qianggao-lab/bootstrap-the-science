@@ -4,7 +4,7 @@ import re
 from html import escape
 from pathlib import Path
 from string import Template
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 BASE = Path(__file__).resolve().parents[1]
 SITE = BASE / 'docs'
@@ -12,7 +12,14 @@ FORMS = BASE / '.github/ISSUE_TEMPLATE'
 REPO = 'https://github.com/qianggao-lab/bootstrap-the-science'
 LIVE = 'https://qianggao-lab.github.io/bootstrap-the-science/'
 PROPOSE = REPO + '/issues/new?template=problem.yml'
+CONTACT = 'qianggao@mit.edu'
 FIELDS = ['Physics', 'Chemistry', 'Mathematics']
+
+
+def email_draft(subject, body):
+    # Mail clients use percent-encoded spaces and CRLF line breaks in mailto bodies.
+    query = urlencode({'subject': subject, 'body': body.replace('\n', '\r\n')}, quote_via=quote)
+    return escape(f'mailto:{CONTACT}?{query}', quote=True)
 
 
 def catalog(name):
@@ -76,8 +83,9 @@ def fragment(name, **fields):
     return Template((BASE / 'templates' / f'{name}.html').read_text()).substitute(fields)
 
 
-def page(path, title, description, content, current=''):
+def page(path, title, description, content, current='', submit_href=None):
     root = '../' * (len(Path(path).parts)-1)
+    submit_href = submit_href or root + 'contribute.html'
     brand = f'<a class="brand" href="{root}index.html"><img src="{root}assets/mark.png" alt="" width="36" height="36">Bootstrap the Science</a>'
     nav = ''.join(f'<a href="{root}{url}"' + (' aria-current="page"' if current==name else '') + f'>{name}</a>' for name,url in [('Problems','index.html#problems'),('Mission','mission.html'),('Scoring','scoring.html')])
     html = f'''<!doctype html>
@@ -85,7 +93,7 @@ def page(path, title, description, content, current=''):
 <title>{escape(title)} · Bootstrap the Science</title><meta name="description" content="{escape(description)}">
 <meta name="theme-color" content="#f8f9f5"><meta property="og:title" content="{escape(title)} · Bootstrap the Science"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:image" content="{LIVE}assets/terrain-0.png">
 <link rel="icon" href="{root}assets/mark.png"><link rel="stylesheet" href="{root}assets/site.css"><script defer src="{root}assets/site.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap topbar">{brand}<nav aria-label="Main navigation">{nav}<a class="nav-cta" href="{root}contribute.html">Contribute</a></nav></div></header>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap topbar">{brand}<nav aria-label="Main navigation">{nav}<a class="nav-cta" href="{submit_href}" aria-label="Submit a result">Submit<span class="nav-qualifier">&nbsp;a result</span></a></nav></div></header>
 <main id="main">{content}</main>
 <footer><div class="wrap foot"><div class="foot-identity">{brand}<a href="{root}mission.html#people" class="initiator">Initiated by Qiang Gao</a></div><div><a href="{root}mission.html#people">Contributors</a><a href="{root}data/problems.json">Problems JSON</a><a href="{root}data/attempts.json">Attempts JSON</a><a href="{REPO}">GitHub</a></div></div></footer></body></html>
 '''
@@ -138,12 +146,28 @@ def problem_page(p, attempts):
         label,url=p['source']
         ref=f'<p><a href="{safe_url(url)}">{escape(label)}</a></p>'
     queue=REPO+'/issues?'+urlencode({'q':f'is:issue is:open "{pid}" in:title,body'})
-    start=f'''<section id="attempts"><h2>Prior attempts <small>{len(attempts)}</small></h2>{listing}</section>'''
+    start=f'''<section id="attempts"><h2>Prior attempts <small>{len(attempts)}</small></h2><p class="micro">{pid} · {escape(p["title"])}</p>{listing}</section>'''
     if p['status']=='open':
         solution_url=REPO+'/issues/new?'+urlencode({'template':'solution.yml','title':f'[Solution {pid}] ','problem':pid})
-        start += f'''<section id="start"><h2>Before you try a route</h2><p>Read the records above and the <a href="{escape(queue)}">pending submissions</a>. Compare the closest result with your idea before starting. Return here after your check to submit the new exclusion.</p>
-        <form class="review-gate" action="{REPO}/issues/new" method="get"><input type="hidden" name="template" value="{form_name(p)}"><label><input type="checkbox" required> <span>I reviewed this problem’s archived attempts and submission queue before starting my route.</span></label><button class="button primary" type="submit">Open the attempt form</button></form>
-        <p class="micro">Submit evidence and attachments through GitHub. <a href="{escape(solution_url)}">Report a solution</a></p></section>'''
+        email = email_draft(
+            f'Failed result for {pid} — {p["title"]}',
+            f'{p["title"]} ({pid})\n{LIVE}problems/{slug}.html\n\n'
+            'I reviewed the earlier attempts and pending submissions before starting this route.\n\n'
+            'What I tried, my assumptions, and the expected and observed result\n\n'
+            'Prior attempts or papers I reviewed, what this newly rules out, and what stays open:\n\n'
+            'Evidence and how to repeat the check (attach a file, paste a derivation, or add a link):\n\n'
+            'Contributor credit, any AI assistance, and what may be shared publicly:\n'
+        )
+        start += f'''<section id="start"><h2>Submit a failed result</h2>
+        <p>Before you try a route, read the attempts above and the <a href="{escape(queue)}">pending submissions</a>. Once you have a new result, confirm below to send it through GitHub or by email.</p>
+        <form class="review-gate" action="{REPO}/issues/new" method="get">
+          <input type="hidden" name="template" value="{form_name(p)}">
+          <input id="reviewed" type="checkbox" required aria-controls="delivery"><label for="reviewed">I reviewed this problem’s earlier attempts and pending submissions before starting my route.</label>
+          <div id="delivery"><p>On GitHub, add your notes or files and select “Create”. For email, attach any files to the draft and send it to Qiang Gao.</p>
+            <div class="delivery-options"><button class="button primary" type="submit">Open GitHub form</button><a class="button" href="{email}">Draft an email</a></div>
+            <p class="micro">GitHub submissions are public and require an account. If you use webmail, email {CONTACT} with {pid} in the subject.</p>
+          </div>
+        </form><p class="micro">Have a solution to the full problem? <a href="{escape(solution_url)}">Report a solution</a></p></section>'''
     else:
         s=p['solution']
         paras=''.join('<p>'+escape(t)+'</p>' for t in s['text'])
@@ -153,7 +177,7 @@ def problem_page(p, attempts):
     context=' · Teaching problem' if p.get('teaching') else ''
     c=f'''<div class="wrap inner"><a class="back" href="../index.html#problems">Problem archive</a><div class="detail-grid"><div class="reading detail"><div class="eyebrow"><span class="rule"></span>{p['field']} / {pid}{context}</div><h1>{escape(p['title'])}</h1><p class="intro">{escape(p['summary'])}</p><section><h2>The question</h2><p>{escape(p['statement'])}</p>{ref}</section>{start}</div>
     <aside><div class="sidebox"><div class="sidehead">{badge(p['status'])}<span class="mono">{pid}</span></div><h2>Milestone rubric</h2>{rubric_view(p['rubric'])}{historic}<a class="textlink small" href="../scoring.html">How scoring works</a></div></aside></div></div>'''
-    page('problems/'+slug+'.html',p['title'],p['summary'],c)
+    page('problems/'+slug+'.html',p['title'],p['summary'],c,submit_href='#attempts' if p['status']=='open' else None)
 
 
 def attempt_page(a,p):
@@ -166,26 +190,30 @@ def attempt_page(a,p):
     attribution=escape(a['credit']) + (' · Checked by '+escape(a['reviewer']) if 'reviewer' in a else '')
     c=f'''<div class="wrap inner"><a class="back" href="{problem_url}">{escape(p['title'])}</a><div class="detail-grid"><article class="reading detail"><div class="eyebrow"><span class="rule"></span>{a['id']} / {escape(a['review'])}</div><h1>{escape(a['title'])}</h1><p class="intro">{escape(a['kind'])} in {p['field'].lower()}.</p>{sections}<section><h2>Evidence and attribution</h2><p>{attribution}</p><p>{evidence_links(a,'../')}</p></section></article>
     <aside><div class="sidebox"><div class="meta">Milestone score{version}</div><h2 class="score">{score}</h2><p>{escape(a['score_reason'])}</p><a class="textlink small" href="{problem_url}">Read the problem rubric</a></div></aside></div></div>'''
-    page('records/'+a['slug']+'.html',a['title'],a['excluded'],c)
+    page('records/'+a['slug']+'.html',a['title'],a['excluded'],c,submit_href=problem_url+'#attempts' if p['status']=='open' else None)
 
 
 def write_form(p,attempts):
-    fields=[
-        ('prior','Closest prior work','List the archived IDs you read and the closest related publication or pending submission. If the archive is empty, say so and give the literature you checked.'),
-        ('novelty','New exclusion and significance','What exact case does your evidence newly rule out? Explain the difference from prior work and a concrete decision this changes.'),
-        ('route','Route and assumptions','State the method, assumptions, parameter regime, and limits.'),
-        ('check','Expected check and observed result','State the criterion, outcome, tolerance or search budget, and what remains possible.'),
-        ('evidence','Reproducible evidence','Attach a note, plot, trace, or data file, link to a versioned artifact, or supply a complete short derivation. Explain how to repeat the check.'),
-        ('credit','Credit and provenance','Give each contributor’s preferred public name or handle and role. Profile or ORCID links are optional. Identify who checked the result, any AI assistance, and reuse terms for artifacts if applicable.')]
+    fields = [
+        ('check', 'What did you try, and where did it fail?',
+         'State the route and assumptions. Give the expected result and what you observed, including a tolerance or search limit if relevant.'),
+        ('novelty', 'What does your check newly rule out?',
+         'Name the closest archived attempt, pending submission, or paper. Explain what your check adds, why it matters, and what stays open.'),
+        ('evidence', 'How can someone verify it?',
+         'Paste a derivation, attach a note, plot, or data file, or link to code. Include the steps needed to reproduce the result.'),
+    ]
     prior=', '.join(a['id'] for a in attempts) or 'no archived records'
-    intro=f'Read the [problem, prior attempts, and rubric]({LIVE}problems/{p["slug"]}.html) before starting the research. Current catalog: {prior}.'
+    intro = (f'Add a short title after the problem ID. Read the [prior attempts]({LIVE}problems/{p["slug"]}.html#attempts) '
+             f'before starting (current catalog: {prior}). Answer the three questions below, then select **Create** to send your result for public review.')
     obj={'name':f'Attempt on {p["id"]}', 'description':p['title'],'title':f'[Attempt {p["id"]}] ','body':[
         {'type':'markdown','attributes':{'value':intro}},
         {'type':'dropdown','id':'problem','attributes':{'label':'Problem ID','options':[p['id']],'default':0},'validations':{'required':True}},
         {'type':'checkboxes','id':'reviewed','attributes':{'label':'Prior-attempt review','options':[{'label':'I reviewed the archived attempts and pending submissions before starting this route.','required':True}]}}]}
     for key,label,helptext in fields:
         obj['body'].append({'type':'textarea','id':key,'attributes':{'label':label,'description':helptext},'validations':{'required':True}})
-    obj['body'].append({'type':'textarea','id':'milestone','attributes':{'label':'Proposed milestone (optional)','description':'Identify a rubric version, milestone, and evidence. The independent reviewer assigns the score.'}})
+    obj['body'].append({'type':'textarea','id':'credit','attributes':{
+        'label':'Credit and other notes',
+        'description':'Your GitHub handle identifies you. Add any co-contributors, preferred names, AI assistance, or a suggested rubric milestone here.'}})
     # JSON flow syntax is valid YAML and keeps the generator dependency-free.
     (FORMS/form_name(p)).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
 
@@ -215,7 +243,12 @@ def main():
         buttons+=f'<button type="button" data-filter="{state}" aria-pressed="{pressed}">{label} <span>{n}</span></button>'
     page('index.html','The open research archive','An open archive of failed research attempts in physics, chemistry, and mathematics.',fragment('home',status_buttons=buttons,rows=''.join(rows)),'Problems')
     open_links=''.join(f'<a href="problems/{p["slug"]}.html#attempts"><span class="meta">{p["field"]}</span>{escape(p["title"])}</a>' for p in problems if p['status']=='open')
-    page('contribute.html','Contribute an attempt','Read prior attempts and contribute a new exclusion.',fragment('contribute',open_links=open_links or '<p>All current problems are solved. You can propose a new question below.</p>',proposal=escape(PROPOSE)))
+    proposal_email = email_draft('New problem proposal for Bootstrap the Science',
+        'Question and discipline:\n\nClosest archived problem or paper:\n\nWhat would count as a solution:\n\n'
+        'Optional failed result, new exclusion, and evidence:\n\nCredit and what may be shared publicly:\n')
+    page('contribute.html','Submit a failed result','Choose an open problem and send a reproducible failed result by GitHub or email.',
+         fragment('contribute',open_links=open_links or '<p>All current problems are solved. You can propose a new question below.</p>',
+                  proposal=escape(PROPOSE),proposal_email=proposal_email),submit_href='#choose')
     credits = [
         f'<li><a href="records/{a["slug"]}.html">{escape(a["title"])}</a> · '
         f'{escape(a["credit"])} · Independent review by {escape(a["reviewer"])}.</li>'

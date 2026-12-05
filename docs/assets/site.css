@@ -124,7 +124,15 @@ footer{border-top:1px solid var(--line)}
 .prior-card p{margin:8px 0 0}
 .prior-card h3 a,.pick-list a{color:var(--ink)}
 .review-gate{padding:16px 18px;background:#eef2ea;border-radius:5px;margin-bottom:12px}
-.review-gate label{display:flex;align-items:flex-start;gap:9px;margin-bottom:12px}
+.review-gate{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:10px}
+.review-gate label{cursor:pointer}
+.review-gate #delivery{grid-column:1/-1}
+.review-gate input:not(:checked)[type="checkbox"]~#delivery{display:none}
+.delivery-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.review-gate .micro{margin:12px 0 0}
+.submission-prompts{padding-left:1.35rem}
+.submission-prompts li+li{margin-top:.65rem}
+.reading .other-problem{margin-top:12px}
 .review-gate input{width:18px;height:18px;flex:none;accent-color:var(--green);margin:.22rem 0 0}
 .empty-note{color:var(--muted)}
 .pick-list a{display:block;padding:12px 16px;text-decoration:none}
@@ -138,4 +146,5 @@ details summary{cursor:pointer}
 @media(max-width:900px){.hero{gap:25px}.hero h1{font-size:clamp(3.7rem,7vw,4.5rem)}.detail-grid{grid-template-columns:minmax(0,1fr) 245px;gap:25px}.sidebox{padding:18px}}
 @media(max-width:720px){.wrap{width:calc(100% - 38px)}.topbar{flex-wrap:wrap;gap:12px;padding:15px 0 12px}.brand{font-size:1.6rem}.topbar nav{justify-content:space-between;gap:18px}.hero{grid-template-columns:1fr;gap:28px;padding-block:38px}.hero h1{font-size:clamp(4.1rem,11.8vw,5.4rem)}.hero-copy p{max-width:49ch}.actions{margin-top:20px}.explorer{max-width:100%;width:100%}.archive{padding-top:28px}.home-bottom{grid-template-columns:1fr;gap:12px;margin-block:40px}.home-bottom h2{max-width:none}.detail-grid{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column;justify-content:center;padding:22px 0;gap:15px}.problem-row{grid-template-columns:50px minmax(0,1fr) 58px;gap:12px}.field-art{width:50px;height:50px}.row-count{display:none}.section-lead .textlink{font-size:.85rem}.row-copy .meta{font-size:.72rem}}
 @media(max-width:525px){.hero h1{font-size:clamp(3.12rem,13.5vw,4.25rem)}.topbar{gap:8px}.topbar nav{width:100%;gap:12px}.topbar nav a{font-size:.88rem}nav .nav-cta{padding:.35rem .8rem}.problem-row{padding-block:15px}.tabs button{padding:6px 8px}.select-label select{font-size:.83rem;padding-left:9px}.section-lead{align-items:center}.explorer{padding:14px}.explorer>img{width:calc(100% + 28px);margin-left:-14px;margin-right:-14px}.reading h1{font-size:3.4rem}.row-copy .meta span{margin:0}.filters{gap:8px}.plot-switch button{font-size:.8rem}}
+@media(max-width:380px){.nav-qualifier{display:none}.topbar nav{gap:8px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:no-preference){a,button{transition:background-color .15s,color .15s}}

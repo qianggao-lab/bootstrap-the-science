@@ -33,3 +33,8 @@ body:
       description: Give a checkable completion condition. Suggest intermediate thresholds and the evidence needed for each.
     validations:
       required: true
+  - type: textarea
+    id: attempt
+    attributes:
+      label: Failed result (optional)
+      description: If you already tried this question, give the route, assumptions, expected and observed results, and what is new relative to the work you reviewed. Attach or link evidence and say how to credit the contributors.

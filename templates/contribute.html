@@ -1,5 +1,34 @@
-<div class="wrap reading"><div class="eyebrow"><span class="rule"></span> Contributor guide</div><h1>Contribute <em>an attempt.</em></h1><p class="intro">Start with the problem’s history. A contribution earns its place when another researcher can verify a new exclusion and act on it.</p>
-<section><h2>Before you start the research</h2><p>Choose an open problem. Read every archived attempt and the pending submissions, then compare your proposed route with the closest prior work. Note the change in assumptions, parameter range, or test that makes your approach worth trying.</p><div class="pick-list">$open_links</div></section>
-<section><h2>Write the record</h2><dl class="definitions"><dt>Route and assumptions</dt><dd>State the scientific goal, the method you tried, and exactly where the argument or computation should apply.</dd><dt>Check and outcome</dt><dd>Give the necessary condition or numeric tolerance, the expected outcome, and the observed discrepancy. Include units and search limits where relevant.</dd><dt>Evidence and credit</dt><dd>Attach a note, plot, trace, or data file in the public GitHub issue form, or link to versioned evidence. Supply enough detail to reproduce the check, and give each contributor’s preferred public name or handle and role. You can include a profile or ORCID link. Identify any AI assistance.</dd><dt>What is new</dt><dd>Identify the closest prior record or publication, the precise new exclusion, why it changes a next step, and the possibilities that remain.</dd></dl></section>
-<section><h2>What happens after submission</h2><p>The GitHub form opens a public review discussion when you submit it. An independent checker examines the evidence, scope, and novelty. A maintainer publishes accepted records with attribution and the reviewer’s milestone score. A reproduction or correction is linked to the earlier record.</p><p>When a verified solution closes a problem, its existing attempts stay readable and citable. The problem page links to the solution.</p><a class="textlink" href="scoring.html">See the scoring method</a> · <a class="textlink" href="mission.html#people">Initiator and contributors</a></section>
-<section id="propose"><h2>Bring a different problem</h2><p>Describe the question, its nearest known result, and a condition that would count as a solution. Suggest an intermediate milestone that another researcher could verify.</p><a class="button primary" href="$proposal">Propose a problem on GitHub</a></section></div>
+<div class="wrap reading">
+  <div class="eyebrow"><span class="rule"></span> Contribute</div>
+  <h1>Submit a <em>failed result.</em></h1>
+  <p class="intro">A short derivation, a plot, or a few lines of code can be enough. Show the check that failed and what it taught you.</p>
+
+  <section id="choose">
+    <h2>Which problem did you work on?</h2>
+    <p>Choose an open question to see its earlier attempts. Review them and the pending submissions before trying a route. When you have a new result, use that problem’s GitHub form or email Qiang Gao directly.</p>
+    <div class="pick-list">$open_links</div>
+    <p class="other-problem"><a href="#propose">My problem isn’t listed</a></p>
+  </section>
+
+  <section>
+    <h2>What to send</h2>
+    <ol class="submission-prompts">
+      <li><strong>What did you try, and where did it fail?</strong> Give the assumptions, what you expected, and what you observed.</li>
+      <li><strong>What does that rule out?</strong> Name the closest previous attempt or paper. Explain what your check adds and what remains open.</li>
+      <li><strong>How can someone verify it?</strong> Paste a derivation, attach a file, or link to code or data. Give the steps needed to repeat the check.</li>
+    </ol>
+    <p><a href="records/euler-energy-drift.html">See a worked example</a></p>
+  </section>
+
+  <section>
+    <h2>After you send it</h2>
+    <p>A GitHub submission opens a public discussion. An email goes to Qiang Gao for review. Include your preferred credit and identify any AI assistance. For email submissions, specify which material may be shared publicly.</p>
+    <p>A reviewer checks the evidence against earlier work. Accepted results appear on the problem page with contributor credit, an independent review, and a score when a milestone applies. <a href="scoring.html">How scoring works</a></p>
+  </section>
+
+  <section id="propose">
+    <h2>Working on a different question?</h2>
+    <p>Check the <a href="index.html?status=all#problems">full archive</a> for related or solved problems. If your question is new, describe it and what would count as a solution. You can include your failed result and its evidence in the same proposal.</p>
+    <div class="delivery-options"><a class="button primary" href="$proposal">Propose a problem on GitHub</a><a class="textlink" href="$proposal_email">Draft a proposal by email</a></div>
+  </section>
+</div>

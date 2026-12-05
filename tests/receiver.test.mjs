@@ -65,6 +65,7 @@ test('reviewed evidence reaches only the owner, retry is idempotent, and removal
   const id=before.items[0].id;
   const detail='/review/'+id;
   assert.equal((await request('/review')).status,401);
+  assert.equal((await request('/review',{headers:{Authorization:'Bearer example'}})).status,401);
   assert.equal((await request(detail+'/file')).status,401);
   assert.equal((await request(detail,{headers:{...owner,'oai-authenticated-user-email':'visitor@example.org'}})).status,403);
   const file=await request(detail+'/file',{headers:owner});

@@ -158,8 +158,6 @@ async function remove(bucket,id) {
   });
 }
 function operator(request,env) {
-  const auth=request.headers.get('Authorization');
-  if (env.MAINTENANCE_KEY && auth==='Bearer '+env.MAINTENANCE_KEY) return true;
   return Boolean(env.REVIEWER_EMAIL && request.headers.get('oai-authenticated-user-id') &&
     request.headers.get('oai-authenticated-user-email')?.toLowerCase()===env.REVIEWER_EMAIL.toLowerCase());
 }
@@ -182,7 +180,7 @@ async function review(request,env,path) {
   if (!match || !entries[match[1]]) fail(404,'Receipt not found.');
   const [,id,action]=match;
   if (action==='remove' && request.method==='POST') {
-    if (!request.headers.get('Authorization') && request.headers.get('Origin')!==new URL(request.url).origin) fail(403,'Open the maintainer inbox to remove a record.');
+    if (request.headers.get('Origin')!==new URL(request.url).origin) fail(403,'Open the maintainer inbox to remove a record.');
     if ((await request.formData()).get('confirm')!=='yes') fail(400,'Confirm removal before freeing the storage.');
     await remove(bucket,id);
     return wantsJSON(request)?json({removed:true}):Response.redirect(new URL('/review',request.url).href,303);

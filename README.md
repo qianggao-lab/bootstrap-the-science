@@ -36,7 +36,7 @@ The opening collection contains a cited chemical-physics baseline and three orig
 
 ## Initiator and contributors
 
-**Qiang Gao** · Postdoctoral Associate, Research Laboratory of Electronics, Massachusetts Institute of Technology (MIT). [qianggao@mit.edu](mailto:qianggao@mit.edu) · [Research homepage](https://qianggao-lab.github.io/qianggao.github.io/)
+**Qiang Gao** · Postdoctoral Associate, MIT Department of Physics. [qianggao@mit.edu](mailto:qianggao@mit.edu) · [Research homepage](https://qianggao-lab.github.io/qianggao.github.io/)
 
 Qiang Gao proposed the archive, the requirement to review prior attempts, and scoring each route by its progress toward a solution. OpenAI Codex assisted with the website, worked examples, and reproducibility scripts.
 

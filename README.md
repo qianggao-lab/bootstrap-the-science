@@ -36,7 +36,9 @@ The opening collection contains a cited chemical-physics baseline and three orig
 
 ## Initiator and contributors
 
-Qiang Gao proposed the archive, the requirement to review prior attempts, and scoring each route by its progress toward a solution. OpenAI Codex assisted with the website, worked examples, and reproducibility scripts. [Qiang Gao’s research homepage](https://sites.google.com/view/qianggao/home).
+**Qiang Gao** · Postdoctoral Associate, Research Laboratory of Electronics, Massachusetts Institute of Technology (MIT). [qianggao@mit.edu](mailto:qianggao@mit.edu) · [Research homepage](https://qianggao-lab.github.io/qianggao.github.io/)
+
+Qiang Gao proposed the archive, the requirement to review prior attempts, and scoring each route by its progress toward a solution. OpenAI Codex assisted with the website, worked examples, and reproducibility scripts.
 
 Accepted attempts list their contributors and independent reviewers alongside the evidence. The mission page collects these credits by record. [Research contributors](https://qianggao-lab.github.io/bootstrap-the-science/mission.html#people) · [Repository contributors](https://github.com/qianggao-lab/bootstrap-the-science/graphs/contributors)
 

@@ -6,7 +6,11 @@ Choose an [open problem](https://qianggao-lab.github.io/bootstrap-the-science/#p
 
 ## Submit an attempt
 
-Use [Submit a failed result](https://qianggao-lab.github.io/bootstrap-the-science/contribute.html) to choose your open problem and review its earlier attempts and pending submissions. After confirming that review, choose either delivery method.
+Choose your open problem and review its earlier attempts before starting your route. When you have a new result, confirm that review and submit it on the problem page. [Choose a problem](https://qianggao-lab.github.io/bootstrap-the-science/contribute.html).
+
+The website accepts a short description of the failed check, what it newly excludes, and evidence. Paste text, link to evidence, or attach one file up to 1 MiB. Link larger files. Give your preferred public credit or write “Anonymous”. Only send material you agree may be published if accepted. Keep the receipt. The private inbox has a shared 25 MiB cap, including a small allowance for each record. If it is full, wait until space is available or use one of the other submission methods.
+
+The problem page also offers these options.
 
 - **GitHub.** Open the form for the selected problem, add a short title, and answer three questions. What did you try and which check failed? What does your result newly rule out compared with earlier work? How can someone verify it? Paste the evidence, attach a file, or link to code or data. Select **Create** to open a public review discussion.
 - **Email.** Open the prepared draft addressed to Qiang Gao, add your answers and any attachments, and send from your email app. For webmail, send the same information to [qianggao@mit.edu](mailto:qianggao@mit.edu) with the problem ID in the subject. Name the contributors and specify what may be shared publicly.
@@ -15,7 +19,7 @@ Include any AI assistance and preferred credit. When a question is missing, the 
 
 ## Review and acceptance
 
-GitHub submissions enter the public review queue directly. For emailed results, a maintainer opens a discussion using the material the contributor has agreed to share and credits the original contributors. A maintainer and an independent checker compare it with the archive and relevant literature, test the evidence, and record their reasoning in the issue. Acceptance requires a reproducible, previously undocumented exclusion that changes a meaningful decision about the next route. A bounded exclusion may qualify. A bare timeout, an unchanged repeat, or a broader claim than the evidence supports needs revision. A stronger exclusion under weaker assumptions can qualify. Reproductions, corrections, and disputes belong with the existing record and receive attribution.
+Website submissions go to the [maintainer inbox](https://bootstrap-science-submissions.grassyheart8.chatgpt.site/review). Sign in as the project owner to read a result, download its evidence, and see the storage used. Move any accepted evidence to its permanent cited location before removing its inbox copy and freeing space. GitHub submissions enter public discussion directly. For website and emailed results, a maintainer opens a discussion using material the contributor has agreed to share and credits the original contributors. A maintainer and an independent checker compare it with the archive and relevant literature, test the evidence, and record their reasoning. Acceptance requires a reproducible, previously undocumented exclusion that changes a meaningful decision about the next route. A bounded exclusion may qualify. A bare timeout, an unchanged repeat, or a broader claim than the evidence supports needs revision. A stronger exclusion under weaker assumptions can qualify. Reproductions, corrections, and disputes belong with the existing record and receive attribution.
 
 Reviewers assign a progress score against the named version of the problem rubric, cite the highest milestone reached, and explain the next unmet requirement. If the route has no suitable rubric, mark it unscored. A score of zero is compatible with an important new exclusion. See the [scoring guide](https://qianggao-lab.github.io/bootstrap-the-science/scoring.html).
 

@@ -39,6 +39,50 @@ if (filters) {
   filters.hidden = false;
 }
 
+const upload = document.getElementById('direct-upload');
+if (upload) {
+  const {file, evidence} = upload.elements;
+  const send = upload.querySelector('button[type=submit]');
+  const status = document.getElementById('upload-status');
+  function checkEvidence() {
+    const selected = file.files[0];
+    file.setCustomValidity(selected?.size > 1048576 ? 'This file exceeds 1 MiB. Remove it and paste a link instead.' :
+      selected?.size === 0 ? 'This file is empty. Choose a different file or paste your evidence.' : '');
+    evidence.setCustomValidity(!selected && !evidence.value.trim() ? 'Add evidence text, a link, or a file.' : '');
+  }
+  file.addEventListener('change', checkEvidence);
+  evidence.addEventListener('input', checkEvidence);
+  upload.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    checkEvidence();
+    if (!upload.reportValidity()) return;
+    const data = new FormData(upload);
+    send.disabled = true;
+    status.textContent = 'Sending your result…';
+    try {
+      const response = await fetch(upload.action, {
+        method: 'POST', body: data, headers: {Accept: 'application/json'}, credentials: 'omit'
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        status.textContent = result.error || 'Your submission could not be saved. Please try again.';
+        return;
+      }
+      if (result.status !== 'received' || !/^BS-[0-9a-f]{20}$/.test(result.receipt)) throw new Error();
+      const receipt = document.getElementById('upload-receipt');
+      receipt.textContent = 'Your result was received for review. Keep your receipt, ' + result.receipt + '.';
+      upload.closest('.review-gate').hidden = true;
+      receipt.hidden = false;
+      receipt.focus();
+    } catch {
+      status.textContent = 'We could not confirm delivery. Your entries are still here. Retry with the same text and file to recover your receipt.';
+    } finally {
+      send.disabled = false;
+    }
+  });
+}
+
 const stages = [...document.querySelectorAll('[data-stage]')];
 if (stages.length) {
   // The image contains 60 × 60 cells. Test their centers using integer numerators

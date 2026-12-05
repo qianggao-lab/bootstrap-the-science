@@ -133,7 +133,20 @@ footer{border-top:1px solid var(--line)}
 .submission-prompts{padding-left:1.35rem}
 .submission-prompts li+li{margin-top:.65rem}
 .reading .other-problem{margin-top:12px}
-.review-gate input{width:18px;height:18px;flex:none;accent-color:var(--green);margin:.22rem 0 0}
+.review-gate input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--green);margin:.22rem 0 0}
+.upload-form{display:grid;gap:.4rem;min-width:0;border-top:1px solid var(--line);padding:1rem 0}
+.upload-form label{margin-top:.65rem;font-weight:650;cursor:auto}
+.upload-form small,.upload-form label span{font-size:.92rem;color:var(--muted);font-weight:400}
+.upload-form textarea,.upload-form input:not([type=hidden]){width:100%;min-width:0;font:inherit;color:var(--ink)}
+.upload-form textarea,.upload-form input[type=text]{background:var(--paper);border:1px solid #9aa99c;border-radius:4px;padding:.5rem .65rem}
+.upload-form textarea{resize:vertical}
+.upload-form .button{justify-self:start;white-space:normal}
+.upload-form p{margin:.4rem 0}
+.upload-form button:disabled{cursor:wait;opacity:.7}
+#upload-status:empty{display:none}
+#upload-status,#upload-receipt{overflow-wrap:anywhere}
+#upload-receipt{border-left:3px solid var(--green);padding:.8rem 1rem;background:#eef2ea}
+.review-gate details .delivery-options{margin-top:.5rem}
 .empty-note{color:var(--muted)}
 .pick-list a{display:block;padding:12px 16px;text-decoration:none}
 .pick-list a+a{border-top:1px solid var(--line)}

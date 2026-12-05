@@ -12,6 +12,7 @@ SITE = BASE / 'docs'
 FORMS = BASE / '.github/ISSUE_TEMPLATE'
 REPO = 'https://github.com/qianggao-lab/bootstrap-the-science'
 LIVE = 'https://qianggao-lab.github.io/bootstrap-the-science/'
+INBOX = 'https://bootstrap-science-submissions.grassyheart8.chatgpt.site'
 PROPOSE = REPO + '/issues/new?template=problem.yml'
 CONTACT = 'qianggao@mit.edu'
 FIELDS = ['Physics', 'Chemistry', 'Mathematics']
@@ -137,11 +138,11 @@ def form_name(p):
     return 'attempt-' + p['id'].lower() + '.yml'
 
 
-def problem_page(p, attempts):
+def problem_page(p, attempts, snapshot):
     pid,slug=p['id'],p['slug']
     listing=''.join(f'''<article class="prior-card"><div class="meta">{a['id']} · {escape(a['kind'])} · {escape(a['review'])}</div><h3><a href="../records/{a['slug']}.html">{escape(a['title'])}</a></h3><p>{escape(a['excluded'])}</p></article>''' for a in attempts)
     if not listing:
-        listing='<p class="empty-note">No attempts are archived for this question yet. Start with the cited work and check the submission queue for overlapping routes.</p>'
+        listing='<p class="empty-note">No attempts are archived for this question yet. Start with the cited work and look for overlapping routes in the literature.</p>'
     ref=''
     if 'source' in p:
         label,url=p['source']
@@ -160,15 +161,13 @@ def problem_page(p, attempts):
             'Contributor credit, any AI assistance, and what may be shared publicly:\n'
         )
         start += f'''<section id="start"><h2>Submit a failed result</h2>
-        <p>Before you try a route, read the attempts above and the <a href="{escape(queue)}">pending submissions</a>. Once you have a new result, confirm below to send it through GitHub or by email.</p>
-        <form class="review-gate" action="{REPO}/issues/new" method="get">
-          <input type="hidden" name="template" value="{form_name(p)}">
-          <input id="reviewed" type="checkbox" required aria-controls="delivery"><label for="reviewed">I reviewed this problem’s earlier attempts and pending submissions before starting my route.</label>
-          <div id="delivery"><p>On GitHub, add your notes or files and select “Create”. For email, attach any files to the draft and send it to Qiang Gao.</p>
-            <div class="delivery-options"><button class="button primary" type="submit">Open GitHub form</button><a class="button" href="{email}">Draft an email</a></div>
-            <p class="micro">GitHub submissions are public and require an account. If you use webmail, email {CONTACT} with {pid} in the subject.</p>
-          </div>
-        </form><p class="micro">Have a solution to the full problem? <a href="{escape(solution_url)}">Report a solution</a></p></section>'''
+        <p>Read the earlier attempts before you start a route. You can also browse <a href="{escape(queue)}">public review discussions</a>. If your check rules out something new, submit it here.</p>
+        <div class="review-gate">
+          <input id="reviewed" type="checkbox" form="direct-upload" name="reviewed" value="yes" required aria-controls="delivery"><label for="reviewed">I reviewed the earlier attempts for this problem before starting my route.</label>
+          <div id="delivery">{fragment('upload',inbox=INBOX,pid=pid,snapshot=snapshot)}
+            <details><summary>Other ways to submit</summary><div class="delivery-options"><a href="{REPO}/issues/new?template={form_name(p)}">Open the public GitHub form</a><a href="{email}">Draft an email to Qiang Gao</a></div></details>
+          </div></div><p id="upload-receipt" role="status" tabindex="-1" hidden></p>
+        <p class="micro">Have a solution to the full problem? <a href="{escape(solution_url)}">Report a solution</a></p></section>'''
     else:
         s=p['solution']
         paras=''.join('<p>'+escape(t)+'</p>' for t in s['text'])
@@ -232,7 +231,7 @@ def main():
         snapshot=hashlib.sha256(reviewed.encode()).hexdigest()
         intake[p['id']]={'status':p['status'],'snapshot':snapshot,'slug':p['slug']}
         rows.append(row(p,related))
-        problem_page(p,related)
+        problem_page(p,related,snapshot)
         if p['status']=='open':
             write_form(p,related)
             current_forms.add(form_name(p))
@@ -252,7 +251,7 @@ def main():
     proposal_email = email_draft('New problem proposal for Bootstrap the Science',
         'Question and discipline:\n\nClosest archived problem or paper:\n\nWhat would count as a solution:\n\n'
         'Optional failed result, new exclusion, and evidence:\n\nCredit and what may be shared publicly:\n')
-    page('contribute.html','Submit a failed result','Choose an open problem and send a reproducible failed result by GitHub or email.',
+    page('contribute.html','Submit a failed result','Choose an open problem, review earlier attempts, and upload a reproducible failed result.',
          fragment('contribute',open_links=open_links or '<p>All current problems are solved. You can propose a new question below.</p>',
                   proposal=escape(PROPOSE),proposal_email=proposal_email),submit_href='#choose')
     credits = [

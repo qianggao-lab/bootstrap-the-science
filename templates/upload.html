@@ -1,0 +1,22 @@
+<form id="direct-upload" class="upload-form" method="post" enctype="multipart/form-data" action="$inbox/submit">
+  <input type="hidden" name="problem" value="$pid"><input type="hidden" name="snapshot" value="$snapshot">
+  <p>Your submission goes to a private review inbox. No account or email address is required.</p>
+  <label for="check">What did you try, and where did it fail?</label>
+  <small id="check-hint">Give the assumptions, the check you expected to pass, and what you observed.</small>
+  <textarea id="check" name="check" rows="4" maxlength="4000" aria-describedby="check-hint" required></textarea>
+  <label for="novelty">What does your check newly rule out?</label>
+  <small id="novelty-hint">Compare it with the closest attempt or paper. Explain why the difference matters and what stays open.</small>
+  <textarea id="novelty" name="novelty" rows="3" maxlength="4000" aria-describedby="novelty-hint" required></textarea>
+  <label for="evidence">How can someone verify it?</label>
+  <small id="evidence-hint">Paste a derivation, give steps to repeat the check, link to evidence, or attach a file below.</small>
+  <textarea id="evidence" name="evidence" rows="3" maxlength="4000" aria-describedby="evidence-hint"></textarea>
+  <label for="file">Evidence file <span>(optional)</span></label>
+  <small id="file-hint">One file up to 1 MiB. For larger files, paste a link above.</small>
+  <input type="file" id="file" name="file" aria-describedby="file-hint">
+  <label for="credit">How should we credit this work?</label>
+  <small id="credit-hint">List names or a pseudonym, or write “Anonymous”. Include any AI assistance.</small>
+  <input type="text" id="credit" name="credit" maxlength="200" aria-describedby="credit-hint" required>
+  <p>Send material you agree to share if your result is accepted. A reviewer will check the evidence and compare it with earlier work.</p>
+  <button class="button primary" type="submit">Submit for review</button>
+  <div id="upload-status" role="status" aria-live="polite"></div>
+</form>

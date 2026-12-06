@@ -3,7 +3,7 @@ Each ledger uses a fixed domain and nested sets of survivors; before and after a
 counts or linear interval widths. In a general archive, subtract the union of all
 prior exclusions before measuring a newly closed region.
 """
-from math import exp, log, pi
+from math import exp, log, log2, pi
 from typing import NamedTuple
 
 
@@ -64,6 +64,21 @@ def kagome48():
 def eros_bounds():
     """One-sided 95% upper fractions for zero LMC events at 0.4 solar masses."""
     return -log(.05)/7, -log(.05)/39
+
+
+def halo_evidence_bits(low_share, high_share):
+    """Increment in log2 likelihood for low versus high share at 0.4 solar masses.
+
+    Return the EROS-2 zero-count update and the upper bound for removing
+    one MACHO candidate, holding exposure and event-rate models fixed.
+    """
+    if not 0 < low_share < high_share <= 1:
+        raise ValueError('Use two ordered positive halo fractions at most one.')
+    added_full_halo_yield = 32  # Tisserand et al., passage preceding Eq. 16.
+    eros_bits = added_full_halo_yield * (high_share - low_share) / log(2)
+    # Eq. 5 of Alcock et al.: (b + high*s)/(b + low*s) <= high/low for b,s >= 0.
+    single_candidate_max_bits = log2(high_share / low_share)
+    return eros_bits, single_candidate_max_bits
 
 
 def route_shortfall(required, old_upper, new_upper):
@@ -161,6 +176,11 @@ def agent_coverage(sides):
 
 
 if __name__ == '__main__':
+    for low_share in (.05, .02):
+        eros_bits, candidate_max = halo_evidence_bits(low_share, .20)
+        print(f'{low_share:.0%} versus 20% halo share: EROS-2 adds {eros_bits:.2f} bits '
+              f'({2**eros_bits:.1f}×); removing LMC-7 adds 0 to {candidate_max:.2f} bits '
+              f'(1× to {2**candidate_max:g}×) toward the smaller share.')
     for selection in MACHO_EVENT_WEIGHTS:
         event_23 = macho_correction(selection, [23])
         event_7 = macho_correction(selection, [7], already_removed=[23])

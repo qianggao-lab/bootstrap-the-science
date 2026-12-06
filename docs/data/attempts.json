@@ -135,6 +135,7 @@
       ["Original candidate weights · Table 7", "https://arxiv.org/pdf/astro-ph/0001272#page=31"],
       ["OGLE-III follow-up of LMC-7", "https://arxiv.org/pdf/1012.1154#page=11"]
     ],
+    "comparison": ["Compare LMC-7 and EROS on the same halo claim", "halo-evidence"],
     "check_file": "score_routes.py", "demo": "scoring.html#compare-closures"
   },
   {
@@ -160,6 +161,7 @@
       ["EROS event counts and halo model · equations 16–18", "https://arxiv.org/html/astro-ph/0607207#S8.E16"],
       ["MACHO’s earlier halo estimate", "https://arxiv.org/abs/astro-ph/0001272"]
     ],
+    "comparison": ["Compare LMC-7 and EROS on the same halo claim", "halo-evidence"],
     "check_file": "score_routes.py", "demo": "route-map.html#dark-matter"
   },
   {

@@ -2,51 +2,81 @@
   "P-001": {
     "status": "open",
     "snapshot": "d4c3033bc564912a9cf1c5c7f0fb78670dd1b71d5ae93a23f62139e888052b90",
-    "slug": "yang-mills"
+    "slug": "yang-mills",
+    "title": "Yang\u2013Mills existence and mass gap",
+    "bibliography": "35ce96553de5a12b5157a3899c93b04260f294a877e84bf40a7a496e63d01f6f",
+    "attemptCount": 1
   },
   "P-002": {
     "status": "open",
     "snapshot": "456caaeaf7b4cb8febfb0bbbfe1f26c1a1de94462c7f362d13c2026b7fdf9ac4",
-    "slug": "lennard-jones-38"
+    "slug": "lennard-jones-38",
+    "title": "Certifying a 38-atom cluster minimum",
+    "bibliography": "c51a37f27526b9da4adcd13e315fc0e45fc94800f8622fffdd4a43cfb8cd94c5",
+    "attemptCount": 1
   },
   "P-003": {
     "status": "open",
     "snapshot": "7206cded73e00d0f614aab06cccfbf24fac08c3df75e0f4d34e8be4a9f21bb31",
-    "slug": "collatz"
+    "slug": "collatz",
+    "title": "The Collatz conjecture",
+    "bibliography": "fa812ce7092745919d8c0cb8569b1f470221defd6a7b6c33ff82265248e6fac5",
+    "attemptCount": 2
   },
   "P-004": {
     "status": "solved",
     "snapshot": "51cac12762543dbac9f1fbf912d7fca284cb6717ebc2aae24cf1b578923d2339",
-    "slug": "oscillator"
+    "slug": "oscillator",
+    "title": "An energy-preserving oscillator update",
+    "bibliography": "188842b20b233e51a0cdacc2d62e6c44c2b0c991b1e11cd2fe54ce7e8db0c720",
+    "attemptCount": 1
   },
   "P-005": {
     "status": "solved",
     "snapshot": "4c5d41427f1b1bd3b4e013aad215b0588c08751b98f2a383e70aa27cf666bc46",
-    "slug": "ligand-binding"
+    "slug": "ligand-binding",
+    "title": "Binding with a finite supply of ligand",
+    "bibliography": "68be32643876a119520976805fa6e634a022b97cf9b3faeeedd657133f7a94dc",
+    "attemptCount": 1
   },
   "P-006": {
     "status": "open",
     "snapshot": "902affc5029ea4cf5eab4d55b9e523cf3df34d23b336650c08b3013ac0fc5e4b",
-    "slug": "compact-halo-dark-matter"
+    "slug": "compact-halo-dark-matter",
+    "title": "How much Galactic dark matter is in compact objects?",
+    "bibliography": "26fc2c7c74bd5e2745e331bb260abab3bdd98065f1b76b8c0ec9eac1bdd4f556",
+    "attemptCount": 3
   },
   "P-007": {
     "status": "open",
     "snapshot": "f6126a3a7c2e7f32cbd7e426dad8fdffca6ecafeacfd9b46e4d925eeb7f7e7c5",
-    "slug": "direct-neutrino-mass"
+    "slug": "direct-neutrino-mass",
+    "title": "Measuring the effective electron-neutrino mass",
+    "bibliography": "fa84ce0a961380eca3f7e1cf548c810ad5745bda036d4b7daba3deced8dbcb0a",
+    "attemptCount": 1
   },
   "P-008": {
     "status": "open",
     "snapshot": "808a9eac814387678bf17aa6250e058855b4b9992ceaa1fa03328fcc4003b707",
-    "slug": "kagome-spin-gap"
+    "slug": "kagome-spin-gap",
+    "title": "Does the kagome quantum magnet have a spin gap?",
+    "bibliography": "ca0d625d87bace41ff58ea92f8e85ce5834ea1dc6118fe143fe1717a72b4d626",
+    "attemptCount": 2
   },
   "P-009": {
     "status": "open",
     "snapshot": "94a9bc3a743dd5d453036920a70c2ba44560614cde2cbc46acd654221380c9b6",
-    "slug": "colouring-the-plane"
+    "slug": "colouring-the-plane",
+    "title": "How many colours does the plane need?",
+    "bibliography": "39a557cd284a7073f0ee81991bf146a7dd86b7119c0219e4cc94e8597312b474",
+    "attemptCount": 1
   },
   "P-010": {
     "status": "open",
     "snapshot": "e408b9c91c517cb9692b870581d14e2b28a5909919ecf4fe73e0b898e2e8d15f",
-    "slug": "ramsey-five-five"
+    "slug": "ramsey-five-five",
+    "title": "What is the Ramsey number R(5,5)?",
+    "bibliography": "0753b70ee9cc2e2f345395c944a8711dfb44b597497fd7e51ce95b43e2e0cd0d",
+    "attemptCount": 2
   }
 }

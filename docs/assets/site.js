@@ -84,6 +84,61 @@ if (upload) {
 }
 
 const stages = [...document.querySelectorAll('[data-stage]')];
+const claimForm = document.getElementById('solution-claim');
+if (claimForm) {
+  const send = claimForm.querySelector('button[type=submit]');
+  const status = document.getElementById('claim-status');
+  const citation = document.getElementById('claim-citation');
+  claimForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const file = claimForm.elements.file.files[0];
+    if (file && (!file.size || file.size > 1048576)) {
+      status.textContent = 'Choose a nonempty file up to 1 MiB, or link to your evidence.';
+      return;
+    }
+    if (!file && !claimForm.elements.evidence.value.trim()) {
+      status.textContent = 'Add evidence text, a link, or a file before filing.';
+      claimForm.elements.evidence.focus();
+      return;
+    }
+    send.disabled = true;
+    status.textContent = 'Filing your solution claim…';
+    try {
+      const response = await fetch(claimForm.action, {method:'POST', body:new FormData(claimForm),
+        headers:{Accept:'application/json'}, credentials:'omit'});
+      const result = await response.json();
+      if (!response.ok) {
+        status.textContent = result.error || 'Your claim could not be saved. Please retry.';
+        return;
+      }
+      if (result.status !== 'under_review' || !result.citation?.text) throw new Error();
+      citation.value = result.citation.text;
+      document.getElementById('filed-bibliography').href = result.citation.url;
+      document.getElementById('claim-confirmation').textContent =
+        'Under review. Filed ' + new Date(result.filedAt).toUTCString() + '. Keep your receipt, ' + result.receipt + '.';
+      const receipt = document.getElementById('claim-receipt');
+      claimForm.hidden = true;
+      receipt.hidden = false;
+      receipt.focus();
+    } catch {
+      status.textContent = 'Delivery could not be confirmed. Retry with the same entries and file to recover your receipt.';
+    } finally {
+      send.disabled = false;
+    }
+  });
+  document.getElementById('copy-citation').addEventListener('click', async () => {
+    const feedback = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(citation.value);
+      feedback.textContent = 'Citation copied.';
+    } catch {
+      citation.focus();
+      citation.select();
+      feedback.textContent = 'Citation selected. Use your device’s Copy command.';
+    }
+  });
+}
 if (stages.length) {
   // The image contains 60 × 60 cells. Test their centers using integer numerators
   // over 60 so candidates on a boundary receive the same result at every scale.

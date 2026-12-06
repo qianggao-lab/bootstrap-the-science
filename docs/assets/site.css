@@ -159,6 +159,7 @@ footer{border-top:1px solid var(--line)}
 .reading .actions .button{white-space:normal;text-align:center}
 #upload-status:empty{display:none}
 #upload-status,#upload-receipt{overflow-wrap:anywhere}
+#claim-receipt textarea{display:block;width:100%;box-sizing:border-box;padding:.65rem;font:inherit;margin:.5rem 0;resize:vertical}
 #upload-receipt{border-left:3px solid var(--green);padding:.8rem 1rem;background:#eef2ea}
 .review-gate details .delivery-options{margin-top:.5rem}
 .empty-note{color:var(--muted)}

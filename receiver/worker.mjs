@@ -61,12 +61,14 @@ function textField(form, name, max, required=true) {
   if ((required && !value) || value.length>max) fail(400,'Check the required fields and their length limits.');
   return value;
 }
-async function readSubmission(request) {
+async function readSubmission(request, isClaim) {
   const form = await boundedForm(request);
-  if (form.get('reviewed') !== 'yes') fail(400,'Review the earlier attempts and confirm that step before submitting.');
+  if (!isClaim && form.get('reviewed') !== 'yes') fail(400,'Review the earlier attempts and confirm that step before submitting.');
   const problem=textField(form,'problem',20), snapshot=textField(form,'snapshot',64);
   if (!/^P-\d{3,}$/.test(problem) || !/^[0-9a-f]{64}$/.test(snapshot)) fail(400,'Reopen the problem page to start a current submission.');
-  const fields={problem,snapshot,credit:textField(form,'credit',200),check:textField(form,'check',4000),
+  const fields=isClaim ? {kind:'claim',problem,snapshot,credit:textField(form,'credit',1000),
+    solution:textField(form,'solution',4000),influences:textField(form,'influences',4000),evidence:textField(form,'evidence',4000,false)} :
+    {problem,snapshot,credit:textField(form,'credit',200),check:textField(form,'check',4000),
     novelty:textField(form,'novelty',4000),evidence:textField(form,'evidence',4000,false),reviewed:true};
   const files=form.getAll('file');
   // Some multipart parsers return an empty string for an unselected file input.
@@ -93,6 +95,10 @@ async function checkCatalog(fields) {
   const current=catalog[fields.problem];
   if (!current || current.status!=='open') fail(409,'This problem is closed to new results.');
   if (current.snapshot!==fields.snapshot) fail(409,'The problem or earlier attempts changed. Refresh the problem page and review the updates.');
+  if (fields.kind==='claim' && (typeof current.title!=='string' || !current.title || !/^[0-9a-f]{64}$/.test(current.bibliography) ||
+      !Number.isSafeInteger(current.attemptCount) || current.attemptCount<0))
+    fail(503,'The permanent bibliography is being prepared. Please retry shortly.');
+  return current;
 }
 async function loadIndex(bucket) {
   const object=await bucket.get(LEDGER);
@@ -114,27 +120,50 @@ async function editIndex(bucket, edit) {
 const usage = entries => Object.values(entries).reduce((sum,row)=>sum+row.charge,0);
 const key = row => 'intake/v1/packages/'+row.key;
 const receipt = id => 'BS-'+id.slice(0,20);
-async function accept(request,env) {
+function claimCitation(row) {
+  const url=SITE+'bibliographies/'+row.problem+'-'+row.bibliography+'.html';
+  const authors=row.count ? 'Contributors to '+row.problem+'. ' : '';
+  const text=authors+row.title+' — prior attempts as of '+row.at.replace('T',' ').replace('Z',' UTC')+'. Bootstrap the Science, '+row.problem+'. '+url;
+  return {text,url,count:row.count};
+}
+async function accept(request,env,isClaim) {
   if (request.headers.get('Origin') && !approvedOrigin(request)) fail(403,'Use the form on the research archive.');
-  const {fields,bytes}=await readSubmission(request);
+  const {fields,bytes}=await readSubmission(request,isClaim);
   const digest=await crypto.subtle.digest('SHA-256',bytes);
   const id=Array.from(new Uint8Array(digest), b=>b.toString(16).padStart(2,'0')).join('');
   const bucket=env.BUCKET;
   // A lost response can be retried even if the problem subsequently closes.
-  const previous=(await loadIndex(bucket)).entries[id];
-  if (!previous || previous.removing || !(await bucket.head(key(previous)))?.size) {
-    await checkCatalog(fields);
-    const row=await editIndex(bucket,entries=>{
+  let row=(await loadIndex(bucket)).entries[id];
+  if (!row || row.removing || !(await bucket.head(key(row)))?.size) {
+    const current=await checkCatalog(fields);
+    row=await editIndex(bucket,entries=>{
       if (entries[id]?.removing) fail(409,'This result is being removed from the queue.');
       if (entries[id]) return {changed:false,value:entries[id]};
-      const charge=bytes.length+512; // Includes an allowance larger than each ledger entry.
+      const charge=bytes.length+512+(isClaim ? utf8.encode(JSON.stringify(current.title)).length : 0);
       if (usage(entries)+charge>TOTAL_LIMIT) fail(507,'The 25 MiB submission inbox is full. A maintainer must free space before this result can be saved.');
       const entry={key:crypto.randomUUID(),charge,problem:fields.problem,at:new Date().toISOString()};
+      if (isClaim) Object.assign(entry,{kind:'claim',title:current.title,bibliography:current.bibliography,count:current.attemptCount});
       entries[id]=entry;
       return {changed:true,value:entry};
     });
     const wrote=await bucket.put(key(row),bytes,{onlyIf:new Headers({'If-None-Match':'*'})});
     if (!wrote && (await bucket.head(key(row)))?.size!==bytes.length) fail(409,'This result changed while you were submitting. Please retry.');
+  }
+  if (isClaim) {
+    if (!row.ready) row=await editIndex(bucket,entries=>{
+      const entry=entries[id];
+      if (!entry || entry.removing || entry.key!==row.key) fail(409,'This claim was removed during filing.');
+      if (entry.ready) return {changed:false,value:entry};
+      entry.ready=true;
+      return {changed:true,value:entry};
+    });
+    const citation=claimCitation(row);
+    const data={receipt:receipt(id),status:'under_review',problem:row.problem,filedAt:row.at,citation};
+    if (wantsJSON(request)) return json(data,201);
+    return page('Solution claim filed',`<p>The claim for ${esc(row.problem)} is under review. Filed <time>${esc(row.at)}</time>. Keep your receipt <strong>${data.receipt}</strong>.</p>
+      <h2>Your citation</h2><p>Copy this reference into your report or paper. It covers ${row.count} archived ${row.count===1?'attempt':'attempts'}.</p>
+      <p style="overflow-wrap:anywhere;user-select:all">${esc(citation.text)}</p><p><a href="${esc(citation.url)}">Open the permanent bibliography</a></p>
+      <p><a href="/claims/${esc(row.problem)}">View claims under review</a> · <a href="${SITE}authorship.html">Authorship policy</a></p>`,201);
   }
   const data={receipt:receipt(id),status:'received',problem:fields.problem};
   if (wantsJSON(request)) return json(data,201);
@@ -172,8 +201,8 @@ async function review(request,env,path) {
   const {entries}=await loadIndex(bucket);
   if (path==='/review' && request.method==='GET') {
     const list=Object.entries(entries).sort((a,b)=>b[1].at.localeCompare(a[1].at));
-    if (wantsJSON(request)) return json({chargedBytes:usage(entries),limitBytes:TOTAL_LIMIT,items:list.map(([id,row])=>({id,problem:row.problem,at:row.at}))});
-    const items=list.map(([id,row])=>`<li><a href="/review/${id}">${receipt(id)}</a> · ${esc(row.problem)} · ${esc(row.at)}</li>`).join('');
+    if (wantsJSON(request)) return json({chargedBytes:usage(entries),limitBytes:TOTAL_LIMIT,items:list.map(([id,row])=>({id,problem:row.problem,at:row.at,kind:row.kind || 'attempt'}))});
+    const items=list.map(([id,row])=>`<li><a href="/review/${id}">${receipt(id)}</a> · ${row.kind==='claim'?'Solution claim':'Failed attempt'} · ${esc(row.problem)} · ${esc(row.at)}</li>`).join('');
     return page('Submission inbox',`<p>${list.length} submission(s). ${(usage(entries)/1048576).toFixed(2)} of 25 MiB reserved.</p>${items?'<ul>'+items+'</ul>':'<p>No pending results.</p>'}`);
   }
   const match=/^\/review\/([a-f0-9]{64})(?:\/(file|remove))?$/.exec(path);
@@ -197,19 +226,34 @@ async function review(request,env,path) {
     return new Response(bytes.slice(end),{headers:{...headers,'Content-Type':'application/octet-stream',
       'Content-Disposition':"attachment; filename=\"evidence\"; filename*=UTF-8''"+encodeURIComponent(f.filename).replace(/['()*]/g,c=>'%'+c.charCodeAt(0).toString(16))}});
   }
-  if (wantsJSON(request)) return json({id,...f});
-  const details=[['Problem',f.problem],['Credit',f.credit],['Route and failed check',f.check],['Prior work and new exclusion',f.novelty],['Evidence',f.evidence]].map(([label,value])=>`<dt>${label}</dt><dd>${esc(value)}</dd>`).join('');
+  const claim=f.kind==='claim';
+  const citation=claim ? claimCitation(entries[id]) : null;
+  if (wantsJSON(request)) return json(claim ? {id,...f,filedAt:entries[id].at,citation} : {id,...f});
+  const result=claim ? [['Solution',f.solution],['Attempts that informed the solution',f.influences],['Collective citation',citation.text]] :
+    [['Route and failed check',f.check],['Prior work and new exclusion',f.novelty]];
+  const details=[['Problem',f.problem],['Credit',f.credit],...result,['Evidence',f.evidence]].map(([label,value])=>`<dt>${label}</dt><dd>${esc(value)}</dd>`).join('');
   return page(receipt(id),`<p><a href="/review">All submissions</a></p><dl>${details}</dl>${f.fileBytes?`<p><a href="/review/${id}/file">Download ${esc(f.filename)}</a> (${f.fileBytes} bytes)</p>`:''}${confirm}`);
 }
 export default {
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
     try {
-      if (path==='/submit' && request.method==='OPTIONS') {
+      const submit=path==='/submit' || path==='/claim';
+      if (submit && request.method==='OPTIONS') {
         if (!approvedOrigin(request)) fail(403,'Unknown form origin.');
         return allowBrowser(new Response(null,{status:204,headers:{'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Accept, Content-Type'}}),request);
       }
-      if (path==='/submit' && request.method==='POST') return allowBrowser(await accept(request,env),request);
+      if (submit && request.method==='POST') return allowBrowser(await accept(request,env,path==='/claim'),request);
+      const claims=/^\/claims\/(P-\d{3,})$/.exec(path);
+      if (claims && request.method==='GET') {
+        const pid=claims[1];
+        const {entries}=await loadIndex(env.BUCKET);
+        const items=Object.values(entries).filter(row=>row.problem===pid && row.kind==='claim' && row.ready && !row.removing)
+          .sort((a,b)=>b.at.localeCompare(a.at)).map(row=>({status:'under_review',filedAt:row.at,citation:claimCitation(row)}));
+        if (wantsJSON(request)) return allowBrowser(json({problem:pid,claims:items}),request);
+        const records=items.map(item=>`<li>Under review · <time>${esc(item.filedAt)}</time> · <a href="${esc(item.citation.url)}">Prior-attempt bibliography</a></li>`).join('');
+        return page('Solution claims for '+pid,(items.length?'<ul>'+records+'</ul>':'<p>No solution claims are currently under review.</p>')+`<p><a href="${SITE}#problems">Return to the archive</a></p>`);
+      }
       if (path==='/health' && request.method==='GET') {
         await env.BUCKET.head(LEDGER);
         return json({ok:true,maxFileBytes:FILE_LIMIT,maxTotalBytes:TOTAL_LIMIT});

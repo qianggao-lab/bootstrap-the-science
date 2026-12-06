@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: File a solution claim and get a citation
+    url: https://qianggao-lab.github.io/bootstrap-the-science/authorship.html#file
+    about: File directly on the problem page and receive one reference for its earlier attempts.
   - name: Read the problem and prior attempts first
     url: https://qianggao-lab.github.io/bootstrap-the-science/#problems
     about: Start with the question, its evidence, and its scoring rubric.

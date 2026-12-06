@@ -15,6 +15,9 @@ def catalogs(ref, name):
 
 
 def check(ref):
+    changed = subprocess.check_output(['git','diff','--name-only','--no-renames','--diff-filter=MDT',ref,'--','docs/bibliographies/'],text=True)
+    if changed.strip():
+        raise ValueError(f'Preserve published bibliographies at their original URLs:\n{changed}')
     previous, current = catalogs(ref, 'problems')
     before, after = catalogs(ref, 'attempts')
     for old, new in [(previous,current),(before,after)]:

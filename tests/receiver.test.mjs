@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import handler, {FILE_LIMIT, TOTAL_LIMIT} from '../receiver/worker.mjs';
 
 import {MemoryBucket} from './memory-bucket.mjs';
@@ -81,4 +83,64 @@ test('parallel submissions compete for the same final space and preserve all ear
   assert.equal((await remove(fileItem.id)).status,200);
   assert.equal((await submit({credit:'C'},FILE_LIMIT)).status,201);
   assert.ok((await inbox()).chargedBytes<=TOTAL_LIMIT);
+});
+
+test('filing from the published form freezes the complete problem bibliography and keeps evidence private', async t => {
+  const {catalog,request,inbox,remove}=fixture(t);
+  const read=path=>readFileSync(new URL('../docs/'+path,import.meta.url),'utf8');
+  const problem='P-010';
+  const current=JSON.parse(read('data/intake.json'))[problem];
+  catalog[problem]={...current};
+  const page=read('problems/'+current.slug+'.html');
+  const form=page.match(/<form id="solution-claim"[^>]*>([\s\S]*?)<\/form>/)[0];
+  assert.match(form, /enctype="multipart\/form-data"/);
+  const path=new URL(form.match(/action="([^"]+)"/)[1]).pathname;
+  const fields=Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]+)"/g)].map(m=>[m[1],m[2]]));
+  const answers={credit:'Test solver',solution:'Private argument',influences:'A-014 informed our choice of graph.',evidence:''};
+  const file=new Blob(['private proof']);
+  function fileClaim(overrides={},headers={},attachment=file) {
+    const f=new FormData();
+    for (const [key,value] of Object.entries({...fields,...answers,...overrides})) {
+      assert.ok(form.includes('name="'+key+'"'));
+      f.set(key,value);
+    }
+    if (attachment) f.set('file',attachment,'proof.txt');
+    return request(path,{method:'POST',headers,body:f});
+  }
+  assert.equal((await fileClaim({}, {}, null)).status,400);
+  assert.equal((await fileClaim({credit:''})).status,400);
+  assert.equal((await fileClaim({snapshot:'0'.repeat(64)})).status,409);
+  const receipts=await Promise.all([fileClaim(),fileClaim()]);
+  assert.ok(receipts.every(r=>r.status===201));
+  const claim=await receipts[0].json();
+  assert.deepEqual(await receipts[1].json(),claim);
+  assert.equal(claim.status,'under_review');
+  assert.match(claim.citation.text,/Contributors to P-010/);
+  assert.ok(claim.citation.text.includes(current.title));
+  const edition=read('bibliographies/'+claim.citation.url.split('/').pop());
+  assert.equal(createHash('sha256').update(edition).digest('hex'),current.bibliography);
+  const records=JSON.parse(read('data/reviews/'+problem+'.json')).attempts;
+  assert.deepEqual([...edition.matchAll(/<li id="([^"]+)"/g)].map(m=>m[1]),records.map(a=>a.id));
+  assert.equal(claim.citation.count,records.length);
+  for (const a of records) assert.ok(edition.includes(a.credit) && edition.includes(a.title));
+  assert.match(await (await fileClaim({}, {Accept:'text/html'})).text(),/Open the permanent bibliography/);
+  const pub=await (await request('/claims/'+problem)).json();
+  assert.deepEqual(pub.claims,[{filedAt:claim.filedAt,status:'under_review',citation:claim.citation}]);
+  const id=(await inbox()).items[0].id;
+  const privateRecord=await (await request('/review/'+id,{headers:owner})).json();
+  assert.equal(privateRecord.solution,answers.solution);
+  assert.deepEqual(privateRecord.citation,claim.citation);
+  assert.equal(await (await request('/review/'+id+'/file',{headers:owner})).text(),'private proof');
+  catalog[problem]={...current,snapshot:'a'.repeat(64),bibliography:'b'.repeat(64),attemptCount:3};
+  assert.equal((await fileClaim({solution:'Another argument'})).status,409);
+  assert.deepEqual(await (await fileClaim()).json(),claim);
+  const next=await (await fileClaim({snapshot:catalog[problem].snapshot})).json();
+  assert.notEqual(next.citation.url,claim.citation.url);
+  assert.equal(next.citation.count,3);
+  catalog[problem].status='solved';
+  assert.equal((await fileClaim({snapshot:catalog[problem].snapshot,credit:'Another solver'})).status,409);
+  assert.deepEqual(await (await fileClaim()).json(),claim);
+  await remove(id);
+  assert.equal((await (await request('/claims/'+problem)).json()).claims.length,1);
+  assert.equal(read('bibliographies/'+claim.citation.url.split('/').pop()),edition);
 });

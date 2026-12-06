@@ -1,0 +1,31 @@
+<section id="claim">
+  <h2>File a solution claim</h2>
+  <p>If the archive informed your solution, file here before announcing it or submitting your paper. Your receipt includes one citation for the <a href="$bibliography">$count earlier $attempt_word</a> archived for this problem. <a href="../authorship.html">Authorship and attribution policy</a></p>
+  <p><a href="$inbox/claims/$pid">View solution claims under review for $pid</a></p>
+  <form id="solution-claim" class="upload-form" method="post" enctype="multipart/form-data" action="$inbox/claim">
+    <input type="hidden" name="problem" value="$pid"><input type="hidden" name="snapshot" value="$snapshot">
+    <label for="solvers">Who solved the problem?</label>
+    <small id="solvers-hint">Enter the names the solvers wish to publish. Affiliation is optional.</small>
+    <input type="text" name="credit" id="solvers" maxlength="1000" aria-describedby="solvers-hint" required>
+    <label for="solution">What is the solution, and how does it meet the full resolution criterion?</label>
+    <textarea name="solution" id="solution" rows="4" maxlength="4000" required></textarea>
+    <label for="claim-evidence">Proof or reproducible evidence</label>
+    <small id="claim-evidence-hint">Paste the proof or verification steps, link to a versioned manuscript or dataset, or attach a file below.</small>
+    <textarea name="evidence" id="claim-evidence" rows="3" maxlength="4000" aria-describedby="claim-evidence-hint"></textarea>
+    <label for="claim-file">Evidence file <span>(optional, up to 1 MiB)</span></label>
+    <input type="file" name="file" id="claim-file">
+    <label for="influences">Which earlier attempts informed your solution?</label>
+    <small id="influences-hint">Give their IDs or authors and the step each informed. If none directly informed the solution, say so.</small>
+    <textarea name="influences" id="influences" rows="2" maxlength="4000" aria-describedby="influences-hint" required></textarea>
+    <p>Your proof and solver details go to the private review inbox. The problem’s public claim list shows the filing time and bibliography during review.</p>
+    <button class="button primary" type="submit">File claim and get citation</button>
+    <p id="claim-status" role="status"></p>
+  </form>
+  <div id="claim-receipt" tabindex="-1" hidden>
+    <h3>Solution claim filed</h3><p id="claim-confirmation"></p>
+    <label for="claim-citation">Citation for your paper</label>
+    <textarea id="claim-citation" rows="4" readonly></textarea>
+    <div class="delivery-options"><button class="button" type="button" id="copy-citation">Copy citation</button><a id="filed-bibliography">Open the permanent bibliography</a></div>
+    <p id="copy-status" role="status"></p>
+  </div>
+</section>

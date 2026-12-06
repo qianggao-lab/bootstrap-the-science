@@ -1,7 +1,10 @@
-name: Report a solution
-description: Supply a candidate resolution for independent checking.
+name: Report an already-published solution
+description: Alert the archive to an existing publication and credit its original solvers.
 title: "[Solution] "
 body:
+  - type: markdown
+    attributes:
+      value: "To file your own solution claim and receive its dated collective citation, [use the solution claim form on the website](https://qianggao-lab.github.io/bootstrap-the-science/authorship.html#file). This issue is for pointing reviewers to an existing publication."
   - type: input
     id: problem
     attributes:

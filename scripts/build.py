@@ -54,6 +54,10 @@ def validate(problems, records):
             if not p.get('teaching'):
                 for key in ('source_url','review_url'):
                     safe_url(solution[key])
+            if 'bibliography' in solution:
+                edition = solution['bibliography']
+                if not re.fullmatch(r'[0-9a-f]{64}', edition) or not (SITE/'bibliographies'/f'{p["id"]}-{edition}.html').is_file():
+                    raise ValueError(f'Missing prior-attempt bibliography for {p["id"]}')
         rubrics = [*p.get('rubric_history', []), p['rubric']]
         if sorted({r['version'] for r in rubrics}) != list(range(1,len(rubrics)+1)) or p['rubric']['version'] != len(rubrics):
             raise ValueError(f'Invalid rubric version history: {p["id"]}')
@@ -181,7 +185,38 @@ def closure_value(a):
             f'<dd class="closure-result">{value}</dd>{basis}</dl>')
 
 
-def problem_page(p, attempts, snapshot):
+def freeze_bibliography(p, attempts):
+    """Publish immutable, self-contained bibliographic records shared by all claims on this version."""
+    entries = []
+    for a in attempts:
+        sources = list(a.get('sources', []))
+        for key, label in [('source_url', 'Published analysis'), ('coordinates_url', 'Source coordinates'),
+                           ('evidence_url', 'Evidence'), ('review_url', 'Independent review')]:
+            if a.get(key):
+                sources.append((label, a[key]))
+        refs = ' · '.join(f'<a href="{safe_url(url)}">{escape(label)}</a>' for label, url in sources)
+        entries.append(f'<li id="{a["id"]}"><strong>{escape(a["credit"])}</strong><br>'
+                       f'<a href="../records/{a["slug"]}.html">{a["id"]} · {escape(a["title"])}</a>'
+                       f'<p>{escape(a["excluded"])}</p>{refs}</li>')
+    listing = '<ol>' + ''.join(entries) + '</ol>' if entries else '<p>No attempts were archived in this version.</p>'
+    title = f'{p["id"]} · {escape(p["title"])}'
+    html = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prior-attempt bibliography · {title}</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><main class="wrap reading"><a class="back" href="../problems/{p["slug"]}.html">Problem record</a>
+<h1>Prior-attempt bibliography</h1><p class="intro">{title}</p>
+<p>This permanent edition covers {len(entries)} archived {'attempt' if len(entries) == 1 else 'attempts'}. Its credits and exclusions are preserved as recorded.</p>{listing}
+<p><a href="../authorship.html">Bootstrap the Science authorship and attribution policy</a></p></main></body></html>
+'''
+    content = html.encode('utf-8')
+    version = hashlib.sha256(content).hexdigest()
+    destination = SITE / 'bibliographies' / f'{p["id"]}-{version}.html'
+    destination.parent.mkdir(exist_ok=True)
+    destination.write_bytes(content)
+    return version
+
+
+def problem_page(p, attempts, snapshot, bibliography):
     pid,slug=p['id'],p['slug']
     listing=''.join(f'''<article class="prior-card"><div class="meta">{a['id']} · {escape(a['kind'])} · {escape(a['review'])}</div><h3><a href="../records/{a['slug']}.html">{escape(a['title'])}</a></h3>{closure_value(a)}<p>{escape(a['excluded'])}</p></article>''' for a in attempts)
     if not listing:
@@ -193,7 +228,6 @@ def problem_page(p, attempts, snapshot):
     queue=REPO+'/issues?'+urlencode({'q':f'is:issue is:open "{pid}" in:title,body'})
     start=f'''<section id="attempts"><h2>Prior attempts <small>{len(attempts)}</small></h2><p class="micro">{pid} · {escape(p["title"])}</p>{listing}</section>'''
     if p['status']=='open':
-        solution_url=REPO+'/issues/new?'+urlencode({'template':'solution.yml','title':f'[Solution {pid}] ','problem':pid})
         email = email_draft(
             f'Failed result for {pid} — {p["title"]}',
             f'{p["title"]} ({pid})\n{LIVE}problems/{slug}.html\n\n'
@@ -210,15 +244,21 @@ def problem_page(p, attempts, snapshot):
           <div id="delivery">{fragment('upload',inbox=INBOX,pid=pid,snapshot=snapshot)}
             <details><summary>Other ways to submit</summary><div class="delivery-options"><a href="../connect.html">Connect Codex or Claude</a><a href="{REPO}/issues/new?template={form_name(p)}">Open the public GitHub form</a><a href="{email}">Draft an email to Qiang Gao</a></div></details>
           </div></div><p id="upload-receipt" role="status" tabindex="-1" hidden></p>
-        <p class="micro">Have a solution to the full problem? <a href="{escape(solution_url)}">Report a solution</a></p></section>'''
+        </section>'''
+        start += fragment('claim', inbox=INBOX, pid=pid, snapshot=snapshot, count=len(attempts),
+                          attempt_word='attempt' if len(attempts)==1 else 'attempts',
+                          bibliography=f'../bibliographies/{pid}-{bibliography}.html')
     else:
         s=p['solution']
         paras=''.join('<p>'+escape(t)+'</p>' for t in s['text'])
         links=''.join(f'<p><a href="{safe_url(s[k])}">{label}</a></p>' for k,label in [('source_url','Solution source'),('review_url','Independent verification')] if k in s)
+        if 'bibliography' in s:
+            links+=f'<p><a href="../bibliographies/{pid}-{s["bibliography"]}.html">Prior attempts cited when the claim was filed</a></p>'
         start=f'''<section id="solution"><div class="eyebrow">Resolution</div><h2>{escape(s['title'])}</h2>{paras}<p class="micro">{escape(s['credit'])}</p>{links}<p>This problem is closed to new attempts. Its research history remains available below.</p></section>'''+start
     historic=''.join('<details><summary>Earlier rubric · version '+str(r['version'])+'</summary>'+rubric_view(r)+'</details>' for r in p.get('rubric_history',[]))
     context=' · Teaching problem' if p.get('teaching') else ''
-    c=f'''<div class="wrap inner"><a class="back" href="../index.html#problems">Problem archive</a><div class="detail-grid"><div class="reading detail"><div class="eyebrow"><span class="rule"></span>{p['field']} / {pid}{context}</div><h1>{escape(p['title'])}</h1><p class="intro">{escape(p['summary'])}</p><section><h2>The question</h2><p>{escape(p['statement'])}</p>{ref}</section>{start}</div>
+    claim_link='<p><a href="#claim">Report a solution</a></p>' if p['status']=='open' else ''
+    c=f'''<div class="wrap inner"><a class="back" href="../index.html#problems">Problem archive</a><div class="detail-grid"><div class="reading detail"><div class="eyebrow"><span class="rule"></span>{p['field']} / {pid}{context}</div><h1>{escape(p['title'])}</h1><p class="intro">{escape(p['summary'])}</p>{claim_link}<section><h2>The question</h2><p>{escape(p['statement'])}</p>{ref}</section>{start}</div>
     <aside><div class="sidebox" id="milestones"><div class="sidehead">{badge(p['status'])}<span class="mono">{pid}</span></div><h2>Milestones toward a solution</h2>{rubric_view(p['rubric'])}{historic}<a class="textlink small" href="../scoring.html">How scoring works</a></div></aside></div></div>'''
     page('problems/'+slug+'.html',p['title'],p['summary'],c,submit_href='#attempts' if p['status']=='open' else None)
 
@@ -309,9 +349,11 @@ def main():
         reviewed=json.dumps(review,sort_keys=True,ensure_ascii=False,separators=(',',':'))
         snapshot=hashlib.sha256(reviewed.encode()).hexdigest()
         (review_dir/f'{p["id"]}.json').write_text(json.dumps({**review,'snapshot':snapshot},ensure_ascii=False,indent=2)+'\n')
-        intake[p['id']]={'status':p['status'],'snapshot':snapshot,'slug':p['slug']}
+        bibliography=freeze_bibliography(p,related)
+        intake[p['id']]={'status':p['status'],'snapshot':snapshot,'slug':p['slug'],
+                         'title':p['title'],'bibliography':bibliography,'attemptCount':len(related)}
         rows.append(row(p,related))
-        problem_page(p,related,snapshot)
+        problem_page(p,related,snapshot,bibliography)
         if p['status']=='open':
             write_form(p,related)
             current_forms.add(form_name(p))
@@ -328,6 +370,8 @@ def main():
         buttons+=f'<button type="button" data-filter="{state}" aria-pressed="{pressed}">{label} <span>{n}</span></button>'
     page('index.html','The open research archive','An open archive of failed research attempts in physics, chemistry, and mathematics.',fragment('home',status_buttons=buttons,rows=''.join(rows)),'Problems')
     open_links=''.join(f'<a href="problems/{p["slug"]}.html#attempts"><span class="meta">{p["field"]}</span>{escape(p["title"])}</a>' for p in problems if p['status']=='open')
+    page('authorship.html','Authorship and attribution','Who receives credit for a solution and how to cite earlier attempts.',
+         fragment('authorship', claim_links=open_links.replace('#attempts"', '#claim"') or '<p>All current problems are solved.</p>'))
     proposal_email = email_draft('New problem proposal for Bootstrap the Science',
         'Question and discipline:\n\nClosest archived problem or paper:\n\nWhat would count as a solution:\n\n'
         'Optional failed result, new exclusion, and evidence:\n\nCredit and what may be shared publicly:\n')

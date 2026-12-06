@@ -29,7 +29,9 @@ The catalogs are `docs/data/problems.json` and `docs/data/attempts.json`. Alloca
 
 ## Resolve a problem
 
-Submit a solution or a published reference through the “Report a solution” link on an open problem. A maintainer checks the full problem statement, assumptions, evidence, and an independent verification before recording the resolution. Change the problem state to `solved`, record the solution, its source, and review, then rebuild. The problem leaves the open list, its attempt form is retired, and its records and reviews remain at their original URLs. Pending submissions remain in the public discussion history. The project can still correct an archived record.
+File a claim through **Report a solution** on the open problem. The receipt gives the filing time and a single citation to the frozen bibliography. Cite that edition in the solution report and paper, and cite work you relied on directly at the relevant step. See the [authorship and attribution policy](https://qianggao-lab.github.io/bootstrap-the-science/authorship.html).
+
+Claims enter the private maintainer inbox. The public claim list shows the time and bibliography while a claim is under review. Check the full resolution criterion and independent verification before changing the problem to `solved`. Record the solvers, source and review, and copy the 64-character edition identifier from the receipt’s bibliography URL into `solution.bibliography`. Rebuild and publish before clearing the reviewed claim from the inbox. All attempt records and frozen bibliographies stay at their original URLs. To refer someone else’s published solution for review, use the GitHub form for an already-published solution.
 
 ## Milestone revisions
 

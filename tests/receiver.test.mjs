@@ -88,15 +88,17 @@ test('parallel submissions compete for the same final space and preserve all ear
 test('filing from the published form freezes the complete problem bibliography and keeps evidence private', async t => {
   const {catalog,request,inbox,remove}=fixture(t);
   const read=path=>readFileSync(new URL('../docs/'+path,import.meta.url),'utf8');
-  const problem='P-010';
-  const current=JSON.parse(read('data/intake.json'))[problem];
+  const published=Object.entries(JSON.parse(read('data/intake.json')));
+  const open=published.filter(([,p])=>p.status==='open').sort(([,a],[,b])=>b.attemptCount-a.attemptCount);
+  if (!open.length) return t.skip('The published archive has no open claim forms.');
+  const [problem,current]=open[0];
   catalog[problem]={...current};
   const page=read('problems/'+current.slug+'.html');
   const form=page.match(/<form id="solution-claim"[^>]*>([\s\S]*?)<\/form>/)[0];
   assert.match(form, /enctype="multipart\/form-data"/);
   const path=new URL(form.match(/action="([^"]+)"/)[1]).pathname;
   const fields=Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]+)"/g)].map(m=>[m[1],m[2]]));
-  const answers={credit:'Test solver',solution:'Private argument',influences:'A-014 informed our choice of graph.',evidence:''};
+  const answers={credit:'Test solver',solution:'Private argument',influences:'See the cited prior-attempt record.',evidence:''};
   const file=new Blob(['private proof']);
   function fileClaim(overrides={},headers={},attachment=file) {
     const f=new FormData();
@@ -115,14 +117,16 @@ test('filing from the published form freezes the complete problem bibliography a
   const claim=await receipts[0].json();
   assert.deepEqual(await receipts[1].json(),claim);
   assert.equal(claim.status,'under_review');
-  assert.match(claim.citation.text,/Contributors to P-010/);
+  assert.equal(claim.citation.text.startsWith('Contributors to '+problem+'. '),current.attemptCount>0);
   assert.ok(claim.citation.text.includes(current.title));
   const edition=read('bibliographies/'+claim.citation.url.split('/').pop());
   assert.equal(createHash('sha256').update(edition).digest('hex'),current.bibliography);
   const records=JSON.parse(read('data/reviews/'+problem+'.json')).attempts;
   assert.deepEqual([...edition.matchAll(/<li id="([^"]+)"/g)].map(m=>m[1]),records.map(a=>a.id));
   assert.equal(claim.citation.count,records.length);
-  for (const a of records) assert.ok(edition.includes(a.credit) && edition.includes(a.title));
+  const escaped=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    .replaceAll('"','&quot;').replaceAll("'",'&#x27;');
+  for (const a of records) assert.ok(edition.includes(escaped(a.credit)) && edition.includes(escaped(a.title)));
   assert.match(await (await fileClaim({}, {Accept:'text/html'})).text(),/Open the permanent bibliography/);
   const pub=await (await request('/claims/'+problem)).json();
   assert.deepEqual(pub.claims,[{filedAt:claim.filedAt,status:'under_review',citation:claim.citation}]);
@@ -131,12 +135,12 @@ test('filing from the published form freezes the complete problem bibliography a
   assert.equal(privateRecord.solution,answers.solution);
   assert.deepEqual(privateRecord.citation,claim.citation);
   assert.equal(await (await request('/review/'+id+'/file',{headers:owner})).text(),'private proof');
-  catalog[problem]={...current,snapshot:'a'.repeat(64),bibliography:'b'.repeat(64),attemptCount:3};
+  catalog[problem]={...current,snapshot:'a'.repeat(64),bibliography:'b'.repeat(64),attemptCount:records.length+1};
   assert.equal((await fileClaim({solution:'Another argument'})).status,409);
   assert.deepEqual(await (await fileClaim()).json(),claim);
   const next=await (await fileClaim({snapshot:catalog[problem].snapshot})).json();
   assert.notEqual(next.citation.url,claim.citation.url);
-  assert.equal(next.citation.count,3);
+  assert.equal(next.citation.count,records.length+1);
   catalog[problem].status='solved';
   assert.equal((await fileClaim({snapshot:catalog[problem].snapshot,credit:'Another solver'})).status,409);
   assert.deepEqual(await (await fileClaim()).json(),claim);

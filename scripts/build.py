@@ -384,7 +384,7 @@ def main():
         for a in attempts if a['review'] == 'Independently checked'
     ]
     community_credits = '<ul>'+''.join(credits)+'</ul>' if credits else ''
-    page('connect.html','Connect Codex or Claude','Download the MCP server to review earlier attempts and submit a failed result from your assistant.',fragment('connect'))
+    page('connect.html','Connect Codex or Claude','Review earlier attempts, submit a failed result, or file a solution claim and receive its citation from your assistant.',fragment('connect'))
     page('mission.html','Mission','The mission, initiator, and contributors of Bootstrap the Science.',fragment('mission',community_credits=community_credits),'Mission')
     scoring = runpy.run_path(str(SITE / 'data' / 'score_routes.py'))
     ai_rows = []

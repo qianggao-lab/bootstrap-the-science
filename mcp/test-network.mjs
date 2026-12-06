@@ -8,9 +8,9 @@ import {MemoryBucket} from '../tests/memory-bucket.mjs';
 os.homedir = () => process.cwd();
 const bucket = new MemoryBucket();
 const archive = 'https://qianggao-lab.github.io/bootstrap-the-science/data/';
-const inbox = 'https://bootstrap-science-submissions.grassyheart8.chatgpt.site/submit';
+const inbox = 'https://bootstrap-science-submissions.grassyheart8.chatgpt.site/';
 globalThis.fetch = async (url, options = {}) => {
-  if (url === inbox) return worker.fetch(new Request(url,options),{BUCKET:bucket});
+  if (url === inbox+'submit' || url === inbox+'claim') return worker.fetch(new Request(url,options),{BUCKET:bucket});
   if (!url.startsWith(archive)) throw new Error('Unexpected network destination.');
   const name = url.slice(archive.length).split('?')[0];
   const data = JSON.parse(await readFile(new URL('../docs/data/'+name,import.meta.url),'utf8'));

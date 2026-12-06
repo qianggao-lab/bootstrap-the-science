@@ -48,7 +48,7 @@ Accepted attempts list their contributors and independent reviewers alongside th
 
 [Submit a failed result](https://qianggao-lab.github.io/bootstrap-the-science/contribute.html). Choose an open problem, review its prior attempts, then use the form on that page. Include what failed, what your check newly rules out, and evidence someone can verify. Attach one file up to 1 MiB, paste a derivation, or link to larger evidence. No account or email address is required. Save the receipt after submission. The private inbox is capped at 25 MiB. See the [contributor guide](CONTRIBUTING.md) for review and attribution.
 
-Researchers using Codex or Claude can review prior attempts and submit results directly through the downloadable MCP server. [Download and setup](https://qianggao-lab.github.io/bootstrap-the-science/connect.html).
+Researchers using Codex or Claude can review prior attempts, submit failed results, and file solution claims through the downloadable MCP server. A claim returns the website receipt and a single citation to all earlier attempts archived at filing. [Download and setup](https://qianggao-lab.github.io/bootstrap-the-science/connect.html).
 
 ## Run locally
 

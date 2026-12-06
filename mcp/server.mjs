@@ -8,7 +8,7 @@ import {z} from 'zod';
 import metadata from './package.json' with {type:'json'};
 
 const site = 'https://qianggao-lab.github.io/bootstrap-the-science/';
-const inbox = 'https://bootstrap-science-submissions.grassyheart8.chatgpt.site/submit';
+const inbox = 'https://bootstrap-science-submissions.grassyheart8.chatgpt.site/';
 const evidenceFolder = join(homedir(), 'BootstrapScienceEvidence');
 const fileLimit = 1024 * 1024;
 const pageSize = 3;
@@ -101,30 +101,61 @@ server.registerTool('review_problem', {
     review_token:!next && record.problem.status === 'open' ? record.snapshot : null});
 });
 
-server.registerTool('submit_failed_result', {
-  description:'Send a researcher-approved failed result to the private review inbox. Obtain approval for this exact text and file. Returns a receipt after storage. Repeat identical input after uncertain delivery.',
-  inputSchema:{problem:problemId, review_token:z.string().regex(/^[0-9a-f]{64}$/),
-    check:z.string().trim().min(1).max(4000).describe('Route, assumptions, expected check and observation.'),
-    novelty:z.string().trim().min(1).max(4000).describe('Compare with earlier work. Explain the new exclusion and its limits.'),
-    evidence:z.string().trim().max(4000).optional().describe('Reproduction steps, derivation, or link. Required unless attaching a file.'),
-    attachment_name:z.string().min(1).max(160).optional().describe('Optional filename placed by the researcher in BootstrapScienceEvidence in their home folder. Maximum 1 MiB.'),
-    credit:z.string().trim().min(1).max(200).describe('Contributor credit and AI assistance. Anonymous is permitted.'),
-    confirmed:z.boolean().describe('True only when the researcher reviewed earlier attempts before trying the route and approved sending this exact material for review and possible publication.')},
-  annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:true}
-}, async ({problem,review_token,check,novelty,evidence,attachment_name,credit,confirmed}) => {
+const submissionFields = {
+  problem:problemId,
+  review_token:z.string().regex(/^[0-9a-f]{64}$/).describe('Token from the last page of review_problem for this problem.'),
+  evidence:z.string().trim().max(4000).optional().describe('Reproduction steps, derivation, or link. Required unless attaching a file.'),
+  attachment_name:z.string().min(1).max(160).optional().describe('Optional filename placed by the researcher in BootstrapScienceEvidence in their home folder. Maximum 1 MiB.')
+};
+const writeAnnotations = {readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:true};
+const unconfirmedDelivery = 'Delivery could not be confirmed. Retry with the same submission and evidence.';
+
+async function sendReviewed(endpoint, {problem,review_token,evidence,attachment_name,confirmed}, fields) {
   const prior = reviews.get(problem);
   if (!prior || prior.next || prior.snapshot !== review_token) throw new Error('Read all current pages with review_problem in this session first.');
   if (prior.status !== 'open') throw new Error('This problem is closed to submissions.');
   if (!confirmed) throw new Error('Show the researcher the exact result and obtain their confirmation before sending.');
   if (!evidence && !attachment_name) throw new Error('Provide evidence text, a link or a staged file.');
   const form = new FormData();
-  for (const [key,value] of Object.entries({problem,snapshot:review_token,reviewed:'yes',check,novelty,evidence:evidence || '',credit})) form.set(key,value);
+  for (const [key,value] of Object.entries({problem,snapshot:review_token,evidence:evidence || '',...fields})) form.set(key,value);
   if (attachment_name) form.set('file',await attachment(attachment_name),attachment_name);
-  const result = await requestJson(inbox,{method:'POST',body:form});
-  if (result.status !== 'received' || result.problem !== problem || !/^BS-[0-9a-f]{20}$/.test(result.receipt)) {
-    throw new Error('Delivery could not be confirmed. Retry with the same submission and evidence.');
-  }
-  return output({receipt:result.receipt,problem,status:result.status});
+  const result = await requestJson(inbox+endpoint,{method:'POST',body:form});
+  if (result.problem !== problem || !/^BS-[0-9a-f]{20}$/.test(result.receipt)) throw new Error(unconfirmedDelivery);
+  return result;
+}
+
+server.registerTool('submit_failed_result', {
+  description:'Send a researcher-approved failed result to the private review inbox. Obtain approval for this exact text and file. Returns a receipt after storage. Repeat identical input after uncertain delivery.',
+  inputSchema:{...submissionFields,
+    check:z.string().trim().min(1).max(4000).describe('Route, assumptions, expected check and observation.'),
+    novelty:z.string().trim().min(1).max(4000).describe('Compare with earlier work. Explain the new exclusion and its limits.'),
+    credit:z.string().trim().min(1).max(200).describe('Contributor credit and AI assistance. Anonymous is permitted.'),
+    confirmed:z.boolean().describe('True only when the researcher reviewed earlier attempts before trying the route and approved sending this exact material for review and possible publication.')},
+  annotations:writeAnnotations
+}, async args => {
+  const {check,novelty,credit} = args;
+  const {receipt,problem,status} = await sendReviewed('submit',args,{reviewed:'yes',check,novelty,credit});
+  if (status !== 'received') throw new Error(unconfirmedDelivery);
+  return output({receipt,problem,status});
+});
+
+server.registerTool('file_solution_claim', {
+  description:'File a researcher-approved solution claim for an open problem. Review all earlier attempts first. Returns the website receipt, filing time, under-review status and one citation covering every attempt archived at filing. Show the citation text and permanent link to the researcher. Repeat identical input after uncertain delivery.',
+  inputSchema:{...submissionFields,
+    credit:z.string().trim().min(1).max(1000).describe('Solvers’ names as they wish to be credited. Affiliation is optional.'),
+    solution:z.string().trim().min(1).max(4000).describe('State the solution and how it meets the full resolution criterion.'),
+    influences:z.string().trim().min(1).max(4000).describe('Identify any prior attempts that informed specific steps. State if none directly informed the solution.'),
+    confirmed:z.boolean().describe('True only after the researcher approves filing this exact claim, solver credit, evidence and any named attachment. The filing time and bibliography are public during review.')},
+  annotations:writeAnnotations
+}, async args => {
+  const {credit,solution,influences} = args;
+  const {receipt,problem,status,filedAt,citation} = await sendReviewed('claim',args,{credit,solution,influences});
+  const prefix = site+'bibliographies/'+problem+'-';
+  if (status !== 'under_review' || typeof filedAt !== 'string' || !Number.isFinite(Date.parse(filedAt)) ||
+      typeof citation?.text !== 'string' || !citation.text.trim() || typeof citation.url !== 'string' ||
+      !citation.url.startsWith(prefix) || !/^[0-9a-f]{64}\.html$/.test(citation.url.slice(prefix.length)) ||
+      !Number.isSafeInteger(citation.count) || citation.count < 0) throw new Error(unconfirmedDelivery);
+  return output({receipt,problem,status,filedAt,citation});
 });
 
 server.connect(new StdioServerTransport()).catch(error => {

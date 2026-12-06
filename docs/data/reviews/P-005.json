@@ -39,9 +39,18 @@
   "attempts": [
     {
       "id": "A-002",
+      "title": "Total ligand overestimates occupancy",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "1 counterexample to uniform accuracy",
+        "basis": "At the tested concentrations the absolute occupancy error is 0.179247 against a tolerance of 0.05. This one case defeats the claim that substituting total ligand meets the tolerance at all concentrations."
+      },
+      "solution_progress": {
+        "points_out_of_100": 25,
+        "rubric_version": 1
+      },
       "problem": "P-005",
       "slug": "ligand-depletion",
-      "title": "Total ligand overestimates occupancy",
       "kind": "Numerical mismatch",
       "review": "Worked example",
       "credit": "Bootstrap the Science teaching collection",
@@ -52,10 +61,12 @@
       "excluded": "At these concentrations, substituting total ligand fails the stated accuracy target. One parameter point also refutes a claim of that accuracy across all concentrations.",
       "remaining": "The approximation approaches the exact fraction as protein concentration tends to zero at fixed total ligand and Kd. The check leaves its useful concentration range open.",
       "prior": "This worked comparison illustrates depletion in the standard one-site binding model.",
+      "impact": "1 counterexample to uniform accuracy",
+      "impact_basis": "At the tested concentrations the absolute occupancy error is 0.179247 against a tolerance of 0.05. This one case defeats the claim that substituting total ligand meets the tolerance at all concentrations.",
       "score": 25,
       "rubric_version": 1,
       "score_reason": "The approximation recovers the dilute-protein limit. It fails the full equilibrium condition at the tested point."
     }
   ],
-  "snapshot": "f5828f6e3def6672d1075ad0bb8ae71609b1d45abf7375a93e02ce2148a2bc79"
+  "snapshot": "4c5d41427f1b1bd3b4e013aad215b0588c08751b98f2a383e70aa27cf666bc46"
 }

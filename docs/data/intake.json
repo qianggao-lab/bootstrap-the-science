@@ -1,42 +1,42 @@
 {
   "P-001": {
     "status": "open",
-    "snapshot": "5fda4e944e8b93bf1bed662369190a0999e443fab92e9d5cb0ab2744f42b6bbe",
+    "snapshot": "d4c3033bc564912a9cf1c5c7f0fb78670dd1b71d5ae93a23f62139e888052b90",
     "slug": "yang-mills"
   },
   "P-002": {
     "status": "open",
-    "snapshot": "99a4ee3d51b91978bb2e171f340245162753b8687219fcc9afa15ea50f843b1a",
+    "snapshot": "456caaeaf7b4cb8febfb0bbbfe1f26c1a1de94462c7f362d13c2026b7fdf9ac4",
     "slug": "lennard-jones-38"
   },
   "P-003": {
     "status": "open",
-    "snapshot": "f52643b5dc2b247c0982bb1a41b2834a822820dc54401e643c780dde0b6f839b",
+    "snapshot": "22498d0bcc95d66424fd8a2111bb9224cadaef94535c6824a4b7d672747ae8c3",
     "slug": "collatz"
   },
   "P-004": {
     "status": "solved",
-    "snapshot": "3cd89c2d95611087733b06292023b5ad245632481047fcf5f4e8ed95332cf04c",
+    "snapshot": "51cac12762543dbac9f1fbf912d7fca284cb6717ebc2aae24cf1b578923d2339",
     "slug": "oscillator"
   },
   "P-005": {
     "status": "solved",
-    "snapshot": "f5828f6e3def6672d1075ad0bb8ae71609b1d45abf7375a93e02ce2148a2bc79",
+    "snapshot": "4c5d41427f1b1bd3b4e013aad215b0588c08751b98f2a383e70aa27cf666bc46",
     "slug": "ligand-binding"
   },
   "P-006": {
     "status": "open",
-    "snapshot": "307ee79646c605b3800a09fe3ae9557448a197714296112aacecbf3846d7de00",
+    "snapshot": "679cb25f8e0dd74709fa379e4c748764757de8d48ce6840aa25a68ae5b51892b",
     "slug": "compact-halo-dark-matter"
   },
   "P-007": {
     "status": "open",
-    "snapshot": "33ccaa8691bcb9ff2d8dbc50a2a70867c4ba4c799028d8ab43f8e880336e3d2f",
+    "snapshot": "f6126a3a7c2e7f32cbd7e426dad8fdffca6ecafeacfd9b46e4d925eeb7f7e7c5",
     "slug": "direct-neutrino-mass"
   },
   "P-008": {
     "status": "open",
-    "snapshot": "ed8a0ab0d9f3c30564b3ea451b09a3bf8a20c242d7e12ff1b5bcea65f4dccbdd",
+    "snapshot": "808a9eac814387678bf17aa6250e058855b4b9992ceaa1fa03328fcc4003b707",
     "slug": "kagome-spin-gap"
   }
 }

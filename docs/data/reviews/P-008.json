@@ -30,9 +30,18 @@
   "attempts": [
     {
       "id": "A-009",
+      "title": "A fixed-node refinement misses the 48-spin energy target",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "1 additional recipe excluded",
+        "basis": "Five other recipes had missed the 48-site tolerance. The fixed-node refinement recovers 23.19% of the best prior shortfall but still misses by 0.000762 J per spin, closing the sixth recipe at the tested settings."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-008",
       "slug": "kagome-48-fixed-node",
-      "title": "A fixed-node refinement misses the 48-spin energy target",
       "kind": "Numerical benchmark",
       "review": "Literature baseline",
       "credit": "Trial energies by Iqbal et al. Exact 48-site reference by Läuchli, Sudan, and Moessner. Retrospective target and scoring by Bootstrap the Science.",
@@ -43,8 +52,8 @@
       "excluded": "The published two-step fixed-node settings as a way to reach this energy tolerance on this particular cluster.",
       "remaining": "Different wavefunctions, additional refinement, other cluster sizes, and the spin gap in the infinite lattice each require a separate check.",
       "prior": "Of the other five direct estimates in the same table, the closest is −0.436712 J per spin. The refinement improves on it. Both the comparison order and the tolerance are archive choices.",
-      "impact": "23.19% of the prior shortfall recovered",
-      "impact_basis": "The miss beyond tolerance falls from 0.000992 to 0.000762 J per spin. The remaining miss excludes one specific numerical recipe.",
+      "impact": "1 additional recipe excluded",
+      "impact_basis": "Five other recipes had missed the 48-site tolerance. The fixed-node refinement recovers 23.19% of the best prior shortfall but still misses by 0.000762 J per spin, closing the sixth recipe at the tested settings.",
       "score": 0,
       "rubric_version": 1,
       "score_reason": "This checks a finite-cluster ground-state energy. Establishing the infinite-lattice spin gap also requires excitation energies and control of the large-system limit.",
@@ -63,9 +72,18 @@
     },
     {
       "id": "A-010",
+      "title": "Every individual singlet pairing misses the 12-spin energy target",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "31 additional pairings",
+        "basis": "After the first miss, the check eliminates all 31 remaining single-pairing candidates. The comparison set contains 32 precisely defined states."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-008",
       "slug": "kagome-12-singlet-pairings",
-      "title": "Every individual singlet pairing misses the 12-spin energy target",
       "kind": "Exact finite-cluster benchmark",
       "review": "Worked example",
       "credit": "Bootstrap the Science teaching collection. The archive chose the finite-cluster benchmark and energy target.",
@@ -85,5 +103,5 @@
       "demo": "route-map.html#kagome-12"
     }
   ],
-  "snapshot": "ed8a0ab0d9f3c30564b3ea451b09a3bf8a20c242d7e12ff1b5bcea65f4dccbdd"
+  "snapshot": "808a9eac814387678bf17aa6250e058855b4b9992ceaa1fa03328fcc4003b707"
 }

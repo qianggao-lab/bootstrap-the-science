@@ -63,6 +63,9 @@ def validate(problems, records):
                 raise ValueError(f'Invalid milestones: {p["id"]}')
     for a in records:
         p = by_id[a['problem']]
+        if 'impact' in a or 'impact_basis' in a:
+            if not all(isinstance(a.get(key), str) and a[key].strip() for key in ('impact', 'impact_basis')):
+                raise ValueError(f'Provide both the closure value and its basis on {a["id"]}')
         if a['review'] in ('Literature baseline', 'Worked example'):
             if a['review'] == 'Literature baseline' and not a.get('sources'):
                 safe_url(a['source_url'])
@@ -153,9 +156,27 @@ def form_name(p):
     return 'attempt-' + p['id'].lower() + '.yml'
 
 
+def scored_record(a):
+    # Keep the original score field for clients that use the milestone rubric.
+    return {
+        'id': a['id'], 'title': a['title'],
+        'primary_score': {'label': 'Closure value', 'value': a.get('impact'), 'basis': a.get('impact_basis')},
+        'solution_progress': {'points_out_of_100': a['score'], 'rubric_version': a.get('rubric_version')},
+        **a,
+    }
+
+
+def closure_value(a):
+    score = a['primary_score']
+    value = escape(score['value'] or 'Not yet quantified')
+    basis = f'<dd class="closure-basis">{escape(score["basis"])}</dd>' if score['basis'] else ''
+    return (f'<dl class="closure-value"><dt>{escape(score["label"])}</dt>'
+            f'<dd class="closure-result">{value}</dd>{basis}</dl>')
+
+
 def problem_page(p, attempts, snapshot):
     pid,slug=p['id'],p['slug']
-    listing=''.join(f'''<article class="prior-card"><div class="meta">{a['id']} · {escape(a['kind'])} · {escape(a['review'])}</div><h3><a href="../records/{a['slug']}.html">{escape(a['title'])}</a></h3><p>{escape(a['excluded'])}</p></article>''' for a in attempts)
+    listing=''.join(f'''<article class="prior-card"><div class="meta">{a['id']} · {escape(a['kind'])} · {escape(a['review'])}</div><h3><a href="../records/{a['slug']}.html">{escape(a['title'])}</a></h3>{closure_value(a)}<p>{escape(a['excluded'])}</p></article>''' for a in attempts)
     if not listing:
         listing='<p class="empty-note">No attempts are archived for this question yet. Start with the cited work and look for overlapping routes in the literature.</p>'
     ref=''
@@ -191,7 +212,7 @@ def problem_page(p, attempts, snapshot):
     historic=''.join('<details><summary>Earlier rubric · version '+str(r['version'])+'</summary>'+rubric_view(r)+'</details>' for r in p.get('rubric_history',[]))
     context=' · Teaching problem' if p.get('teaching') else ''
     c=f'''<div class="wrap inner"><a class="back" href="../index.html#problems">Problem archive</a><div class="detail-grid"><div class="reading detail"><div class="eyebrow"><span class="rule"></span>{p['field']} / {pid}{context}</div><h1>{escape(p['title'])}</h1><p class="intro">{escape(p['summary'])}</p><section><h2>The question</h2><p>{escape(p['statement'])}</p>{ref}</section>{start}</div>
-    <aside><div class="sidebox"><div class="sidehead">{badge(p['status'])}<span class="mono">{pid}</span></div><h2>Milestone rubric</h2>{rubric_view(p['rubric'])}{historic}<a class="textlink small" href="../scoring.html">How scoring works</a></div></aside></div></div>'''
+    <aside><div class="sidebox" id="milestones"><div class="sidehead">{badge(p['status'])}<span class="mono">{pid}</span></div><h2>Milestones toward a solution</h2>{rubric_view(p['rubric'])}{historic}<a class="textlink small" href="../scoring.html">How scoring works</a></div></aside></div></div>'''
     page('problems/'+slug+'.html',p['title'],p['summary'],c,submit_href='#attempts' if p['status']=='open' else None)
 
 
@@ -203,10 +224,11 @@ def attempt_page(a,p):
     problem_url='../problems/'+p['slug']+'.html'
     version=' · rubric v'+str(a['rubric_version']) if a['score'] is not None else ''
     attribution=escape(a['credit']) + (' · Checked by '+escape(a['reviewer']) if 'reviewer' in a else '')
-    impact = (f'<div class="sidebox"><div class="meta">Measured effect of the closure</div>'
-              f'<h2>{escape(a["impact"])}</h2><p>{escape(a["impact_basis"])}</p></div>') if 'impact' in a else ''
-    c=f'''<div class="wrap inner"><a class="back" href="{problem_url}">{escape(p['title'])}</a><div class="detail-grid"><article class="reading detail"><div class="eyebrow"><span class="rule"></span>{a['id']} / {escape(a['review'])}</div><h1>{escape(a['title'])}</h1><p class="intro">{escape(a['kind'])} in {p['field'].lower()}.</p>{sections}<section><h2>Evidence and attribution</h2><p>{attribution}</p><p>{evidence_links(a,'../')}</p></section></article>
-    <aside>{impact}<div class="sidebox"><div class="meta">Milestone score{version}</div><h2 class="score">{score}</h2><p>{escape(a['score_reason'])}</p><a class="textlink small" href="{problem_url}">Read the problem rubric</a></div></aside></div></div>'''
+    c=f'''<article class="wrap reading record"><a class="back" href="{problem_url}">{escape(p['title'])}</a>
+    <div class="eyebrow"><span class="rule"></span>{a['id']} / {escape(a['review'])} / {escape(a['kind'])}</div>
+    <h1>{escape(a['title'])}</h1>{closure_value(a)}{sections}
+    <section><h2>Evidence and attribution</h2><p>{attribution}</p><p>{evidence_links(a,'../')}</p></section>
+    <details class="solution-progress"><summary>Progress toward solving the full problem</summary><p><strong>{score}</strong>{version}. {escape(a['score_reason'])}</p><a href="{problem_url}#milestones">Read the solution milestones</a></details></article>'''
     page('records/'+a['slug']+'.html',a['title'],a['excluded'],c,submit_href=problem_url+'#attempts' if p['status']=='open' else None)
 
 
@@ -267,6 +289,7 @@ def physics_route_map(scoring, attempts):
 def main():
     problems,attempts=catalog('problems'),catalog('attempts')
     validate(problems,attempts)
+    attempts = [scored_record(a) for a in attempts]
     by_id={p['id']:p for p in problems}
     current_forms=set()
     intake={}

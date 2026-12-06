@@ -39,6 +39,13 @@ test('downloadable server reviews, submits and returns a durable receipt', async
     evidence:'A repeatable check',credit:'QA',confirmed:true};
   const submit = 'submit_failed_result';
   const review = 'review_problem';
+  const halo = await ok(review,{problem:'P-006'});
+  for (const [slug,value] of [['macho-lmc-23','9.1 parts per billion'],['macho-lmc-7','10.7 parts per billion']]) {
+    const attempt = halo.attempts.find(a => a.slug === slug);
+    assert.equal(attempt.primary_score.label,'Closure value');
+    assert.equal(attempt.primary_score.value,value);
+    assert.equal(attempt.solution_progress.points_out_of_100,0);
+  }
   await error(submit,args,/review_problem/);
   await error(review,{problem:args.problem,page:2},/in order/);
   const first = await ok(review,{problem:args.problem});

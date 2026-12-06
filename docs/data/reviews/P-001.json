@@ -38,9 +38,18 @@
   "attempts": [
     {
       "id": "A-011",
+      "title": "Finite-box level spacing can mimic a positive mass gap",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "Every positive floor from this spacing",
+        "basis": "The analytic limit 2π/L → 0 rules out any strictly positive floor in this free-wave argument, including all four trial floors in the demo."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-001",
       "slug": "finite-box-gap",
-      "title": "Finite-box level spacing can mimic a positive mass gap",
       "kind": "Analytic counterexample",
       "review": "Worked example",
       "credit": "Bootstrap the Science teaching collection. The counterexample uses a free massless wave with periodic boundary conditions.",
@@ -66,5 +75,5 @@
       "demo": "route-map.html#mass-gap"
     }
   ],
-  "snapshot": "5fda4e944e8b93bf1bed662369190a0999e443fab92e9d5cb0ab2744f42b6bbe"
+  "snapshot": "d4c3033bc564912a9cf1c5c7f0fb78670dd1b71d5ae93a23f62139e888052b90"
 }

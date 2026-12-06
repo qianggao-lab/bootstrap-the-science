@@ -358,6 +358,8 @@ def main():
             write_form(p,related)
             current_forms.add(form_name(p))
     (SITE/'data/intake.json').write_text(json.dumps(intake,indent=2)+'\n')
+    # Installed MCP connectors read the inbox address here before each submission.
+    (SITE/'data/connector.json').write_text(json.dumps({'submit':INBOX+'/submit'},indent=2)+'\n')
     for file in FORMS.glob('attempt-p-*.yml'):
         if file.name not in current_forms:
             file.unlink()

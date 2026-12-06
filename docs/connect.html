@@ -15,9 +15,12 @@
       <li>Install <a href="https://nodejs.org/en/download">Node.js 22 or newer</a> if needed. Unzip the download into a folder you’ll keep.</li>
       <li>Open Terminal or PowerShell in that folder and run the command for your client.</li>
     </ol>
-    <h3>Codex</h3><pre><code>codex mcp add bootstrap-science -- node "$PWD/server.cjs"</code></pre>
-    <h3>Claude Code</h3><pre><code>claude mcp add --scope user bootstrap-science -- node "$PWD/server.cjs"</code></pre>
+    <h3>Codex</h3><pre><code>codex mcp add bootstrap-science --env NODE_USE_ENV_PROXY=1 -- node "$PWD/server.cjs"</code></pre>
+    <h3>Claude Code</h3><pre><code>claude mcp add --scope user bootstrap-science -e NODE_USE_ENV_PROXY=1 -- node "$PWD/server.cjs"</code></pre>
     <p>Start a new session. You can check the connection with <code>/mcp</code> in either client.</p>
+    <h3 id="proxy">Networks that require a proxy</h3>
+    <p>The <code>NODE_USE_ENV_PROXY=1</code> setting lets the server use the proxy named in your <code>HTTPS_PROXY</code> environment variable. It needs Node.js 22.21 or newer and has no effect when no proxy is set. The Claude Desktop extension turns the setting on itself, and Claude Code passes your proxy variables to the server. Codex passes only a few variables to the server, so add this line under <code>[mcp_servers.bootstrap-science]</code> in <code>~/.codex/config.toml</code>.</p>
+    <pre><code>env_vars = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "NO_PROXY", "no_proxy"]</code></pre>
   </section>
   <section id="desktop">
     <h2>Claude Desktop</h2>

@@ -9,16 +9,24 @@ Install Node.js 22 or newer. Download the ZIP from the [setup page](https://qian
 **Codex**
 
 ```sh
-codex mcp add bootstrap-science -- node "$PWD/server.cjs"
+codex mcp add bootstrap-science --env NODE_USE_ENV_PROXY=1 -- node "$PWD/server.cjs"
 ```
 
 **Claude Code**
 
 ```sh
-claude mcp add --scope user bootstrap-science -- node "$PWD/server.cjs"
+claude mcp add --scope user bootstrap-science -e NODE_USE_ENV_PROXY=1 -- node "$PWD/server.cjs"
 ```
 
 Start a new client session. If a desktop app cannot find Node, use the full path to the Node executable in place of `node`. Keep the extracted folder at the path you registered.
+
+### Networks that require a proxy
+
+The `NODE_USE_ENV_PROXY=1` setting lets the server use the proxy named in your `HTTPS_PROXY` environment variable. It needs Node.js 22.21 or newer and has no effect when no proxy is set. The Claude Desktop extension turns the setting on itself, and Claude Code passes your proxy variables to the server. Codex passes only a few variables, so add this line under `[mcp_servers.bootstrap-science]` in `~/.codex/config.toml`:
+
+```toml
+env_vars = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "NO_PROXY", "no_proxy"]
+```
 
 ## Claude Desktop
 
@@ -33,3 +41,5 @@ For evidence, paste a derivation, describe reproduction steps, or give a link. T
 ## Maintainers
 
 In the repository's `mcp` directory, run `npm ci`, `npm run build`, and `npm test`. The build needs Node.js 22 or newer and Python 3.9 or newer. Both website downloads contain the same server and bundled dependency notices.
+
+Before each submission, the server reads the inbox address from `data/connector.json` on the archive site. `scripts/build.py` writes that file from the same `INBOX` setting as the website forms, so moving the inbox updates installed copies.

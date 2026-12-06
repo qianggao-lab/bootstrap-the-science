@@ -8,13 +8,24 @@ import {z} from 'zod';
 import metadata from './package.json' with {type:'json'};
 
 const site = 'https://qianggao-lab.github.io/bootstrap-the-science/';
-const inbox = 'https://bootstrap-science-submissions.grassyheart8.chatgpt.site/submit';
 const evidenceFolder = join(homedir(), 'BootstrapScienceEvidence');
 const fileLimit = 1024 * 1024;
 const pageSize = 3;
 const problemId = z.string().regex(/^P-\d{3,}$/).describe('Archive problem ID, such as P-003.');
 const readOnly = {readOnlyHint:true, destructiveHint:false, openWorldHint:true};
 const output = value => ({content:[{type:'text', text:JSON.stringify(value, null, 2)}]});
+const current = path => site + 'data/' + path + '?current=' + Date.now();
+
+function proxyHelp() {
+  // Node's fetch ignores proxy variables unless the process starts with proxy support enabled.
+  const proxy = ['HTTPS_PROXY','https_proxy','HTTP_PROXY','http_proxy'].some(name => process.env[name]);
+  const [major, minor] = process.versions.node.split('.').map(Number);
+  const supported = major >= 24 || (major === 22 && minor >= 21);
+  const enabled = process.env.NODE_USE_ENV_PROXY === '1' || process.execArgv.includes('--use-env-proxy') ||
+    (process.env.NODE_OPTIONS || '').includes('--use-env-proxy');
+  return proxy && !(supported && enabled) ? ' Your system sets a network proxy. The server uses it only with ' +
+    'Node.js 22.21 or newer and NODE_USE_ENV_PROXY=1 in its environment. See ' + site + 'connect.html#proxy.' : '';
+}
 
 async function requestJson(url, options = {}) {
   let response;
@@ -22,14 +33,47 @@ async function requestJson(url, options = {}) {
     response = await fetch(url, {headers:{Accept:'application/json'}, signal:AbortSignal.timeout(30000),
       redirect:'error', ...options});
   } catch {
-    throw new Error(options.method === 'POST'
+    throw new Error((options.method === 'POST'
       ? 'Delivery could not be confirmed. Retry with the same submission and attachment to recover the receipt.'
-      : 'The archive could not be reached. Check your connection and retry.');
+      : 'The archive could not be reached. Check your connection and retry.') + proxyHelp());
   }
   const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(data?.error || 'Archive request failed with HTTP ' + response.status + '.');
+  if (!response.ok) {
+    throw Object.assign(new Error(data?.error || 'Archive request failed with HTTP ' + response.status + '.'), {status:response.status});
+  }
   if (!data) throw new Error('The archive response could not be read. Retry the same request.');
   return data;
+}
+
+async function inboxAddress() {
+  // The archive publishes the inbox address, so installed copies follow the inbox if it moves.
+  const settings = await requestJson(current('connector.json')).catch(error => {
+    throw error.status ? new Error('The archive’s submission settings are unavailable. Nothing was sent. ' +
+      'Retry later or use the form on the problem page.') : error;
+  });
+  let url;
+  try { url = new URL(settings.submit); } catch {}
+  if (url?.protocol !== 'https:') {
+    throw new Error('The archive published an invalid submission address. Nothing was sent. Retry later or use the form on the problem page.');
+  }
+  return url.href;
+}
+
+async function rejection(problem, token, message) {
+  // The inbox accepts a result only against the current prior-attempt record.
+  // Explain its refusal in terms of this connector's tools.
+  const [catalog, record] = await Promise.all(['intake.json', 'reviews/' + problem + '.json']
+    .map(path => requestJson(current(path)).catch(() => null)));
+  const latest = catalog?.[problem];
+  if (!latest || (latest.status === 'open' && latest.snapshot === token)) return message;
+  reviews.delete(problem);
+  if (latest.status !== 'open') return 'This problem closed to submissions after your review. Nothing was saved.';
+  if (record?.snapshot !== latest.snapshot) {
+    return 'The archive is publishing an update to this problem. Nothing was saved. Wait a few minutes, ' +
+      'run review_problem again from page 1, and resubmit if your result is still new.';
+  }
+  return 'The problem or its earlier attempts changed after your review. Nothing was saved. Run review_problem ' +
+    'again from page 1, compare your result with the changes, and resubmit if it is still new.';
 }
 
 async function attachment(name) {
@@ -81,7 +125,9 @@ server.registerTool('review_problem', {
   description:'Read the problem, scoring rubric and earlier attempts before starting work. Start at page 1, then follow next_page until it is null. The last page of an open problem supplies the review token for this session.',
   inputSchema:{problem:problemId, page:z.number().int().min(1).default(1)}, annotations:readOnly
 }, async ({problem,page}) => {
-  const record = await requestJson(site+'data/reviews/'+problem+'.json?current='+Date.now());
+  const record = await requestJson(current('reviews/'+problem+'.json')).catch(error => {
+    throw error.status === 404 ? new Error('No archive problem has the ID '+problem+'. Use list_problems to find it.') : error;
+  });
   if (record.problem?.id !== problem || !/^[0-9a-f]{64}$/.test(record.snapshot) || !Array.isArray(record.attempts)) {
     throw new Error('The review record is incomplete. Try again after the archive updates.');
   }
@@ -120,7 +166,10 @@ server.registerTool('submit_failed_result', {
   const form = new FormData();
   for (const [key,value] of Object.entries({problem,snapshot:review_token,reviewed:'yes',check,novelty,evidence:evidence || '',credit})) form.set(key,value);
   if (attachment_name) form.set('file',await attachment(attachment_name),attachment_name);
-  const result = await requestJson(inbox,{method:'POST',body:form});
+  const inbox = await inboxAddress();
+  const result = await requestJson(inbox,{method:'POST',body:form}).catch(async error => {
+    throw error.status === 409 ? new Error(await rejection(problem, review_token, error.message)) : error;
+  });
   if (result.status !== 'received' || result.problem !== problem || !/^BS-[0-9a-f]{20}$/.test(result.receipt)) {
     throw new Error('Delivery could not be confirmed. Retry with the same submission and evidence.');
   }

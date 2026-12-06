@@ -38,9 +38,18 @@
   "attempts": [
     {
       "id": "A-004",
+      "title": "A lower-energy geometry rules out an LJ₃₈ candidate",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "1 candidate minimum excluded",
+        "basis": "The feasible competitor is lower by at least 0.676048095419 reduced energy units. This reproduces the published exclusion of the supplied icosahedral geometry."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-002",
       "slug": "cluster-geometry-comparison",
-      "title": "A lower-energy geometry rules out an LJ₃₈ candidate",
       "kind": "Energy comparison",
       "review": "Literature baseline",
       "credit": "Coordinates and reference energies from the Cambridge Cluster Database. Original landscape analysis by J. P. K. Doye, D. J. Wales, and M. A. Miller. Interval calculation by Bootstrap the Science.",
@@ -51,6 +60,8 @@
       "excluded": "The supplied incomplete icosahedral configuration cannot be the global minimum of the specified 38-particle model. Its competitor is an explicit lower-energy witness.",
       "remaining": "A pairwise comparison leaves a global lower bound on all configurations open. It also leaves the behavior of other icosahedral configurations or other interaction potentials open.",
       "prior": "The published landscape analysis and database already identify these configurations and their energy ordering. This catalog entry records that known comparison so future contributors can identify genuinely new exclusions.",
+      "impact": "1 candidate minimum excluded",
+      "impact_basis": "The feasible competitor is lower by at least 0.676048095419 reduced energy units. This reproduces the published exclusion of the supplied icosahedral geometry.",
       "score": 0,
       "rubric_version": 1,
       "score_reason": "These feasible configurations give upper bounds on the true minimum. The first positive milestone requires a rigorous global lower bound as well.",
@@ -59,5 +70,5 @@
       "check_file": "check_cluster.py"
     }
   ],
-  "snapshot": "99a4ee3d51b91978bb2e171f340245162753b8687219fcc9afa15ea50f843b1a"
+  "snapshot": "456caaeaf7b4cb8febfb0bbbfe1f26c1a1de94462c7f362d13c2026b7fdf9ac4"
 }

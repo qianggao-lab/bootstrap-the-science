@@ -38,9 +38,18 @@
   "attempts": [
     {
       "id": "A-003",
+      "title": "A finite search for a Collatz counterexample",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "0 newly excluded starts",
+        "basis": "The scan reproduces convergence for 1,000 starts already covered by earlier computations."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-003",
       "slug": "collatz-finite-scan",
-      "title": "A finite search for a Collatz counterexample",
       "kind": "Bounded search",
       "review": "Worked example",
       "credit": "Bootstrap the Science teaching collection",
@@ -51,10 +60,12 @@
       "excluded": "Every initial value in this finite set is excluded as a counterexample. The run supplies no universal descent argument.",
       "remaining": "Starting values outside the sample and proof strategies covering infinitely many integers remain open under this check.",
       "prior": "Much larger computational verifications already exist. A repeat of this scan would qualify as reproduction of the example, with no new research exclusion.",
+      "impact": "0 newly excluded starts",
+      "impact_basis": "The scan reproduces convergence for 1,000 starts already covered by earlier computations.",
       "score": 0,
       "rubric_version": 1,
       "score_reason": "The finite scan reaches the baseline of the descent rubric. The first positive milestone requires a proof for an infinite residue class."
     }
   ],
-  "snapshot": "f52643b5dc2b247c0982bb1a41b2834a822820dc54401e643c780dde0b6f839b"
+  "snapshot": "22498d0bcc95d66424fd8a2111bb9224cadaef94535c6824a4b7d672747ae8c3"
 }

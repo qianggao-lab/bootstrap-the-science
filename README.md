@@ -26,11 +26,11 @@ The bootstrap analogy supplies a discipline for drawing conclusions. Start with 
 4. **Invite independent checks.** Credit the contributor, distinguish a submitted claim from an independently checked one, and keep corrections attached to the original discussion.
 5. **Make the archive reusable.** Give records stable links and publish the same fields as JSON. Researchers and AI systems can retrieve the evidence with its scope and review history intact.
 
-## Admission and progress scoring
+## Admission and scoring
 
 [Try the physics demos](https://qianggao-lab.github.io/bootstrap-the-science/physics-demos.html). Test all 32 pairings of a quantum magnet against a numerical energy target, replay a tighter neutrino mass limit from KATRIN, reconstruct an EROS dark matter limit from a count of zero, and test a finite-box argument for a mass gap. Run `python3 docs/data/check_kagome.py` and `python3 docs/data/check_physics.py` to reproduce the checks offline.
 
-Read the archive and pending submissions before starting a route. Acceptance requires a reproducible, nontrivial exclusion that goes beyond the closest archived result and relevant literature. Reviewers assign the highest milestone established on a versioned, problem-specific 0–100 scale and cite the evidence. A separate exclusion count can quantify the new ground covered on a declared finite search space. [Scoring method and worked example](https://qianggao-lab.github.io/bootstrap-the-science/scoring.html).
+Read the archive and pending submissions before starting a route. Acceptance requires a reproducible, nontrivial exclusion that goes beyond the closest archived result and relevant literature. Each record leads with the closure value and its baseline. For example, removing a misclassified candidate changes a survey estimate by the weight that candidate carried. Progress toward solving the full problem appears separately under its versioned milestone rubric. [Compare two microlensing closures](https://qianggao-lab.github.io/bootstrap-the-science/scoring.html#compare-closures).
 
 ## Launch and development
 

@@ -30,9 +30,18 @@
   "attempts": [
     {
       "id": "A-005",
+      "title": "LMC-23 brightened again seven years later",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "9.1 parts per billion",
+        "basis": "Decrease in MACHO’s estimated lensing probability when LMC-23 is removed from its strict sample. All other candidates and survey weights are held fixed."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-006",
       "slug": "macho-lmc-23",
-      "title": "LMC-23 brightened again seven years later",
       "kind": "Event reclassification",
       "review": "Literature baseline",
       "credit": "Original event selection and weights by Alcock et al. (MACHO). Follow-up photometry by EROS. Consequence for the MACHO estimate reported by Griest and Thomas (2005).",
@@ -44,7 +53,7 @@
       "remaining": "Other sources can still be gravitationally lensed. This reclassification alone leaves their origin and the abundance of compact halo objects open.",
       "prior": "Alcock et al. (2000) included LMC-23 in both samples. Griest and Thomas (2005) reported that removing it lowered the strict estimate by about 8%.",
       "impact": "9.1 parts per billion",
-      "impact_basis": "Decrease in strict-sample lensing probability when LMC-23 is removed. The broader selection gives 7.4 parts per billion.",
+      "impact_basis": "Decrease in MACHO’s estimated lensing probability when LMC-23 is removed from its strict sample. All other candidates and survey weights are held fixed.",
       "score": 0,
       "rubric_version": 1,
       "score_reason": "Reclassifying one candidate reaches the event-classification milestone. The population abundance requires additional evidence.",
@@ -67,9 +76,18 @@
     },
     {
       "id": "A-006",
+      "title": "Three later brightenings rule out counting LMC-7 as an isolated lens",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "10.7 parts per billion",
+        "basis": "Decrease in MACHO’s estimated lensing probability when LMC-7 is removed from its strict sample. With the same survey weights, this correction is 17.6% larger than LMC-23’s."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-006",
       "slug": "macho-lmc-7",
-      "title": "Three later brightenings rule out counting LMC-7 as an isolated lens",
       "kind": "Event reclassification",
       "review": "Literature baseline",
       "credit": "Original event selection and weights by Alcock et al. (MACHO). Follow-up photometry and variable-star interpretation by Wyrzykowski et al. (OGLE, 2011).",
@@ -81,7 +99,7 @@
       "remaining": "The nature of other candidates and the fraction of halo mass in compact objects require their own evidence.",
       "prior": "LMC-23 had already shown that variability could pass the event cuts. LMC-7 was a different source and still contributed to the later Bennett estimate. Its removal adds a distinct correction even after LMC-23 has been removed.",
       "impact": "10.7 parts per billion",
-      "impact_basis": "Additional decrease in strict-sample lensing probability. The two removals total 19.8 parts per billion. LMC-7 contributes about 18% more to that correction than LMC-23.",
+      "impact_basis": "Decrease in MACHO’s estimated lensing probability when LMC-7 is removed from its strict sample. With the same survey weights, this correction is 17.6% larger than LMC-23’s.",
       "score": 0,
       "rubric_version": 1,
       "score_reason": "The check establishes the classification of this candidate. Inferring the halo population requires a separate measurement.",
@@ -100,9 +118,18 @@
     },
     {
       "id": "A-007",
+      "title": "EROS excludes a 20% halo share at 0.4 solar masses",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "35.11 percentage points",
+        "basis": "Tightening of the 95% upper limit on halo share at 0.4 solar masses, using the unrounded limits for the earlier and combined exposures. The resulting limit falls 12.32 percentage points below the route’s required 20% share."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-006",
       "slug": "eros-compact-halo-fraction",
-      "title": "EROS excludes a 20% halo share at 0.4 solar masses",
       "kind": "Statistical exclusion",
       "review": "Literature baseline",
       "credit": "Exposure, event selection, and halo model by Tisserand et al. (EROS, 2007). Historical exposure comparison by Bootstrap the Science.",
@@ -113,8 +140,8 @@
       "excluded": "A fraction of 20% or more for this lens mass and halo model, at the stated confidence.",
       "remaining": "A 5% share survives this historical check. Other lens masses, halo models, and later surveys have their own bounds.",
       "prior": "The 20% target was motivated by MACHO’s earlier inferred halo fraction. The comparison holds the final EROS selection fixed to isolate the effect of adding exposure.",
-      "impact": "12.32 percentage points",
-      "impact_basis": "Shortfall between the route’s required 20% share and the combined 7.68% upper limit. The upper limit tightened by 35.11 percentage points relative to the reconstructed earlier exposure.",
+      "impact": "35.11 percentage points",
+      "impact_basis": "Tightening of the 95% upper limit on halo share at 0.4 solar masses, using the unrounded limits for the earlier and combined exposures. The resulting limit falls 12.32 percentage points below the route’s required 20% share.",
       "score": 0,
       "rubric_version": 1,
       "score_reason": "This limit constrains one lens population. Measuring the abundance across lens masses is still open.",
@@ -132,5 +159,5 @@
       "demo": "route-map.html#dark-matter"
     }
   ],
-  "snapshot": "307ee79646c605b3800a09fe3ae9557448a197714296112aacecbf3846d7de00"
+  "snapshot": "679cb25f8e0dd74709fa379e4c748764757de8d48ce6840aa25a68ae5b51892b"
 }

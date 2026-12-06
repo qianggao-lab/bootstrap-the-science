@@ -39,9 +39,18 @@
   "attempts": [
     {
       "id": "A-001",
+      "title": "Forward Euler gains energy at every step",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "All nonzero step sizes",
+        "basis": "The factor 1 + h² rules out exact energy conservation for the entire fixed-step Euler route, even as the step size becomes arbitrarily small."
+      },
+      "solution_progress": {
+        "points_out_of_100": 25,
+        "rubric_version": 1
+      },
       "problem": "P-004",
       "slug": "euler-energy-drift",
-      "title": "Forward Euler gains energy at every step",
       "kind": "Analytic exclusion",
       "review": "Worked example",
       "credit": "Bootstrap the Science teaching collection",
@@ -52,10 +61,12 @@
       "excluded": "Forward Euler with any fixed nonzero real step fails exact energy conservation for this oscillator at every nonzero state.",
       "remaining": "Changing the update rule is a viable route. Smaller steps reduce the one-step error and may satisfy an approximate accuracy target.",
       "prior": "This elementary calculation illustrates a known failure of Euler integration. It is included as teaching material.",
+      "impact": "All nonzero step sizes",
+      "impact_basis": "The factor 1 + h² rules out exact energy conservation for the entire fixed-step Euler route, even as the step size becomes arbitrarily small.",
       "score": 25,
       "rubric_version": 1,
       "score_reason": "The update has the correct first-order term. The identity 1 + h² defeats the exact-conservation milestone."
     }
   ],
-  "snapshot": "3cd89c2d95611087733b06292023b5ad245632481047fcf5f4e8ed95332cf04c"
+  "snapshot": "51cac12762543dbac9f1fbf912d7fca284cb6717ebc2aae24cf1b578923d2339"
 }

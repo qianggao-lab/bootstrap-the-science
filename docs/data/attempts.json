@@ -14,6 +14,8 @@
     "excluded": "Forward Euler with any fixed nonzero real step fails exact energy conservation for this oscillator at every nonzero state.",
     "remaining": "Changing the update rule is a viable route. Smaller steps reduce the one-step error and may satisfy an approximate accuracy target.",
     "prior": "This elementary calculation illustrates a known failure of Euler integration. It is included as teaching material.",
+    "impact": "All nonzero step sizes",
+    "impact_basis": "The factor 1 + h² rules out exact energy conservation for the entire fixed-step Euler route, even as the step size becomes arbitrarily small.",
     "score": 25,
     "rubric_version": 1,
     "score_reason": "The update has the correct first-order term. The identity 1 + h² defeats the exact-conservation milestone."
@@ -33,6 +35,8 @@
     "excluded": "At these concentrations, substituting total ligand fails the stated accuracy target. One parameter point also refutes a claim of that accuracy across all concentrations.",
     "remaining": "The approximation approaches the exact fraction as protein concentration tends to zero at fixed total ligand and Kd. The check leaves its useful concentration range open.",
     "prior": "This worked comparison illustrates depletion in the standard one-site binding model.",
+    "impact": "1 counterexample to uniform accuracy",
+    "impact_basis": "At the tested concentrations the absolute occupancy error is 0.179247 against a tolerance of 0.05. This one case defeats the claim that substituting total ligand meets the tolerance at all concentrations.",
     "score": 25,
     "rubric_version": 1,
     "score_reason": "The approximation recovers the dilute-protein limit. It fails the full equilibrium condition at the tested point."
@@ -52,6 +56,8 @@
     "excluded": "Every initial value in this finite set is excluded as a counterexample. The run supplies no universal descent argument.",
     "remaining": "Starting values outside the sample and proof strategies covering infinitely many integers remain open under this check.",
     "prior": "Much larger computational verifications already exist. A repeat of this scan would qualify as reproduction of the example, with no new research exclusion.",
+    "impact": "0 newly excluded starts",
+    "impact_basis": "The scan reproduces convergence for 1,000 starts already covered by earlier computations.",
     "score": 0,
     "rubric_version": 1,
     "score_reason": "The finite scan reaches the baseline of the descent rubric. The first positive milestone requires a proof for an infinite residue class."
@@ -71,6 +77,8 @@
     "excluded": "The supplied incomplete icosahedral configuration cannot be the global minimum of the specified 38-particle model. Its competitor is an explicit lower-energy witness.",
     "remaining": "A pairwise comparison leaves a global lower bound on all configurations open. It also leaves the behavior of other icosahedral configurations or other interaction potentials open.",
     "prior": "The published landscape analysis and database already identify these configurations and their energy ordering. This catalog entry records that known comparison so future contributors can identify genuinely new exclusions.",
+    "impact": "1 candidate minimum excluded",
+    "impact_basis": "The feasible competitor is lower by at least 0.676048095419 reduced energy units. This reproduces the published exclusion of the supplied icosahedral geometry.",
     "score": 0,
     "rubric_version": 1,
     "score_reason": "These feasible configurations give upper bounds on the true minimum. The first positive milestone requires a rigorous global lower bound as well.",
@@ -94,7 +102,7 @@
     "remaining": "Other sources can still be gravitationally lensed. This reclassification alone leaves their origin and the abundance of compact halo objects open.",
     "prior": "Alcock et al. (2000) included LMC-23 in both samples. Griest and Thomas (2005) reported that removing it lowered the strict estimate by about 8%.",
     "impact": "9.1 parts per billion",
-    "impact_basis": "Decrease in strict-sample lensing probability when LMC-23 is removed. The broader selection gives 7.4 parts per billion.",
+    "impact_basis": "Decrease in MACHO’s estimated lensing probability when LMC-23 is removed from its strict sample. All other candidates and survey weights are held fixed.",
     "score": 0, "rubric_version": 1,
     "score_reason": "Reclassifying one candidate reaches the event-classification milestone. The population abundance requires additional evidence.",
     "sources": [
@@ -120,7 +128,7 @@
     "remaining": "The nature of other candidates and the fraction of halo mass in compact objects require their own evidence.",
     "prior": "LMC-23 had already shown that variability could pass the event cuts. LMC-7 was a different source and still contributed to the later Bennett estimate. Its removal adds a distinct correction even after LMC-23 has been removed.",
     "impact": "10.7 parts per billion",
-    "impact_basis": "Additional decrease in strict-sample lensing probability. The two removals total 19.8 parts per billion. LMC-7 contributes about 18% more to that correction than LMC-23.",
+    "impact_basis": "Decrease in MACHO’s estimated lensing probability when LMC-7 is removed from its strict sample. With the same survey weights, this correction is 17.6% larger than LMC-23’s.",
     "score": 0, "rubric_version": 1,
     "score_reason": "The check establishes the classification of this candidate. Inferring the halo population requires a separate measurement.",
     "sources": [
@@ -144,8 +152,8 @@
     "excluded": "A fraction of 20% or more for this lens mass and halo model, at the stated confidence.",
     "remaining": "A 5% share survives this historical check. Other lens masses, halo models, and later surveys have their own bounds.",
     "prior": "The 20% target was motivated by MACHO’s earlier inferred halo fraction. The comparison holds the final EROS selection fixed to isolate the effect of adding exposure.",
-    "impact": "12.32 percentage points",
-    "impact_basis": "Shortfall between the route’s required 20% share and the combined 7.68% upper limit. The upper limit tightened by 35.11 percentage points relative to the reconstructed earlier exposure.",
+    "impact": "35.11 percentage points",
+    "impact_basis": "Tightening of the 95% upper limit on halo share at 0.4 solar masses, using the unrounded limits for the earlier and combined exposures. The resulting limit falls 12.32 percentage points below the route’s required 20% share.",
     "score": 0, "rubric_version": 1,
     "score_reason": "This limit constrains one lens population. Measuring the abundance across lens masses is still open.",
     "sources": [
@@ -194,8 +202,8 @@
     "excluded": "The published two-step fixed-node settings as a way to reach this energy tolerance on this particular cluster.",
     "remaining": "Different wavefunctions, additional refinement, other cluster sizes, and the spin gap in the infinite lattice each require a separate check.",
     "prior": "Of the other five direct estimates in the same table, the closest is −0.436712 J per spin. The refinement improves on it. Both the comparison order and the tolerance are archive choices.",
-    "impact": "23.19% of the prior shortfall recovered",
-    "impact_basis": "The miss beyond tolerance falls from 0.000992 to 0.000762 J per spin. The remaining miss excludes one specific numerical recipe.",
+    "impact": "1 additional recipe excluded",
+    "impact_basis": "Five other recipes had missed the 48-site tolerance. The fixed-node refinement recovers 23.19% of the best prior shortfall but still misses by 0.000762 J per spin, closing the sixth recipe at the tested settings.",
     "score": 0, "rubric_version": 1,
     "score_reason": "This checks a finite-cluster ground-state energy. Establishing the infinite-lattice spin gap also requires excitation energies and control of the large-system limit.",
     "sources": [

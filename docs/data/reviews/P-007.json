@@ -30,9 +30,18 @@
   "attempts": [
     {
       "id": "A-008",
+      "title": "KATRIN’s tighter limit excludes a 0.60 eV prediction",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "0.35 eV",
+        "basis": "Width newly excluded relative to the 2022 direct bound. This equals 43.75% of the earlier 0-to-0.80 eV interval on a linear scale."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
       "problem": "P-007",
       "slug": "katrin-neutrino-mass-limit",
-      "title": "KATRIN’s tighter limit excludes a 0.60 eV prediction",
       "kind": "Statistical exclusion",
       "review": "Literature baseline",
       "credit": "Tritium endpoint measurements and mass limits by the KATRIN Collaboration (2022 and 2025). The 0.60 eV test prediction was chosen by Bootstrap the Science.",
@@ -62,5 +71,5 @@
       "demo": "route-map.html#neutrinos"
     }
   ],
-  "snapshot": "33ccaa8691bcb9ff2d8dbc50a2a70867c4ba4c799028d8ab43f8e880336e3d2f"
+  "snapshot": "f6126a3a7c2e7f32cbd7e426dad8fdffca6ecafeacfd9b46e4d925eeb7f7e7c5"
 }

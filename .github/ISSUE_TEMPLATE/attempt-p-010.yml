@@ -1,0 +1,81 @@
+{
+  "name": "Attempt on P-010",
+  "description": "What is the Ramsey number R(5,5)?",
+  "title": "[Attempt P-010] ",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Add a short title after the problem ID. Read the [prior attempts](https://qianggao-lab.github.io/bootstrap-the-science/problems/ramsey-five-five.html#attempts) before starting (current catalog: A-014, A-015). Answer the three questions below, then select **Create** to send your result for public review."
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "problem",
+      "attributes": {
+        "label": "Problem ID",
+        "options": [
+          "P-010"
+        ],
+        "default": 0
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "reviewed",
+      "attributes": {
+        "label": "Prior-attempt review",
+        "options": [
+          {
+            "label": "I reviewed the archived attempts and pending submissions before starting this route.",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "check",
+      "attributes": {
+        "label": "What did you try, and where did it fail?",
+        "description": "State the route and assumptions. Give the expected result and what you observed, including a tolerance or search limit if relevant."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "novelty",
+      "attributes": {
+        "label": "What does your check newly rule out?",
+        "description": "Name the closest archived attempt, pending submission, or paper. Explain what your check adds, why it matters, and what stays open."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "evidence",
+      "attributes": {
+        "label": "How can someone verify it?",
+        "description": "Paste a derivation, attach a note, plot, or data file, or link to code. Include the steps needed to reproduce the result."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "credit",
+      "attributes": {
+        "label": "Credit and other notes",
+        "description": "Your GitHub handle identifies you. Add any co-contributors, preferred names, AI assistance, or a suggested rubric milestone here."
+      }
+    }
+  ]
+}

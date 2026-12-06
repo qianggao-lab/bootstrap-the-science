@@ -1,0 +1,117 @@
+{
+  "problem": {
+    "id": "P-010",
+    "slug": "ramsey-five-five",
+    "field": "Mathematics",
+    "title": "What is the Ramsey number R(5,5)?",
+    "topic": "Extremal combinatorics",
+    "status": "open",
+    "summary": "How many people guarantee either five mutual acquaintances or five mutual strangers?",
+    "statement": "Colour every edge of a complete graph either red or blue. Find the least number of vertices N for which every colouring contains five vertices with all ten edges the same colour. Exoo exhibited a colouring on 42 vertices that avoids such a five. Angeltveit and McKay proved that 46 vertices suffice. A successful colouring on 43 vertices would raise the lower bound from 43 to at least 44.",
+    "source": [
+      "Angeltveit and McKay · R(5,5) ≤ 46",
+      "https://arxiv.org/abs/2409.15709"
+    ],
+    "rubric": {
+      "version": 1,
+      "route": "Closing the interval for R(5,5)",
+      "levels": [
+        [
+          0,
+          "Test a colouring or exclude a restricted construction."
+        ],
+        [
+          100,
+          "Prove the exact threshold with an avoiding colouring one vertex below it and a proof that all colourings at the threshold contain a monochromatic five."
+        ]
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "id": "A-014",
+      "title": "One extension of Exoo’s graph leaves 13 forbidden groups",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "1 extension excluded",
+        "basis": "Thirteen forbidden groups are thirteen witnesses against the same construction. A single witness is sufficient to reject it."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
+      "problem": "P-010",
+      "slug": "ramsey-one-extension",
+      "kind": "Finite counterexample",
+      "review": "Literature baseline",
+      "credit": "Geoffrey Exoo’s 42-vertex construction. The 43-vertex extension and its count are Example 6.1 of Ge, Jayasooriya, Qiu, Sun, and Yuan.",
+      "route": "Keep Exoo’s valid 42-vertex red/blue colouring and restore vertex 0 with its original cyclic edge colours.",
+      "assumptions": "Use Definition 1.2 and Example 6.1 of arXiv:2212.12630v3, with vertices labelled 0 through 42. The target is zero monochromatic complete graphs on five vertices.",
+      "check": "Generate the cyclic colouring by edge length, apply the sixteen published edge changes, and enumerate every red and every blue five-clique. First confirm that deleting vertex 0 leaves zero.",
+      "observation": "Restoring vertex 0 leaves four red and nine blue fives. For instance, all ten edges among 0, 1, 2, 22, and 23 are red.",
+      "excluded": "This choice of colours for the 42 edges incident to the new vertex.",
+      "remaining": "This one failed assignment alone leaves every other assignment of the new edges to be checked. Other starting graphs are also possible.",
+      "prior": "Exoo’s graph had already achieved zero forbidden groups on 42 vertices. The published extension tests whether its success survives one additional vertex.",
+      "impact": "1 extension excluded",
+      "impact_basis": "Thirteen forbidden groups are thirteen witnesses against the same construction. A single witness is sufficient to reject it.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "Testing one colouring leaves the lower and upper bounds on R(5,5) unchanged.",
+      "sources": [
+        [
+          "Ge et al. · Example 6.1",
+          "https://arxiv.org/pdf/2212.12630v3#page=20"
+        ],
+        [
+          "Exoo · original lower bound",
+          "https://doi.org/10.1002/jgt.3190130113"
+        ]
+      ],
+      "check_file": "check_math.py",
+      "demo": "math-demos.html#ramsey"
+    },
+    {
+      "id": "A-015",
+      "title": "No choice of the 42 new edges can extend this Ramsey graph",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "4,398,046,511,103 additional extensions",
+        "basis": "All 2⁴² assignments fail. One was already excluded by the published single-extension check, leaving 2⁴² − 1 additional exclusions in this comparison."
+      },
+      "solution_progress": {
+        "points_out_of_100": 0,
+        "rubric_version": 1
+      },
+      "problem": "P-010",
+      "slug": "ramsey-all-extensions",
+      "kind": "Exhaustive construction check",
+      "review": "Worked example",
+      "credit": "Bootstrap the Science enumeration using Exoo’s graph as specified by Ge et al., Definition 1.2. The fixed-core enumeration is the archive’s calculation.",
+      "route": "Fix all edges among Exoo’s 42 labelled vertices. Vary the red or blue colour of each edge to a 43rd vertex and seek an extension with zero monochromatic fives.",
+      "assumptions": "Use the specific 42-vertex graph in Definition 1.2. The 42 new edges have two choices each. Keep the old edges and labels fixed.",
+      "check": "List the red and blue four-cliques in the core. Assign the new edges in vertex order. As soon as the new vertex connects in red to all four points of a red clique, every completion contains a red five. Apply the same rule in blue. Explore both colours on every surviving branch.",
+      "observation": "The search returns zero valid assignments among 2⁴². The 42-vertex core itself has zero monochromatic fives. As a positive control, deleting one more core vertex leaves a 41-vertex graph that the same search can extend.",
+      "excluded": "The whole strategy of adding one vertex to this fixed core by changing only its incident edges.",
+      "remaining": "Recolouring an edge among the original 42 vertices or using another core changes the search. Determining R(5,5) requires a result that covers all relevant graphs.",
+      "prior": "A-014 already excludes one of the 2⁴² assignments. Subtract that assignment once. The score counts labelled choices within this construction relative to A-014.",
+      "impact": "4,398,046,511,103 additional extensions",
+      "impact_basis": "All 2⁴² assignments fail. One was already excluded by the published single-extension check, leaving 2⁴² − 1 additional exclusions in this comparison.",
+      "score": 0,
+      "rubric_version": 1,
+      "score_reason": "The search settles extendibility of one core. It leaves the exact Ramsey threshold open.",
+      "sources": [
+        [
+          "Ge et al. · cyclic graph and exact list of recoloured edges",
+          "https://arxiv.org/pdf/2212.12630v3#page=3"
+        ],
+        [
+          "Exoo · original lower bound",
+          "https://doi.org/10.1002/jgt.3190130113"
+        ]
+      ],
+      "check_file": "check_math.py",
+      "demo": "math-demos.html#ramsey"
+    }
+  ],
+  "snapshot": "e408b9c91c517cb9692b870581d14e2b28a5909919ecf4fe73e0b898e2e8d15f"
+}

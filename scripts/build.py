@@ -77,7 +77,7 @@ def validate(problems, records):
             check = a.get('check_file', 'check_examples.py' if a['review'] == 'Worked example' else '')
             if not re.fullmatch(r'[a-z_]+\.py', check) or not (SITE/'data'/check).is_file():
                 raise ValueError(f'Missing reproducibility check on {a["id"]}')
-            if 'demo' in a and not re.fullmatch(r'(route-map|scoring)\.html#[a-z0-9-]+', a['demo']):
+            if 'demo' in a and not re.fullmatch(r'(route-map|scoring|math-demos)\.html#[a-z0-9-]+', a['demo']):
                 raise ValueError(f'Invalid demo link on {a["id"]}')
             if 'comparison' in a:
                 label, anchor = a['comparison']
@@ -369,6 +369,9 @@ def main():
     demos = fragment('physics-demos', pairing_energies=' '.join(str(float(e)) for e in energies),
                      control_energy=str(float(control)))
     page('physics-demos.html','What a failed attempt can rule out','Test a quantum magnet against an energy target and replay quantitative checks on neutrinos, dark matter, and the Yang–Mills mass gap.',demos)
+    page('math-demos.html','What a failed mathematical route rules out',
+         'Compare exact route closures for Collatz descent, colouring the plane, and the Ramsey number R(5,5).',
+         fragment('math-demos'))
     physics_route_map(scoring, attempts)
 
 

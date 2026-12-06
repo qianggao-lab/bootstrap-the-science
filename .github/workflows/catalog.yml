@@ -17,6 +17,7 @@ jobs:
       - run: node --test tests/receiver.test.mjs
       - run: python3 docs/data/check_examples.py
       - run: python3 docs/data/check_physics.py
+      - run: python3 docs/data/check_kagome.py
       - run: python3 docs/data/check_math.py
       - run: python3 scripts/build.py
       - run: npm ci --prefix mcp

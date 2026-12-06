@@ -113,6 +113,10 @@
           "https://arxiv.org/pdf/1012.1154#page=11"
         ]
       ],
+      "comparison": [
+        "Compare LMC-7 and EROS on the same halo claim",
+        "halo-evidence"
+      ],
       "check_file": "score_routes.py",
       "demo": "scoring.html#compare-closures"
     },
@@ -155,9 +159,13 @@
           "https://arxiv.org/abs/astro-ph/0001272"
         ]
       ],
+      "comparison": [
+        "Compare LMC-7 and EROS on the same halo claim",
+        "halo-evidence"
+      ],
       "check_file": "score_routes.py",
       "demo": "route-map.html#dark-matter"
     }
   ],
-  "snapshot": "679cb25f8e0dd74709fa379e4c748764757de8d48ce6840aa25a68ae5b51892b"
+  "snapshot": "902affc5029ea4cf5eab4d55b9e523cf3df34d23b336650c08b3013ac0fc5e4b"
 }

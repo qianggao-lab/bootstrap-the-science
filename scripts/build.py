@@ -79,6 +79,10 @@ def validate(problems, records):
                 raise ValueError(f'Missing reproducibility check on {a["id"]}')
             if 'demo' in a and not re.fullmatch(r'(route-map|scoring)\.html#[a-z0-9-]+', a['demo']):
                 raise ValueError(f'Invalid demo link on {a["id"]}')
+            if 'comparison' in a:
+                label, anchor = a['comparison']
+                if not label.strip() or not re.fullmatch(r'[a-z0-9-]+', anchor):
+                    raise ValueError(f'Invalid scoring comparison on {a["id"]}')
         else:
             if a['review'] != 'Independently checked':
                 raise ValueError('Community records must be independently checked')
@@ -143,6 +147,9 @@ def evidence_links(a, root):
         links.append(f'<a href="{root}data/{check}" download>{check_label}</a>')
         if 'demo' in a:
             links.append(f'<a href="{root}{escape(a["demo"])}">See the scored comparison</a>')
+        if 'comparison' in a:
+            label, anchor = a['comparison']
+            links.append(f'<a href="{root}scoring.html#{anchor}">{escape(label)}</a>')
         return ' · '.join(links)
     return ' · '.join(f'<a href="{safe_url(a[key])}">{label}</a>' for key,label in [('evidence_url','Evidence'),('review_url','Independent review'),('discussion_url','Public discussion')])
 
@@ -350,8 +357,11 @@ def main():
         decision_rows.append(f'<tr><th scope="row">At least {required:.0%}</th><td>{100*before:.2f}</td>'
                              f'<td>{100*after:.2f}</td><td>{status}</td></tr>')
     _, main_shortfall = scoring['route_shortfall'](.20, old_upper, new_upper)
+    eros_bits, candidate_max = scoring['halo_evidence_bits'](.05, .20)
     page('scoring.html','Scoring and review','How reviewers score a newly closed route, its scientific consequences, and its effect on research decisions.',
          fragment('scoring', ai_rows=''.join(ai_rows), decision_rows=''.join(decision_rows),
+                  eros_bits=f'{eros_bits:.2f}', eros_factor=f'{2**eros_bits:.1f}',
+                  candidate_bits=f'{candidate_max:g}', candidate_factor=f'{2**candidate_max:g}',
                   old_limit=f'{100*old_upper:.2f}', new_limit=f'{100*new_upper:.2f}',
                   main_shortfall=f'{100*main_shortfall:.2f}'),'Scoring')
     kagome = runpy.run_path(str(SITE / 'data' / 'check_kagome.py'))

@@ -11,7 +11,7 @@
   },
   "P-003": {
     "status": "open",
-    "snapshot": "22498d0bcc95d66424fd8a2111bb9224cadaef94535c6824a4b7d672747ae8c3",
+    "snapshot": "7206cded73e00d0f614aab06cccfbf24fac08c3df75e0f4d34e8be4a9f21bb31",
     "slug": "collatz"
   },
   "P-004": {
@@ -38,5 +38,15 @@
     "status": "open",
     "snapshot": "808a9eac814387678bf17aa6250e058855b4b9992ceaa1fa03328fcc4003b707",
     "slug": "kagome-spin-gap"
+  },
+  "P-009": {
+    "status": "open",
+    "snapshot": "94a9bc3a743dd5d453036920a70c2ba44560614cde2cbc46acd654221380c9b6",
+    "slug": "colouring-the-plane"
+  },
+  "P-010": {
+    "status": "open",
+    "snapshot": "e408b9c91c517cb9692b870581d14e2b28a5909919ecf4fe73e0b898e2e8d15f",
+    "slug": "ramsey-five-five"
   }
 }

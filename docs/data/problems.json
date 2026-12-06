@@ -54,5 +54,19 @@
     "statement":"Determine whether the gap between the singlet ground state and the lowest triplet excitation approaches zero or a positive value in the two-dimensional thermodynamic limit. Use isotropic nearest-neighbor antiferromagnetic exchange and zero magnetic field. Finite-cluster energies can test a wavefunction before using it to infer the infinite-system gap.",
     "source":["Finite-size scaling of the triplet gap with neural-network quantum states","https://arxiv.org/abs/2611.18840"],
     "rubric":{"version":1,"route":"Thermodynamic spin gap","levels":[[0,"Test a finite-cluster wavefunction or energy."],[100,"Establish whether the infinite-system spin gap vanishes or stays strictly positive, with control of finite-size and approximation errors and independent verification."]]}
+  },
+  {
+    "id":"P-009","slug":"colouring-the-plane","field":"Mathematics","title":"How many colours does the plane need?","topic":"Discrete geometry","status":"open",
+    "summary":"Colour every point of the Euclidean plane so that points exactly one unit apart always receive different colours. What is the smallest possible palette?",
+    "statement":"Determine the ordinary chromatic number of the unit-distance graph on the entire Euclidean plane. All colourings are allowed. A finite unit-distance obstruction can prove a lower bound. A matching upper bound needs a colouring of the entire plane. The historical three-colour obstruction and the later four-colour obstruction are distinct steps.",
+    "source":["Aubrey de Grey · The chromatic number of the plane is at least 5","https://arxiv.org/abs/1804.02385"],
+    "rubric":{"version":1,"route":"Matching lower and upper bounds","levels":[[0,"Test a finite configuration or a candidate colouring."],[100,"Prove the exact minimum by establishing matching lower and upper bounds for unrestricted plane colourings."]]}
+  },
+  {
+    "id":"P-010","slug":"ramsey-five-five","field":"Mathematics","title":"What is the Ramsey number R(5,5)?","topic":"Extremal combinatorics","status":"open",
+    "summary":"How many people guarantee either five mutual acquaintances or five mutual strangers?",
+    "statement":"Colour every edge of a complete graph either red or blue. Find the least number of vertices N for which every colouring contains five vertices with all ten edges the same colour. Exoo exhibited a colouring on 42 vertices that avoids such a five. Angeltveit and McKay proved that 46 vertices suffice. A successful colouring on 43 vertices would raise the lower bound from 43 to at least 44.",
+    "source":["Angeltveit and McKay · R(5,5) ≤ 46","https://arxiv.org/abs/2409.15709"],
+    "rubric":{"version":1,"route":"Closing the interval for R(5,5)","levels":[[0,"Test a colouring or exclude a restricted construction."],[100,"Prove the exact threshold with an avoiding colouring one vertex below it and a proof that all colourings at the threshold contain a monochromatic five."]]}
   }
 ]

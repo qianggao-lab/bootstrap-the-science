@@ -1,0 +1,74 @@
+{
+  "problem": {
+    "id": "P-009",
+    "slug": "colouring-the-plane",
+    "field": "Mathematics",
+    "title": "How many colours does the plane need?",
+    "topic": "Discrete geometry",
+    "status": "open",
+    "summary": "Colour every point of the Euclidean plane so that points exactly one unit apart always receive different colours. What is the smallest possible palette?",
+    "statement": "Determine the ordinary chromatic number of the unit-distance graph on the entire Euclidean plane. All colourings are allowed. A finite unit-distance obstruction can prove a lower bound. A matching upper bound needs a colouring of the entire plane. The historical three-colour obstruction and the later four-colour obstruction are distinct steps.",
+    "source": [
+      "Aubrey de Grey · The chromatic number of the plane is at least 5",
+      "https://arxiv.org/abs/1804.02385"
+    ],
+    "rubric": {
+      "version": 1,
+      "route": "Matching lower and upper bounds",
+      "levels": [
+        [
+          0,
+          "Test a finite configuration or a candidate colouring."
+        ],
+        [
+          100,
+          "Prove the exact minimum by establishing matching lower and upper bounds for unrestricted plane colourings."
+        ]
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "id": "A-013",
+      "title": "Seven points rule out three colours for the entire plane",
+      "primary_score": {
+        "label": "Closure value",
+        "value": "Lower bound raised by 1 colour",
+        "basis": "The obstruction raises the historical lower bound from 3 to 4 for the entire plane. Seven points are minimal because the Mosers proved that three colours suffice on every six-point set."
+      },
+      "solution_progress": {
+        "points_out_of_100": null,
+        "rubric_version": null
+      },
+      "problem": "P-009",
+      "slug": "moser-spindle-three-colours",
+      "kind": "Geometric obstruction",
+      "review": "Literature baseline",
+      "credit": "The spindle construction is due to Leo and William Moser (1961). Diagram and enumeration by Bootstrap the Science.",
+      "route": "Try to colour the plane with three colours while giving every pair at unit distance different colours.",
+      "assumptions": "Use unrestricted point colourings of the Euclidean plane. A colouring of the plane must restrict to a valid colouring on every finite subset.",
+      "check": "Join two equilateral unit triangles along an edge to make a diamond. Its two outer tips must both take the third colour. Make two such diamonds with a common tip O. Their opposite tips A and B lie at distance √3 from O. Rotate one diamond until A and B are one unit apart. This is possible because the circle of radius √3 admits a chord of length one.",
+      "observation": "Each diamond forces its opposite tip to match O. The unit edge AB forces those tips to differ. The seven-point graph has zero proper assignments among 3⁷ = 2,187 assignments with three labelled colours.",
+      "excluded": "Every three-colour solution of the unrestricted plane problem, including colourings with no pattern or regularity assumptions.",
+      "remaining": "Four colours suffice for the spindle itself. De Grey later ruled out four for the whole plane with a different graph. The exact minimum for the whole plane remains open.",
+      "prior": "An equilateral triangle already requires three colours. The spindle rules out the next palette size and raises this lower bound to four.",
+      "impact": "Lower bound raised by 1 colour",
+      "impact_basis": "The obstruction raises the historical lower bound from 3 to 4 for the entire plane. Seven points are minimal because the Mosers proved that three colours suffice on every six-point set.",
+      "score": null,
+      "score_reason": "The permanent result here is the historical lower-bound improvement. A matching plane-wide colouring would be needed for an exact value.",
+      "sources": [
+        [
+          "Leo and William Moser · Problem 10, pages 187–189 (1961)",
+          "https://doi.org/10.1017/S0008439500025765"
+        ],
+        [
+          "De Grey · prior spindle bound and the later five-colour lower bound",
+          "https://arxiv.org/pdf/1804.02385#page=1"
+        ]
+      ],
+      "check_file": "check_math.py",
+      "demo": "math-demos.html#spindle"
+    }
+  ],
+  "snapshot": "94a9bc3a743dd5d453036920a70c2ba44560614cde2cbc46acd654221380c9b6"
+}

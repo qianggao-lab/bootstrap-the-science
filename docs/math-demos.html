@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a failed mathematical route rules out · Bootstrap the Science</title><meta name="description" content="Compare exact route closures for Collatz descent, colouring the plane, and the Ramsey number R(5,5).">
+<meta name="theme-color" content="#f8f9f5"><meta property="og:title" content="What a failed mathematical route rules out · Bootstrap the Science"><meta property="og:description" content="Compare exact route closures for Collatz descent, colouring the plane, and the Ramsey number R(5,5)."><meta property="og:type" content="website"><meta property="og:image" content="https://qianggao-lab.github.io/bootstrap-the-science/assets/terrain-0.png">
+<link rel="icon" href="assets/mark.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap topbar"><a class="brand" href="index.html"><img src="assets/mark.png" alt="" width="36" height="36">Bootstrap the Science</a><nav aria-label="Main navigation"><a href="index.html#problems">Problems</a><a href="mission.html">Mission</a><a href="scoring.html">Scoring</a><a class="nav-cta" href="contribute.html" aria-label="Submit a result">Submit<span class="nav-qualifier">&nbsp;a result</span></a></nav></div></header>
+<main id="main"><div class="wrap reading">
+  <div class="eyebrow"><span class="rule"></span> Mathematics</div>
+  <h1>What does a failed proof or construction <em>rule out?</em></h1>
+  <p class="intro">One failed colouring can have thirteen witnesses. Seven carefully chosen points can defeat every three-colouring of an infinite plane. The value depends on which choices the next researcher can cross off.</p>
+  <div class="demo-jumps" aria-label="Mathematics examples"><a href="#ramsey">Ramsey graphs</a><a href="#spindle">Colouring the plane</a><a href="#collatz">Collatz descent</a></div>
+
+  <section id="ramsey"><h2>Can one more person join the group?</h2>
+    <p>Imagine 42 people among whom there are neither five mutual acquaintances nor five mutual strangers. Geoffrey Exoo built such an example. To improve the lower bound on R(5,5), try to seat a 43rd person while preserving that property. Each of the 42 new relationships has two choices. <a href="https://doi.org/10.1002/jgt.3190130113">Exoo’s construction</a></p>
+    <table class="route-scores"><caption>Same 42 people, same existing relationships</caption><thead><tr><th scope="col">Check</th><th scope="col">What fails</th><th scope="col">Additional choices excluded</th></tr></thead><tbody>
+      <tr><th scope="row">Restore the published pattern</th><td>4 red and 9 blue groups of five</td><td>1</td></tr>
+      <tr><th scope="row">Allow any new relationships</th><td>0 valid extensions</td><td>2⁴² − 1</td></tr>
+    </tbody></table>
+    <p>The first attempt fails thirteen ways, all on the same seating plan. The second check rules out every way of keeping the existing relationships. Whenever four mutual acquaintances all know the newcomer, a forbidden five is complete. The same test works for strangers. An exact search discards a branch only when the violation is already present, and tries both choices otherwise.</p>
+    <p><strong>What to try next.</strong> Change a relationship among the original 42 people or use a different starting group. Relative to the one tested pattern, the exhaustive check eliminates 4,398,046,511,103 additional labelled assignments. The exact Ramsey number remains open. <a href="records/ramsey-one-extension.html">Single-extension record</a> · <a href="records/ramsey-all-extensions.html">Exhaustive record</a> · <a href="https://arxiv.org/abs/2409.15709">Published upper bound of 46</a></p>
+    <details><summary>A published near miss, recounted</summary><p>Example 6.2 in version 3 of Ge et al. also changes the old edge (21, 22) from red to blue. The paper reports one red and eight blue fives. Reconstructing the colouring exactly as specified gives one red and <strong>eleven blue</strong>. All nine earlier blue fives survive a red-to-blue change, and two new ones appear, on vertices {13, 16, 17, 21, 22} and {16, 17, 21, 22, 25}. The total drops from 13 to 12. This variant changes the core and lies outside the fixed-core count above. <a href="https://arxiv.org/pdf/2212.12630v3#page=21">Published Example 6.2</a> · <a href="data/check_math.py" download>Repeat the count</a></p></details>
+  </section>
+
+  <section id="spindle"><h2>Seven points constrain the whole plane</h2>
+    <p>Give any two points one unit apart different colours. A triangle needs three. Can three colours work everywhere? Leo and William Moser proved that every six-point configuration can be three-coloured. Then they exhibited seven points where it fails. <a href="https://doi.org/10.1017/S0008439500025765">The Mosers’ proof, Problem 10 (1961)</a></p>
+    <figure class="spindle-figure"><img src="assets/moser-spindle.png" alt="Two unit diamonds share tip O. Their opposite tips A and B are joined by a unit edge."><figcaption>Every drawn segment has length one. With three colours each diamond forces its opposite tips to match. The highlighted edge forces A and B to differ.</figcaption></figure>
+    <p>Within each diamond the two middle vertices use different colours. Both tips touch them both, so both tips must use the third colour. Thus A matches O, and B matches O. The edge AB produces the contradiction.</p>
+    <p><strong>Closure value.</strong> The lower bound rose from three colours to four. Since every colouring of the plane restricts to these seven points, this proof reaches all possible three-colourings of the plane. The checker examines all 2,187 assignments on the spindle; zero pass. De Grey later excluded four colours using a different graph. <a href="records/moser-spindle-three-colours.html">Spindle record and check</a> · <a href="https://arxiv.org/abs/1804.02385">De Grey’s later lower bound</a></p>
+  </section>
+
+  <section id="collatz"><h2>Can every number fall below its start by a fixed deadline?</h2>
+    <p>A proof that every starting integer above one eventually falls below itself would settle Collatz by induction. A stronger claim proposes one deadline K that works for every start. Count an odd step and its immediately following halving as one step.</p>
+    <p>Choose a start one below a power of two. For example, 1,023 rises for ten consecutive compressed steps and reaches 59,048. In general, start with n = m·2ᴷ − 1. After j steps the value is m·3ʲ·2ᴷ⁻ʲ − 1 for 0 ≤ j ≤ K. While j &lt; K it is odd, which gives the next step by induction. Every step through K leaves the value above n.</p>
+    <p><strong>Closure value.</strong> Every fixed deadline fails, even if K is enormous. For each chosen K a whole residue class of starts defeats it. A proof of eventual descent can still use a bound that grows with n. <a href="records/collatz-fixed-deadline.html">Deadline record and proof</a> · <a href="records/collatz-finite-scan.html">Earlier 1,000-start scan</a></p>
+  </section>
+  <p><a href="data/check_math.py" download>Download the exact checks for all three examples</a></p>
+</div>
+</main>
+<footer><div class="wrap foot"><div class="foot-identity"><a class="brand" href="index.html"><img src="assets/mark.png" alt="" width="36" height="36">Bootstrap the Science</a><a href="mission.html#people" class="initiator">Initiated by Qiang Gao</a></div><div><a href="mission.html#people">Contributors</a><a href="data/problems.json">Problems JSON</a><a href="data/attempts.json">Attempts JSON</a><a href="https://github.com/qianggao-lab/bootstrap-the-science">GitHub</a></div></div></footer></body></html>

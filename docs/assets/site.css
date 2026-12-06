@@ -209,6 +209,9 @@ details summary{cursor:pointer}
 .demo-yield{font-weight:600;margin-top:15px}
 .kagome-figure,.score-figure{margin-top:16px}
 .kagome-figure img,.score-figure img{width:100%;height:auto;display:block}
+.spindle-figure{margin:18px 0}
+.spindle-figure img{display:block;width:min(100%,340px);height:auto;margin-inline:auto}
+.spindle-figure figcaption{font-size:.94rem;color:var(--muted);margin-top:8px}
 .demo-close{border-top:1px solid var(--line);padding:35px 0 60px}
 .demo-close .delivery-options{margin:18px 0}
 @media(max-width:750px){.demo-case,.demo-budget{grid-template-columns:1fr;gap:18px}.demo-invite{flex-wrap:wrap;gap:14px}.demo-intro{padding-bottom:22px}}
